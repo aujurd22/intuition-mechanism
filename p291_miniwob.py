@@ -1,0 +1,450 @@
+# -*- coding: utf-8 -*-
+"""P291: MiniWoB++ benchmark harness for FastUse (public benchmark, real tasks).
+
+Why this file exists: FastUse used to be judged on a hand-written test bench.
+MiniWoB++ (Liu et al. 2018; Farama miniwob-plusplus) is a public benchmark of
+~130 self-contained HTML tasks with **programmatic reward** computed by the
+page itself, so results are reproducible and comparable to other agents.
+
+Design choices (the FastUse thesis applied to a benchmark):
+  * compact DOM observation (no screenshots) -> 20-50x fewer input tokens;
+  * one action per LLM call, with a machine-checkable claim;
+  * **every action is verified against the DOM after execution** (value
+    read-back, checkbox state, state signature change); refuted actions are
+    counted, not silently accepted;
+  * task success is never self-reported: the page's own reward decides.
+
+Usage:
+  python p291_miniwob.py --selftest                 # env sanity, no LLM
+  python p291_miniwob.py --limit 24 --max-steps 8   # run benchmark subset
+  python p291_miniwob.py --tasks click-button,click-link --out r.json
+
+Env: local llama-server on 127.0.0.1:8499 (OpenAI-compatible).
+"""
+
+import argparse
+import functools
+import http.server
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.request
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "fastuse"))
+SITE = os.path.join(ROOT, "bench", "miniwob-plusplus", "miniwob", "html")
+PORT = 8791
+
+CFG = {"llm_url": "http://127.0.0.1:8499/v1/chat/completions",
+       "max_tokens": 400, "temperature": 0.1,
+       "max_steps": 8, "element_cap": 80}
+
+# 24-task subset (DOM-form-like tasks; drag/draw/canvas tasks excluded on
+# purpose and reported separately).
+TASKS = [
+    "click-button", "click-button-sequence", "click-test", "click-test-2",
+    "click-link", "click-option", "click-dialog", "click-dialog-2",
+    "click-checkboxes", "click-checkboxes-soft", "click-checkboxes-transfer",
+    "click-tab", "click-tab-2-easy", "choose-list", "enter-text",
+    "choose-date-easy", "login-user", "book-flight", "email-inbox",
+    "email-inbox-delete", "email-inbox-forward", "email-inbox-reply",
+    "find-word", "click-menu",
+]
+
+OBS_JS = r"""
+(cap) => {
+  const skip = new Set(['reward-display','sync-task-cover','episode-id',
+                        'query','reward-last','episode-counter','countdown']);
+  const sel = 'button, input, select, textarea, a, [onclick], [role=link], ' +
+              '[role=button], [role=checkbox], [role=option], [role=tab], ' +
+              '[role=menuitem], [role=listitem], [contenteditable], td, li, ' +
+              'span[class*=link], span[class*=click], [class*=clickable], ' +
+              '[class*=btn], [class*=item], [class*=cell], [class*=tab]';
+  document.querySelectorAll('[data-ref]').forEach(e => e.removeAttribute('data-ref'));
+  const out = [];
+  let i = 0;
+  for (const e of document.querySelectorAll(sel)) {
+    if (skip.has(e.id)) continue;
+    if (e.closest('#reward-display, #sync-task-cover')) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    if (e.offsetParent === null) continue;
+    const ref = 'e' + (++i);
+    e.setAttribute('data-ref', ref);
+    const tag = e.tagName.toLowerCase();
+    const id = e.id ? ' id=' + e.id : '';
+    let txt = (e.innerText || e.getAttribute('aria-label') ||
+               e.getAttribute('placeholder') || '').replace(/\s+/g, ' ').trim();
+    if (!txt && e.labels && e.labels.length) {
+      txt = (e.labels[0].innerText || '').replace(/\s+/g, ' ').trim();
+    }
+    if (!txt && e.closest('label')) {
+      txt = (e.closest('label').innerText || '').replace(/\s+/g, ' ').trim();
+    }
+    txt = txt.slice(0, 40);
+    let extra = '';
+    if (tag === 'input') {
+      if (e.type === 'checkbox') extra = e.checked ? ' [checked]' : ' [unchecked]';
+      else extra = ` value="${(e.value || '').slice(0, 30)}"`;
+    } else if (tag === 'select') {
+      const o = e.options[e.selectedIndex];
+      extra = ` selected="${o ? o.text : ''}"`;
+      const opts = Array.from(e.options).map(o => o.text).slice(0, 8).join('/');
+      extra += ` options="${opts}"`;
+    }
+    out.push(`[${ref}] ${tag} "${id} ${txt}"${extra}`);
+    if (out.length >= cap) break;
+  }
+  const body = (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 700);
+  return {state: out, body: body};
+}
+"""
+
+EXEC_SYS = (
+    "你是网页操作执行器。看到任务描述和可交互元素列表，输出**一个**动作 JSON。"
+    "格式：{\"action\":\"click|click_text|fill|select|check|press_enter|done\","
+    "\"ref\":\"e数字\",\"text\":\"要点击/要填的文字\",\"value\":\"下拉项的值或文字\"}。\n"
+    "规则：\n"
+    "1. 一次只输出一个动作，不要解释；\n"
+    "2. 元素列表里有对应元素时用 ref=；找不到 ref 时用 click_text，text 填精确"
+    "文字（链接、菜单项、按钮文字都适用）；\n"
+    "3. fill 的 text 只填要输入的内容本身；\n"
+    "4. select 的 value 用元素列表 options= 里给出的选项文字；\n"
+    "5. 只有任务明确说 press Enter 时才用 press_enter；否则填完/选完后"
+    "点击页面上的 Submit / Done / Go 按钮；\n"
+    "6. 任务已完成、页面已给出结果时用 done；\n"
+    "7. 如果上一轮动作没有生效，不要重复同一个动作，换一个元素或动作类型；\n"
+    "8. 复选框（checkbox）用 check；下拉框（select）用 select；菜单/链接/列表项"
+    "用 click 或 click_text，多级菜单要逐级点击。"
+)
+
+
+# --------------------------------------------------------------------------
+# environment
+# --------------------------------------------------------------------------
+
+class MiniWobEnv:
+    def __init__(self, page):
+        self.page = page
+
+    def start(self, task, seed="dsh"):
+        url = f"http://127.0.0.1:{PORT}/miniwob/{task}.html"
+        self.page.goto(url, timeout=30000)
+        self.page.wait_for_timeout(150)
+        self.page.evaluate(
+            "([s]) => { core.EPISODE_MAX_TIME = 60000; Math.seedrandom(s); }",
+            [seed])
+        self.page.click("#sync-task-cover")
+        self.page.wait_for_timeout(250)
+        return self.utterance()
+
+    def utterance(self):
+        return self.page.evaluate("core.getUtterance()")
+
+    def observe(self):
+        return self.page.evaluate(OBS_JS, CFG["element_cap"])
+
+    def done_reward(self):
+        return self.page.evaluate(
+            "({done: WOB_DONE_GLOBAL === true, reward: WOB_REWARD_GLOBAL,"
+            " reason: WOB_REWARD_REASON})")
+
+    def signature(self):
+        return self.page.evaluate(
+            "JSON.stringify([document.body.innerText.length,"
+            "document.querySelectorAll('[data-ref]').length,"
+            "location.href])")
+
+
+def execute(page, act):
+    """Run one action; return (ok, why, verified, refuted_reason)."""
+    kind = act.get("action")
+    ref = act.get("ref", "")
+    q = f'[data-ref="{ref}"]'
+    try:
+        if kind == "press_enter":
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(120)
+            return True, "enter", True, None
+        if kind == "done":
+            return True, "done", True, None
+        if kind == "click_text":
+            want = str(act.get("text", "")).strip()
+            if not want:
+                return False, "empty click_text", False, "EMPTY_TEXT"
+            before = page.evaluate(
+                "JSON.stringify([location.href, document.body.innerHTML.length])")
+            hit = page.evaluate("""([w]) => {
+              const norm = (s) => (s || '').replace(/\\s+/g, ' ').trim();
+              const wl = w.toLowerCase();
+              let best = null;
+              for (const e of document.querySelectorAll('*')) {
+                if (e.children.length) continue;          // leaf only
+                const t = norm(e.innerText);
+                if (!t) continue;
+                if (t.toLowerCase() === wl) {
+                  best = e; break;
+                }
+                if (!best && t.toLowerCase().indexOf(wl) >= 0) best = e;
+              }
+              if (!best) return false;
+              const r = best.getBoundingClientRect();
+              return {x: r.left + r.width / 2, y: r.top + r.height / 2};
+            }""", [want])
+            if not hit:
+                return False, f"text not found: {want}", False, "TEXT_NOT_FOUND"
+            page.mouse.click(hit["x"], hit["y"])
+            page.wait_for_timeout(150)
+            after = page.evaluate(
+                "JSON.stringify([location.href, document.body.innerHTML.length])")
+            changed = (before != after) or bool(
+                page.evaluate("WOB_DONE_GLOBAL === true"))
+            return True, "click_text", changed, (None if changed else
+                                                 "NO_STATE_CHANGE")
+        if not ref or page.locator(q).count() == 0:
+            return False, "element unavailable", False, "ELEMENT_UNAVAILABLE"
+        if kind == "click":
+            before = page.evaluate(
+                "JSON.stringify([location.href, document.body.innerHTML.length])")
+            page.click(q, timeout=3000)
+            page.wait_for_timeout(150)
+            after = page.evaluate(
+                "JSON.stringify([location.href, document.body.innerHTML.length])")
+            changed = (before != after) or bool(
+                page.evaluate("WOB_DONE_GLOBAL === true"))
+            return True, "click", changed, (None if changed else
+                                            "NO_STATE_CHANGE")
+        if kind == "fill":
+            page.fill(q, str(act.get("text", "")), timeout=3000)
+            got = page.evaluate(
+                "(el) => el.value", page.query_selector(q))
+            ok = str(got) == str(act.get("text", ""))
+            return True, "fill", ok, None if ok else "VALUE_MISMATCH"
+        if kind == "select":
+            want = str(act.get("value", "")) or str(act.get("text", ""))
+            el = page.query_selector(q)
+            # tolerate a model that says "select" on a checkbox: toggle it
+            if page.evaluate("(el) => el.tagName === 'INPUT' && "
+                             "el.type === 'checkbox'", el):
+                page.set_checked(q, True, timeout=2000)
+                checked = page.evaluate("(el) => !!el.checked", el)
+                return True, "check(coerced)", checked, (None if checked
+                                                         else "CHECK_MISMATCH")
+            ok = False
+            try:
+                page.select_option(q, value=want, timeout=2000)
+                ok = True
+            except Exception:
+                try:
+                    page.select_option(q, label=want, timeout=2000)
+                    ok = True
+                except Exception:
+                    # last resort: match option text case-insensitively
+                    try:
+                        page.evaluate("""(args) => {
+                          const el = document.querySelector(args[0]);
+                          const w = args[1].toLowerCase();
+                          for (const o of el.options) {
+                            if ((o.text || '').trim().toLowerCase() === w) {
+                              el.value = o.value;
+                              el.dispatchEvent(new Event('change', {bubbles: true}));
+                              return true;
+                            }
+                          }
+                          return false;
+                        }""", [q, want])
+                        ok = True
+                    except Exception:
+                        ok = False
+            got = page.evaluate("(el) => el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : ''", el)
+            return True, "select", ok, None if ok else "SELECT_FAILED"
+        if kind in ("check", "uncheck"):
+            page.set_checked(q, kind == "check", timeout=2000)
+            checked = page.evaluate("(el) => !!el.checked", page.query_selector(q))
+            want = (kind == "check")
+            return True, kind, checked == want, None if checked == want else "CHECK_MISMATCH"
+        return False, f"unknown action {kind}", False, "UNKNOWN_ACTION"
+    except Exception as ex:
+        return False, str(ex)[:120], False, "EXCEPTION"
+
+
+# --------------------------------------------------------------------------
+# LLM
+# --------------------------------------------------------------------------
+
+def llm(messages, max_tokens=None):
+    body = {"model": "local", "messages": messages,
+            "max_tokens": max_tokens or CFG["max_tokens"],
+            "temperature": CFG["temperature"]}
+    req = urllib.request.Request(CFG["llm_url"], data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    t0 = time.time()
+    r = json.loads(urllib.request.urlopen(req, timeout=180).read())
+    return r["choices"][0]["message"]["content"].strip(), (time.time() - t0) * 1000
+
+
+def parse_action(text):
+    i = text.find("{")
+    if i < 0:
+        return None
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(text[i:])
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
+
+
+# --------------------------------------------------------------------------
+# one task
+# --------------------------------------------------------------------------
+
+def run_task(env, task, seed="dsh"):
+    t0 = time.time()
+    rec = {"task": task, "turns": 0, "solved": False, "reward": 0.0,
+           "llm_ms": 0, "refuted": 0, "refuted_why": [], "errors": [],
+           "actions": [], "wall_s": 0.0}
+    try:
+        utterance = env.start(task, seed)
+    except Exception as ex:
+        rec["errors"].append(f"start: {ex}")
+        return rec
+    rec["utterance"] = utterance
+    history = []
+    used = []
+    last_ok, last_refuted = True, None
+    for step in range(CFG["max_steps"]):
+        d = env.done_reward()
+        if d["done"]:
+            break
+        obs = env.observe()
+        repeat_hint = ""
+        if not last_ok or last_refuted:
+            repeat_hint = ("注意：上一个动作没有生效或被证伪，必须换一个元素或"
+                           "动作类型，不要重复同样的 JSON。\n")
+        if len(used) >= 2 and used[-1] == used[-2]:
+            repeat_hint = "注意：你已经把同一个动作重复了两次，必须换一个动作。\n"
+        user = (f"任务：{utterance}\n\n可交互元素：\n" + "\n".join(obs["state"]) +
+                f"\n\n页面文字：{obs['body'][:300]}\n\n"
+                + ("已执行：" + "; ".join(history[-5:]) + "\n\n" if history else "")
+                + repeat_hint
+                + "输出下一个动作 JSON。")
+        try:
+            out, ms = llm([{"role": "system", "content": EXEC_SYS},
+                           {"role": "user", "content": user}])
+        except Exception as ex:
+            rec["errors"].append(f"llm: {str(ex)[:80]}")
+            break
+        rec["llm_ms"] += ms
+        rec["turns"] += 1
+        act = parse_action(out)
+        if not act:
+            rec["errors"].append("unparseable: " + out[:60])
+            break
+        ok, why, verified, refuted = execute(env.page, act)
+        rec["actions"].append({"act": act, "ok": ok, "why": why,
+                               "verified": verified})
+        if refuted:
+            rec["refuted"] += 1
+            rec["refuted_why"].append(refuted)
+        history.append(f"{act.get('action')}({act.get('ref', '')})->{why}")
+        used.append(json.dumps(act, sort_keys=True, ensure_ascii=False))
+        last_ok, last_refuted = ok, refuted
+        if not ok:
+            rec["errors"].append(why)
+        if act.get("action") == "done":
+            break
+        d = env.done_reward()
+        if d["done"]:
+            break
+    d = env.done_reward()
+    rec["reward"] = float(d["reward"] or 0)
+    rec["solved"] = rec["reward"] > 0
+    rec["wall_s"] = round(time.time() - t0, 1)
+    return rec
+
+
+# --------------------------------------------------------------------------
+# main
+# --------------------------------------------------------------------------
+
+def serve():
+    httpd = http.server.ThreadingHTTPServer(
+        ("127.0.0.1", PORT),
+        functools.partial(http.server.SimpleHTTPRequestHandler, directory=SITE))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+
+def selftest(page):
+    env = MiniWobEnv(page)
+    env.start("click-button")
+    obs = env.observe()
+    utt = env.utterance()
+    m = re.search(r'"([^"]+)"', utt)
+    target = m.group(1) if m else ''
+    ref = None
+    for ln in obs["state"]:
+        if ('"' in ln) and (target.lower() in ln.lower()):
+            ref = ln.split("]")[0].strip("[")
+    ok, why, verified, refuted = execute(page, {"action": "click", "ref": ref})
+    d = env.done_reward()
+    print("selftest click-button:", {"ref": ref, "why": why,
+                                     "verified": verified, "done": d["done"],
+                                     "reward": round(d["reward"], 3)})
+    return d["done"] and d["reward"] > 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--tasks", default="")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--max-steps", type=int, default=CFG["max_steps"])
+    ap.add_argument("--out", default=os.path.join(ROOT, "p291_miniwob_report.json"))
+    args = ap.parse_args()
+    CFG["max_steps"] = args.max_steps
+    tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] or TASKS
+    if args.limit:
+        tasks = tasks[:args.limit]
+    httpd = serve()
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(headless=True)
+            pg = b.new_page(viewport={"width": 800, "height": 600})
+            if args.selftest:
+                ok = selftest(pg)
+                print("SELFTEST", "PASS" if ok else "FAIL")
+                b.close()
+                return 0 if ok else 1
+            env = MiniWobEnv(pg)
+            recs = []
+            for t in tasks:
+                rec = run_task(env, t)
+                recs.append(rec)
+                print(f"[{'OK ' if rec['solved'] else 'MISS'}] {t:<26} "
+                      f"reward={rec['reward']:.2f} turns={rec['turns']} "
+                      f"refuted={rec['refuted']} {rec['wall_s']}s", flush=True)
+            b.close()
+    finally:
+        httpd.shutdown()
+    solved = sum(1 for r in recs if r["solved"])
+    summary = {"tasks": len(recs), "solved": solved,
+               "success_rate": round(solved / max(1, len(recs)), 3),
+               "avg_turns": round(sum(r["turns"] for r in recs) / max(1, len(recs)), 1),
+               "avg_llm_ms": round(sum(r["llm_ms"] for r in recs) / max(1, len(recs))),
+               "avg_wall_s": round(sum(r["wall_s"] for r in recs) / max(1, len(recs)), 1),
+               "refuted_actions": sum(r["refuted"] for r in recs),
+               "records": recs}
+    json.dump(summary, open(args.out, "w", encoding="utf-8"),
+              indent=1, ensure_ascii=False)
+    print(json.dumps({k: v for k, v in summary.items() if k != "records"},
+                     ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

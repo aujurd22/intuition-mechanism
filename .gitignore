@@ -10,3 +10,5 @@ environment_files/
 
 p290_loop_report*.json
 fastuse_report*.json
+
+bench/miniwob-plusplus/
