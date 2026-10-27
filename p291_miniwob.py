@@ -144,6 +144,26 @@ OBS_JS = r"""
     seen.add(e); extra++;
     out.push(line(e));
   }
+  // ---- graphics / drag sources: SVG shapes and anonymous draggables --------
+  let gfx = 0;
+  for (const e of document.querySelectorAll('svg rect, svg circle, svg ellipse, ' +
+                                           'svg polygon, svg path, [draggable=true], ' +
+                                           '[class*=drag], [class*=target]')) {
+    if (gfx >= 20 || out.length >= cap) break;
+    if (seen.has(e) || !visible(e)) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width < 8 || r.height < 8) continue;
+    const st = getComputedStyle(e);
+    const fill = st.fill && st.fill !== 'none' ? st.fill : '';
+    const bg = st.backgroundColor && st.backgroundColor !== 'rgba(0, 0, 0, 0)' ? st.backgroundColor : '';
+    const txt = norm(e.innerText).slice(0, 20);
+    out.push(`[${refOf(e)}] graphic "${e.tagName.toLowerCase()}" ` +
+             `at(${Math.round(r.left)},${Math.round(r.top)}) ` +
+             `${Math.round(r.width)}x${Math.round(r.height)}` +
+             (fill ? ' fill=' + fill : '') + (bg ? ' bg=' + bg : '') +
+             (txt ? ' text=' + txt : ''));
+    seen.add(e); gfx++;
+  }
   // ---- structural rows: tables and repeated sibling groups -----------------
   const rows = [];
   const rowSeen = new Set();
@@ -218,7 +238,9 @@ EXEC_SYS = (
     "用 click 或 click_text；多级菜单先 hover 再 click；\n"
     "9. 列表/邮件/表格内容超出可视区域时用 scroll 向下翻，翻完再重新看元素列表；\n"
     "10. 给了 row 行时优先按行匹配（发件人/主题/价格等），直接 click 该行的 ref，"
-    "不要自己拼 click_text。"
+    "不要自己拼 click_text；\n"
+    "11. 拖拽用 {\"action\":\"drag\",\"ref\":源元素,\"to_ref\":目标元素}"
+    " 或 \"to_text\":\"目标文字\"，也可以给 dx/dy。"
 )
 
 
@@ -494,6 +516,49 @@ def execute(page, act):
               return el.scrollTop !== before;
             }""", [ref2, dy])
             return True, "scroll", bool(moved), (None if moved else "NO_SCROLL")
+        if kind == "drag":
+            src = page.query_selector(q)
+            box = src.bounding_box()
+            if not box:
+                return False, "source not visible", False, "NO_BOX"
+            sx = box["x"] + box["width"] / 2
+            sy = box["y"] + box["height"] / 2
+            tx, ty = None, None
+            if act.get("to_ref"):
+                tb = page.query_selector('[data-ref="%s"]' % act["to_ref"])
+                if tb:
+                    b2 = tb.bounding_box()
+                    if b2:
+                        tx = b2["x"] + b2["width"] / 2
+                        ty = b2["y"] + b2["height"] / 2
+            if tx is None and act.get("to_text"):
+                hit = page.evaluate(r"""([w]) => {
+                  const norm = (s) => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+                  const wl = norm(w);
+                  for (const e of document.querySelectorAll('body *')) {
+                    if (e.children.length) continue;
+                    if (norm(e.innerText) === wl) {
+                      const r = e.getBoundingClientRect();
+                      return {x: r.left + r.width / 2, y: r.top + r.height / 2};
+                    }
+                  }
+                  return null;
+                }""", [act["to_text"]])
+                if hit:
+                    tx, ty = hit["x"], hit["y"]
+            if tx is None:
+                tx = sx + float(act.get("dx", 0))
+                ty = sy + float(act.get("dy", 0))
+            page.mouse.move(sx, sy)
+            page.mouse.down()
+            steps = 12
+            for i in range(1, steps + 1):
+                page.mouse.move(sx + (tx - sx) * i / steps,
+                                sy + (ty - sy) * i / steps)
+                page.wait_for_timeout(8)
+            page.mouse.up()
+            page.wait_for_timeout(120)
+            return True, "drag", True, None
         if kind == "hover":
             page.hover(q, timeout=3000)
             page.wait_for_timeout(200)
@@ -594,6 +659,7 @@ def parse_actions(text):
 # --------------------------------------------------------------------------
 
 def reflex_actions(utterance, obs):
+    utterance = str(utterance or "")
     """Return an action list for well-known instruction shapes, else None."""
     m = re.search(r'Click (?:on )?the "([^"]+)"', utterance)
     if m:
@@ -630,11 +696,15 @@ def run_task(env, task, seed="dsh"):
     except Exception as ex:
         rec["errors"].append(f"start: {ex}")
         return rec
+    utterance = str(utterance or "")
     rec["utterance"] = utterance
     # ---- reflex tier: zero-LLM deterministic path -------------------------
     if CFG.get("reflex", True):
         r_obs = env.observe()
-        r_acts = reflex_actions(utterance, r_obs)
+        try:
+            r_acts = reflex_actions(utterance, r_obs)
+        except Exception:
+            r_acts = None
         if r_acts:
             for act in r_acts:
                 ok, why, verified, refuted = execute(env.page, act)
@@ -781,6 +851,7 @@ def main():
     ap.add_argument("--tasks", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--split", default="all", choices=["all", "dev", "holdout"])
+    ap.add_argument("--all", action="store_true", help="run all task files")
     ap.add_argument("--max-steps", type=int, default=CFG["max_steps"])
     ap.add_argument("--out", default=os.path.join(ROOT, "p291_miniwob_report.json"))
     ap.add_argument("--llm", default="local", choices=["local", "ark", "ark2"])
@@ -800,7 +871,12 @@ def main():
     CFG["escalate_after"] = args.escalate_after
     CFG["reflex"] = not args.no_reflex
     CFG["task_timeout"] = args.task_timeout
-    tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] or TASKS
+    if args.all:
+        import glob as _glob
+        tasks = sorted(os.path.splitext(os.path.basename(f))[0]
+                       for f in _glob.glob(os.path.join(SITE, "miniwob", "*.html")))
+    else:
+        tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] or TASKS
     if args.split == "dev":
         tasks = tasks[:len(tasks) // 2]
     elif args.split == "holdout":
@@ -822,7 +898,13 @@ def main():
             recs = []
             for t in tasks:
                 CFG["deadline"] = time.time() + args.task_timeout
-                rec = run_task(env, t)
+                try:
+                    rec = run_task(env, t)
+                except Exception as ex:
+                    rec = {"task": t, "solved": False, "reward": 0.0,
+                           "turns": 0, "llm_ms": 0, "refuted": 0,
+                           "refuted_why": [], "actions": [], "wall_s": 0.0,
+                           "errors": ["crash: " + str(ex)[:160]]}
                 if (args.retry_strong and not rec["solved"]
                         and CFG.get("chain") and len(CFG["chain"]) > 1):
                     saved_chain, saved_prov = CFG["chain"], CFG.get("provider")
