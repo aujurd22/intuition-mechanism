@@ -106,6 +106,14 @@ OBS_JS = r"""
       const opts = Array.from(e.options).map(o => o.text).slice(0, 8).join('/');
       extra += ` options="${opts}"`;
     }
+    if (tag === 'button' || (tag === 'input' && (e.type === 'submit' || e.type === 'button')) ||
+        (e.getAttribute && e.getAttribute('role') === 'button')) {
+      const label = (txt + ' ' + (e.value || '') + ' ' + (e.getAttribute('aria-label') || '')).toLowerCase();
+      if (/\b(send|submit|save|confirm|go|ok|apply|continue|next|finish|done|发送|提交|保存|确认|继续)\b/.test(label) ||
+          /send|submit|save|confirm|发送|提交|保存|确认/.test(label)) {
+        extra += ' [primary]';
+      }
+    }
     return `[${refOf(e)}] ${tag} "${id} ${txt}"${extra}`;
   };
   const overlay = (() => {
@@ -240,7 +248,9 @@ EXEC_SYS = (
     "10. 给了 row 行时优先按行匹配（发件人/主题/价格等），直接 click 该行的 ref，"
     "不要自己拼 click_text；\n"
     "11. 拖拽用 {\"action\":\"drag\",\"ref\":源元素,\"to_ref\":目标元素}"
-    " 或 \"to_text\":\"目标文字\"，也可以给 dx/dy。"
+    " 或 \"to_text\":\"目标文字\"，也可以给 dx/dy；\n"
+    "12. 图标类元素（graphic 行带 at(x,y)）可以用 {\"action\":\"click_xy\","
+    "\"x\":数字,\"y\":数字} 按坐标点。"
 )
 
 
@@ -549,6 +559,16 @@ def execute(page, act):
             if tx is None:
                 tx = sx + float(act.get("dx", 0))
                 ty = sy + float(act.get("dy", 0))
+            if act.get("to_ref") and page.evaluate(
+                    "(sel) => { const e = document.querySelector(sel);"
+                    " return !!(e && e.draggable); }", q):
+                try:
+                    page.drag_and_drop(q, '[data-ref="%s"]' % act["to_ref"],
+                                       timeout=3000)
+                    page.wait_for_timeout(120)
+                    return True, "drag(html5)", True, None
+                except Exception:
+                    pass
             page.mouse.move(sx, sy)
             page.mouse.down()
             steps = 12
@@ -559,6 +579,19 @@ def execute(page, act):
             page.mouse.up()
             page.wait_for_timeout(120)
             return True, "drag", True, None
+        if kind == "click_xy":
+            x, y = float(act.get("x", 0)), float(act.get("y", 0))
+            if x <= 0 or y <= 0:
+                return False, "bad coords", False, "BAD_COORDS"
+            before = page.evaluate(
+                "JSON.stringify([location.href, document.body.innerHTML.length])")
+            page.mouse.click(x, y)
+            page.wait_for_timeout(150)
+            after = page.evaluate(
+                "JSON.stringify([location.href, document.body.innerHTML.length])")
+            changed = (before != after) or bool(
+                page.evaluate("WOB_DONE_GLOBAL === true"))
+            return True, "click_xy", changed, (None if changed else "NO_STATE_CHANGE")
         if kind == "hover":
             page.hover(q, timeout=3000)
             page.wait_for_timeout(200)
