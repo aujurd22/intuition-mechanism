@@ -118,3 +118,27 @@ python p291_miniwob.py --llm ark2  --max-steps 8     # 云端 glm-5.3
 4. **动作层**：Playwright 的 actionability 等待约 100-200ms，可退化为 JS 直接派发（有语义风险）；
 5. **宏回放**：同一流程第二次执行 0 LLM，接近 0.2s/步；
 6. **状态瘦身**：只喂前 40 个元素，prefill 更短。
+
+## P296：换可关思考的模型（doubao-seed-2.1-lite）
+
+glm-5.3 是推理模型：prompt 一大就把 token 花在隐藏推理上，content 返回空；
+提高 max_tokens 又让单次调用涨到 ~20s。同一 Ark key 换 **doubao-seed-2.1-lite +
+`thinking:{type:disabled}`**（实测 /api/plan/v3 支持）：
+
+| 配置 | 解出 | 平均耗时 | 空返回 |
+|---|---|---|---|
+| glm-5.3（推理） | 18/24 | 20.8s | 有（长上下文时） |
+| **doubao-2.1-lite（关思考）** | **18/24** | **6.4s** | 无 |
+| 级联 local→doubao | **18/24** | **5.3s** | 无 |
+
+单次调用 2.7s → 0.99s。同时 book-flight 首次解出（0.79），说明模型不是唯一瓶颈。
+
+### 剩余 6 个失败的根因（诊断后）
+
+- **email ×4**：Forward/Delete/Reply 是**纯图标**（`div` + background-image，
+  没文字、没 aria-label），观察里叫不出名字；点"Forward"命中容器，compose 面板
+  根本不打开。这是通用问题（真实网站的图标工具栏一模一样），
+  解法是图标接地（aria-label/title/alt/背景图 + set-of-marks 视觉兜底），
+  不是评测专属技巧。
+- **find-word**：算术/计数，模型能力问题（doubao 错、glm 对，属方差）。
+- **click-menu**：层级菜单需要先 hover 展开，观察没有层级信息。

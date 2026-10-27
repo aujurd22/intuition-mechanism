@@ -330,7 +330,14 @@ def execute(page, act):
         if kind == "click":
             before = page.evaluate(
                 "JSON.stringify([location.href, document.body.innerHTML.length])")
-            page.click(q, timeout=3000)
+            try:
+                page.click(q, timeout=2500)
+            except Exception:
+                # covered / not stable: fall back to DOM click (still fires handlers)
+                page.evaluate("""(sel) => {
+                  const el = document.querySelector(sel);
+                  if (el) { el.scrollIntoView({block: 'center'}); el.click(); }
+                }""", q)
             page.wait_for_timeout(150)
             after = page.evaluate(
                 "JSON.stringify([location.href, document.body.innerHTML.length])")
@@ -478,9 +485,13 @@ def _ark2_key():
 ARK2_KEY = _ark2_key()
 
 
+ARK2_MODEL = os.environ.get("ARK2_MODEL", "doubao-seed-2.1-lite")
+
+
 def _llm_ark2(messages, max_tokens=None):
-    body = {"model": "glm-5.3-flash", "messages": messages,
-            "max_tokens": max_tokens or 2000, "temperature": 0.1}
+    body = {"model": ARK2_MODEL, "messages": messages,
+            "max_tokens": max_tokens or 500, "temperature": 0.1,
+            "thinking": {"type": "disabled"}}
     req = urllib.request.Request(ARK2_URL, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json",
                                           "Authorization": "Bearer " + ARK2_KEY})
