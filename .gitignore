@@ -7,3 +7,6 @@ __pycache__/
 node_modules/
 arc.env
 environment_files/
+
+p290_loop_report*.json
+fastuse_report*.json

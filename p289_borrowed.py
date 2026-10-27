@@ -36,9 +36,13 @@ def set_of_marks(png_bytes, detections):
     return buf.getvalue(), mark_map
 
 
-def enforce_claims(action, ref_exists=True):
+def enforce_claims(action, ref_exists=True, mechanical=False):
     if not ref_exists:
         return False, "ELEMENT_UNAVAILABLE"
+    if mechanical:
+        # reflex tier: no LLM claim exists; correctness is checked after the
+        # action against the DOM property (post_spec), not by self-report.
+        return True, "mechanical (verified by post-action spec)"
     claims = action.get("claims") or []
     if not claims:
         return False, "NO_CLAIMS - every action must predict its outcome"
