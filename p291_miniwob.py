@@ -40,7 +40,8 @@ PORT = 8791
 
 CFG = {"llm_url": "http://127.0.0.1:8499/v1/chat/completions",
        "max_tokens": 400, "temperature": 0.1,
-       "max_steps": 8, "element_cap": 120, "provider": "local"}
+       "max_steps": 8, "element_cap": 120, "provider": "local", "batch": 3,
+       "task_timeout": 25.0}
 
 # 24-task subset (DOM-form-like tasks; drag/draw/canvas tasks excluded on
 # purpose and reported separately).
@@ -128,6 +129,8 @@ EXEC_SYS = (
     "4. select 的 value 用元素列表 options= 里给出的选项文字；\n"
     "5. 只有任务明确说 press Enter 时才用 press_enter；否则填完/选完后"
     "点击页面上的 Submit / Done / Go 按钮；\n"
+    "5b. 可以一次给多个动作：{\"actions\":[动作,动作,...]}（最多 3 个），"
+    "但后一个动作依赖前一个结果时只给 1 个；\n"
     "6. 任务已完成、页面已给出结果时用 done；\n"
     "7. 如果上一轮动作没有生效，不要重复同一个动作，换一个元素或动作类型；\n"
     "8. 复选框（checkbox）用 check；下拉框（select）用 select；菜单/链接/列表项"
@@ -374,10 +377,11 @@ def _llm_ark2(messages, max_tokens=None):
     return (msg.get("content") or "").strip(), (time.time() - t0) * 1000
 
 
-def llm(messages, max_tokens=None):
-    if CFG.get("provider") == "ark2":
+def llm(messages, max_tokens=None, provider=None):
+    provider = provider or CFG.get("provider")
+    if provider == "ark2":
         return _llm_ark2(messages, max_tokens)
-    if CFG.get("provider") == "ark":
+    if provider == "ark":
         import p282_fastuse as P
         sysmsg = messages[0]["content"] if messages and messages[0].get("role") == "system" else ""
         usr = messages[-1]["content"]
@@ -393,14 +397,50 @@ def llm(messages, max_tokens=None):
 
 
 def parse_action(text):
+    acts = parse_actions(text)
+    return acts[0] if acts else None
+
+
+def parse_actions(text):
     i = text.find("{")
     if i < 0:
-        return None
+        return []
     try:
         obj, _ = json.JSONDecoder().raw_decode(text[i:])
-        return obj if isinstance(obj, dict) else None
     except Exception:
-        return None
+        return []
+    if not isinstance(obj, dict):
+        return []
+    if isinstance(obj.get("actions"), list):
+        return [a for a in obj["actions"] if isinstance(a, dict)]
+    return [obj]
+
+
+# --------------------------------------------------------------------------
+# reflex tier: deterministic actions with zero LLM calls
+# --------------------------------------------------------------------------
+
+def reflex_actions(utterance, obs):
+    """Return an action list for well-known instruction shapes, else None."""
+    m = re.search(r'Click (?:on )?the "([^"]+)"', utterance)
+    if m:
+        return [{"action": "click_text", "text": m.group(1)}]
+    m = re.search(r'Enter "([^"]+)" into the text field', utterance)
+    if m:
+        text = m.group(1)
+        ref = None
+        for ln in obs["state"]:
+            if " input " in ln and 'type=' not in ln:
+                ref = ln.split("]")[0].strip("[")
+                break
+        acts = []
+        if ref:
+            acts.append({"action": "fill", "ref": ref, "text": text})
+        sub = re.search(r'(?:press|click) "?([A-Za-z]+)"?', utterance)
+        if sub:
+            acts.append({"action": "click_text", "text": sub.group(1)})
+        return acts or None
+    return None
 
 
 # --------------------------------------------------------------------------
@@ -418,14 +458,43 @@ def run_task(env, task, seed="dsh"):
         rec["errors"].append(f"start: {ex}")
         return rec
     rec["utterance"] = utterance
+    # ---- reflex tier: zero-LLM deterministic path -------------------------
+    if CFG.get("reflex", True):
+        r_obs = env.observe()
+        r_acts = reflex_actions(utterance, r_obs)
+        if r_acts:
+            for act in r_acts:
+                ok, why, verified, refuted = execute(env.page, act)
+                rec["actions"].append({"act": act, "ok": ok, "why": why,
+                                       "verified": verified, "reflex": True})
+                if env.done_reward()["done"]:
+                    break
+            d = env.done_reward()
+            if d["done"]:
+                rec["reward"] = float(d["reward"] or 0)
+                rec["solved"] = rec["reward"] > 0
+                rec["reflex_solved"] = True
+                rec["wall_s"] = round(time.time() - t0, 1)
+                return rec
     history = []
     used = []
     last_ok, last_refuted = True, None
-    for step in range(CFG["max_steps"]):
+    steps = 0
+    rec.update({"observe_ms": 0, "action_ms": 0, "escalated": False})
+    chain = CFG.get("chain") or [CFG.get("provider", "local")]
+    pi = 0
+    esc_at = CFG.get("escalate_after", 3)
+    while steps < CFG["max_steps"]:
+        if time.time() > (CFG.get("deadline") or
+                         t0 + CFG.get("task_timeout", 1e9)):
+            rec["errors"].append("task timeout")
+            break
         d = env.done_reward()
         if d["done"]:
             break
+        t_obs = time.time()
         obs = env.observe()
+        rec["observe_ms"] += round((time.time() - t_obs) * 1000)
         repeat_hint = ""
         if not last_ok or last_refuted:
             repeat_hint = ("注意：上一个动作没有生效或被证伪，必须换一个元素或"
@@ -436,34 +505,55 @@ def run_task(env, task, seed="dsh"):
                 f"\n\n页面文字：{obs['body'][:1200]}\n\n"
                 + ("已执行：" + "; ".join(history[-5:]) + "\n\n" if history else "")
                 + repeat_hint
-                + "输出下一个动作 JSON。")
+                + f"输出动作 JSON（最多 {CFG['batch']} 个动作，放在 actions 数组里；"
+                "后一个依赖前一个结果时只给 1 个）。")
         try:
             out, ms = llm([{"role": "system", "content": EXEC_SYS},
-                           {"role": "user", "content": user}])
+                           {"role": "user", "content": user}],
+                          provider=chain[min(pi, len(chain) - 1)])
         except Exception as ex:
             rec["errors"].append(f"llm: {str(ex)[:80]}")
             break
         rec["llm_ms"] += ms
         rec["turns"] += 1
-        act = parse_action(out)
-        if not act:
+        acts = parse_actions(out)[:CFG["batch"]]
+        if not acts:
             rec["errors"].append("unparseable: " + out[:60])
             break
-        ok, why, verified, refuted = execute(env.page, act)
-        rec["actions"].append({"act": act, "ok": ok, "why": why,
-                               "verified": verified})
-        if refuted:
-            rec["refuted"] += 1
-            rec["refuted_why"].append(refuted)
-        history.append(f"{act.get('action')}({act.get('ref', '')})->{why}")
-        used.append(json.dumps(act, sort_keys=True, ensure_ascii=False))
-        last_ok, last_refuted = ok, refuted
-        if not ok:
-            rec["errors"].append(why)
-        if act.get("action") == "done":
-            break
-        d = env.done_reward()
-        if d["done"]:
+        batch_ended = False
+        for act in acts:
+            if steps >= CFG["max_steps"]:
+                break
+            t_act = time.time()
+            ok, why, verified, refuted = execute(env.page, act)
+            rec["action_ms"] += round((time.time() - t_act) * 1000)
+            steps += 1
+            rec["actions"].append({"act": act, "ok": ok, "why": why,
+                                   "verified": verified})
+            if refuted:
+                rec["refuted"] += 1
+                rec["refuted_why"].append(refuted)
+            history.append(f"{act.get('action')}({act.get('ref', '')})->{why}")
+            used.append(json.dumps(act, sort_keys=True, ensure_ascii=False))
+            last_ok, last_refuted = ok, refuted
+            if not ok:
+                rec["errors"].append(why)
+            if act.get("action") == "done":
+                batch_ended = True
+                break
+            d = env.done_reward()
+            if d["done"]:
+                batch_ended = True
+                break
+            if not ok or refuted:
+                break          # stale batch: re-observe before continuing
+        rec["steps"] = steps
+        if pi < len(chain) - 1 and steps >= esc_at:
+            pi += 1
+            rec["escalated"] = True
+            history.append("escalate->" + chain[pi])
+            rec["errors"].append("escalated to " + chain[pi])
+        if batch_ended:
             break
     d = env.done_reward()
     rec["reward"] = float(d["reward"] or 0)
@@ -511,9 +601,22 @@ def main():
     ap.add_argument("--max-steps", type=int, default=CFG["max_steps"])
     ap.add_argument("--out", default=os.path.join(ROOT, "p291_miniwob_report.json"))
     ap.add_argument("--llm", default="local", choices=["local", "ark", "ark2"])
+    ap.add_argument("--batch", type=int, default=3)
+    ap.add_argument("--chain", default="", help="provider cascade, e.g. local,ark2")
+    ap.add_argument("--escalate-after", type=int, default=3)
+    ap.add_argument("--no-reflex", action="store_true")
+    ap.add_argument("--task-timeout", type=float, default=25.0)
+    ap.add_argument("--retry-strong", action="store_true",
+                    help="on failure, rerun the task with the strongest provider")
     args = ap.parse_args()
     CFG["max_steps"] = args.max_steps
     CFG["provider"] = args.llm
+    CFG["batch"] = max(1, args.batch)
+    if args.chain:
+        CFG["chain"] = [x.strip() for x in args.chain.split(",") if x.strip()]
+    CFG["escalate_after"] = args.escalate_after
+    CFG["reflex"] = not args.no_reflex
+    CFG["task_timeout"] = args.task_timeout
     tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] or TASKS
     if args.limit:
         tasks = tasks[:args.limit]
@@ -531,7 +634,18 @@ def main():
             env = MiniWobEnv(pg)
             recs = []
             for t in tasks:
+                CFG["deadline"] = time.time() + args.task_timeout
                 rec = run_task(env, t)
+                if (args.retry_strong and not rec["solved"]
+                        and CFG.get("chain") and len(CFG["chain"]) > 1):
+                    saved_chain, saved_prov = CFG["chain"], CFG.get("provider")
+                    CFG["chain"], CFG["provider"] = None, saved_chain[-1]
+                    rec2 = run_task(env, t)
+                    rec2["retried_strong"] = True
+                    rec2["first_try_reward"] = rec["reward"]
+                    rec = rec2
+                    CFG["chain"], CFG["provider"] = saved_chain, saved_prov
+                CFG["deadline"] = None
                 recs.append(rec)
                 print(f"[{'OK ' if rec['solved'] else 'MISS'}] {t:<26} "
                       f"reward={rec['reward']:.2f} turns={rec['turns']} "

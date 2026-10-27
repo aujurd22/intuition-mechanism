@@ -1,0 +1,453 @@
+{
+ "tasks": 12,
+ "solved": 11,
+ "success_rate": 0.917,
+ "avg_turns": 1.2,
+ "avg_llm_ms": 770,
+ "avg_wall_s": 1.5,
+ "refuted_actions": 2,
+ "records": [
+  {
+   "task": "click-button",
+   "turns": 0,
+   "solved": true,
+   "reward": 0.9954166666666666,
+   "llm_ms": 0,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click_text",
+      "text": "Next"
+     },
+     "ok": true,
+     "why": "click_text:BUTTON",
+     "verified": true,
+     "reflex": true
+    }
+   ],
+   "wall_s": 0.8,
+   "utterance": "Click on the \"Next\" button.",
+   "reflex_solved": true
+  },
+  {
+   "task": "click-button-sequence",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9758333333333333,
+   "llm_ms": 963.2792472839355,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1",
+      "text": "button ONE"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e2",
+      "text": "button TWO"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 1.8,
+   "utterance": "Click button ONE, then click button TWO.",
+   "observe_ms": 3,
+   "action_ms": 369,
+   "escalated": false,
+   "steps": 2
+  },
+  {
+   "task": "click-test",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9844666666666667,
+   "llm_ms": 644.277811050415,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1",
+      "text": "id=subbtn Click Me!"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 1.3,
+   "utterance": "Click the button.",
+   "observe_ms": 2,
+   "action_ms": 192,
+   "escalated": false,
+   "steps": 1
+  },
+  {
+   "task": "click-test-2",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9908333333333333,
+   "llm_ms": 272.4189758300781,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1",
+      "text": "button ONE"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 0.9,
+   "utterance": "Click button ONE.",
+   "observe_ms": 4,
+   "action_ms": 170,
+   "escalated": false,
+   "steps": 1
+  },
+  {
+   "task": "click-link",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9910333333333333,
+   "llm_ms": 246.64545059204102,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click_text",
+      "text": "odio."
+     },
+     "ok": true,
+     "why": "click_text:SPAN",
+     "verified": true
+    }
+   ],
+   "wall_s": 0.9,
+   "utterance": "Click on the link \"odio.\".",
+   "observe_ms": 2,
+   "action_ms": 177,
+   "escalated": false,
+   "steps": 1
+  },
+  {
+   "task": "click-option",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9858333333333333,
+   "llm_ms": 452.2991180419922,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "select",
+      "ref": "e5",
+      "value": "n2"
+     },
+     "ok": true,
+     "why": "check(coerced)",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e6",
+      "text": "Submit"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 1.2,
+   "utterance": "Select n2 and click Submit.",
+   "observe_ms": 3,
+   "action_ms": 285,
+   "escalated": false,
+   "steps": 2
+  },
+  {
+   "task": "click-dialog",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9909666666666667,
+   "llm_ms": 246.86408042907715,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1",
+      "text": "Close"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 1.0,
+   "utterance": "Close the dialog box by clicking the \"x\".",
+   "observe_ms": 2,
+   "action_ms": 184,
+   "escalated": false,
+   "steps": 1
+  },
+  {
+   "task": "click-dialog-2",
+   "turns": 2,
+   "solved": true,
+   "reward": 0.9864666666666667,
+   "llm_ms": 499.4792938232422,
+   "refuted": 1,
+   "refuted_why": [
+    "UNKNOWN_ACTION"
+   ],
+   "errors": [
+    "unknown action None"
+   ],
+   "actions": [
+    {
+     "act": {
+      "ref": "e2",
+      "text": "Cancel",
+      "value": ""
+     },
+     "ok": false,
+     "why": "unknown action None",
+     "verified": false
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e2",
+      "text": "Cancel"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 1.2,
+   "utterance": "Click the button in the dialog box labeled \"Cancel\".",
+   "observe_ms": 5,
+   "action_ms": 190,
+   "escalated": false,
+   "steps": 2
+  },
+  {
+   "task": "click-checkboxes",
+   "turns": 2,
+   "solved": true,
+   "reward": 0.92505,
+   "llm_ms": 3833.8468074798584,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [
+    "escalated to ark2"
+   ],
+   "actions": [
+    {
+     "act": {
+      "action": "check",
+      "ref": "e1",
+      "text": "barYgH"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e3",
+      "text": "2cYH"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e4",
+      "text": "28iD"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e6"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 4.9,
+   "utterance": "Select barYgH, 2cYH, 28iD and click Submit.",
+   "observe_ms": 4,
+   "action_ms": 539,
+   "escalated": true,
+   "steps": 4
+  },
+  {
+   "task": "click-checkboxes-soft",
+   "turns": 1,
+   "solved": false,
+   "reward": -0.3333333333333333,
+   "llm_ms": 670.7062721252441,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "check",
+      "ref": "e1",
+      "text": "begin"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e7",
+      "text": "Submit"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 1.5,
+   "utterance": "Select words similar to homes, televisions, vehicle, chop, begin and click Submit.",
+   "observe_ms": 2,
+   "action_ms": 293,
+   "escalated": false,
+   "steps": 2
+  },
+  {
+   "task": "click-checkboxes-transfer",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.98005,
+   "llm_ms": 658.0250263214111,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [
+    "escalated to ark2"
+   ],
+   "actions": [
+    {
+     "act": {
+      "action": "check",
+      "ref": "e3",
+      "text": "kDR2cY"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e1",
+      "text": "arYg"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e7",
+      "text": "Submit"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 1.6,
+   "utterance": "Select kDR2cY, arYg and click Submit.",
+   "observe_ms": 2,
+   "action_ms": 421,
+   "escalated": true,
+   "steps": 3
+  },
+  {
+   "task": "click-tab",
+   "turns": 2,
+   "solved": true,
+   "reward": 0.9825666666666667,
+   "llm_ms": 757.50732421875,
+   "refuted": 1,
+   "refuted_why": [
+    "UNKNOWN_ACTION"
+   ],
+   "errors": [
+    "unknown action None"
+   ],
+   "actions": [
+    {
+     "act": {
+      "ref": "e5",
+      "text": "Tab #3"
+     },
+     "ok": false,
+     "why": "unknown action None",
+     "verified": false
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e5",
+      "text": " Tab #3"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 1.4,
+   "utterance": "Click on Tab #3.",
+   "observe_ms": 3,
+   "action_ms": 186,
+   "escalated": false,
+   "steps": 2
+  }
+ ]
+}
