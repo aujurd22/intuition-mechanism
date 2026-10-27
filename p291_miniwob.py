@@ -250,7 +250,9 @@ EXEC_SYS = (
     "11. 拖拽用 {\"action\":\"drag\",\"ref\":源元素,\"to_ref\":目标元素}"
     " 或 \"to_text\":\"目标文字\"，也可以给 dx/dy；\n"
     "12. 图标类元素（graphic 行带 at(x,y)）可以用 {\"action\":\"click_xy\","
-    "\"x\":数字,\"y\":数字} 按坐标点。"
+    "\"x\":数字,\"y\":数字} 按坐标点；\n"
+    "13. 菜单/下拉/对话框可以用 {\"action\":\"key\",\"key\":\"Enter|Escape|Tab|"
+    "ArrowDown|ArrowUp|Space\"} 发键盘。"
 )
 
 
@@ -613,6 +615,18 @@ def execute(page, act):
             page.mouse.up()
             page.wait_for_timeout(120)
             return True, "drag", True, None
+        if kind == "key":
+            key = str(act.get("key", "Enter"))
+            before = page.evaluate(
+                "JSON.stringify([location.href, document.body.innerHTML.length])")
+            page.keyboard.press(key)
+            page.wait_for_timeout(150)
+            after = page.evaluate(
+                "JSON.stringify([location.href, document.body.innerHTML.length])")
+            changed = (before != after) or bool(
+                page.evaluate("WOB_DONE_GLOBAL === true"))
+            return True, "key:" + key, changed, (None if changed else
+                                                 "NO_STATE_CHANGE")
         if kind == "click_xy":
             x, y = float(act.get("x", 0)), float(act.get("y", 0))
             if x <= 0 or y <= 0:
