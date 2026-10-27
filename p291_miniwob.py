@@ -440,6 +440,24 @@ def execute(page, act):
                         page.evaluate("WOB_DONE_GLOBAL === true"))
                     if changed:
                         return True, "click(mouse-seq)", True, None
+            if not changed:
+                # the click handler may sit on an ancestor: try each level
+                for lvl in range(1, 5):
+                    try:
+                        pg2 = page
+                        pg2.evaluate("""(args) => {
+                          const [sel, n] = args;
+                          let el = document.querySelector(sel);
+                          for (let i = 0; i < n && el; i++) el = el.parentElement;
+                          if (el) { el.scrollIntoView({block: 'center'}); el.click(); }
+                        }""", [q, lvl])
+                    except Exception:
+                        break
+                    page.wait_for_timeout(120)
+                    after3 = page.evaluate(
+                        "JSON.stringify([location.href, document.body.innerHTML.length])")
+                    if (after3 != before) or bool(page.evaluate("WOB_DONE_GLOBAL === true")):
+                        return True, "click(ancestor-%d)" % lvl, True, None
             return True, "click", changed, (None if changed else
                                             "NO_STATE_CHANGE")
         if kind == "fill":
