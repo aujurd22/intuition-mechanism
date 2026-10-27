@@ -424,6 +424,22 @@ def execute(page, act):
                 "JSON.stringify([location.href, document.body.innerHTML.length])")
             changed = (before != after) or bool(
                 page.evaluate("WOB_DONE_GLOBAL === true"))
+            if not changed:
+                # handlers bound to mousedown/d3 need the full sequence
+                box = page.query_selector(q).bounding_box()
+                if box:
+                    cx, cy = (box["x"] + box["width"] / 2,
+                              box["y"] + box["height"] / 2)
+                    page.mouse.move(cx, cy)
+                    page.mouse.down()
+                    page.mouse.up()
+                    page.wait_for_timeout(120)
+                    after2 = page.evaluate(
+                        "JSON.stringify([location.href, document.body.innerHTML.length])")
+                    changed = (after2 != before) or bool(
+                        page.evaluate("WOB_DONE_GLOBAL === true"))
+                    if changed:
+                        return True, "click(mouse-seq)", True, None
             return True, "click", changed, (None if changed else
                                             "NO_STATE_CHANGE")
         if kind == "fill":
