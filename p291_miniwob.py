@@ -59,6 +59,7 @@ OBS_JS = r"""
 (cap) => {
   const skip = new Set(['reward-display','sync-task-cover','episode-id',
                         'query','reward-last','episode-counter','countdown']);
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const CORE = 'button, input, select, textarea, a, [onclick], [role=link], ' +
                '[role=button], [role=checkbox], [role=option], [role=tab], ' +
                '[role=menuitem], [role=listitem], [contenteditable], td, li';
@@ -66,54 +67,100 @@ OBS_JS = r"""
                 '[class*=thread], [class*=row], [class*=card], [class*=menu], ' +
                 '[class*=option], [class*=entry], [class*=item]';
   document.querySelectorAll('[data-ref]').forEach(e => e.removeAttribute('data-ref'));
-  const seen = new Set();
-  const cands = [];
-  for (const e of document.querySelectorAll(CORE)) { cands.push(e); seen.add(e); }
-  let extra = 0;
-  for (const e of document.querySelectorAll(EXTRA)) {
-    if (seen.has(e) || extra >= 16) continue;
-    if (e.closest('button, input, select, textarea, a')) continue;
-    const t = (e.innerText || '').replace(/\s+/g, ' ').trim();
-    if (!t) continue;
-    if (e.children.length > 4) continue;
-    cands.push(e); seen.add(e); extra++;
-  }
-  const out = [];
   let i = 0;
-  for (const e of cands) {
-    if (skip.has(e.id)) continue;
-    if (e.closest('#reward-display, #sync-task-cover')) continue;
+  const refOf = (e) => {
+    if (!e.getAttribute('data-ref')) e.setAttribute('data-ref', 'e' + (++i));
+    return e.getAttribute('data-ref');
+  };
+  const visible = (e) => {
+    if (!e) return false;
     const r = e.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2) continue;
-    if (e.offsetParent === null) continue;
-    const ref = 'e' + (++i);
-    e.setAttribute('data-ref', ref);
+    return r.width >= 2 && r.height >= 2 && e.offsetParent !== null;
+  };
+  const line = (e) => {
     const tag = e.tagName.toLowerCase();
     const id = e.id ? ' id=' + e.id : '';
-    let txt = (e.innerText || e.getAttribute('aria-label') ||
-               e.getAttribute('placeholder') || '').replace(/\s+/g, ' ').trim();
-    if (!txt && e.labels && e.labels.length) {
-      txt = (e.labels[0].innerText || '').replace(/\s+/g, ' ').trim();
-    }
-    if (!txt && e.closest('label')) {
-      txt = (e.closest('label').innerText || '').replace(/\s+/g, ' ').trim();
-    }
+    let txt = norm(e.innerText || e.getAttribute('aria-label') ||
+                   e.getAttribute('placeholder'));
+    if (!txt && e.labels && e.labels.length) txt = norm(e.labels[0].innerText);
+    if (!txt && e.closest && e.closest('label')) txt = norm(e.closest('label').innerText);
     txt = txt.slice(0, 40);
-    let extraStr = '';
+    let extra = '';
     if (tag === 'input') {
-      if (e.type === 'checkbox') extraStr = e.checked ? ' [checked]' : ' [unchecked]';
-      else extraStr = ` value="${(e.value || '').slice(0, 30)}"`;
+      if (e.type === 'checkbox') extra = e.checked ? ' [checked]' : ' [unchecked]';
+      else extra = ` value="${(e.value || '').slice(0, 30)}"`;
     } else if (tag === 'select') {
       const o = e.options[e.selectedIndex];
-      extraStr = ` selected="${o ? o.text : ''}"`;
+      extra = ` selected="${o ? o.text : ''}"`;
       const opts = Array.from(e.options).map(o => o.text).slice(0, 8).join('/');
-      extraStr += ` options="${opts}"`;
+      extra += ` options="${opts}"`;
     }
-    out.push(`[${ref}] ${tag} "${id} ${txt}"${extraStr}`);
+    return `[${refOf(e)}] ${tag} "${id} ${txt}"${extra}`;
+  };
+  const out = [];
+  const seen = new Set();
+  for (const e of document.querySelectorAll(CORE)) {
+    if (skip.has(e.id) || e.closest('#reward-display, #sync-task-cover')) continue;
+    if (!visible(e)) continue;
+    seen.add(e);
+    out.push(line(e));
     if (out.length >= cap) break;
   }
-  const body = (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 1800);
-  return {state: out, body: body};
+  let extra = 0;
+  for (const e of document.querySelectorAll(EXTRA)) {
+    if (seen.has(e) || extra >= 12 || out.length >= cap) continue;
+    if (e.closest('button, input, select, textarea, a')) continue;
+    if (!visible(e)) continue;
+    const t = norm(e.innerText);
+    if (!t || e.children.length > 4) continue;
+    seen.add(e); extra++;
+    out.push(line(e));
+  }
+  // ---- structural rows: tables and repeated sibling groups -----------------
+  const rows = [];
+  const rowSeen = new Set();
+  const addRow = (el, txt) => {
+    if (!el || rowSeen.has(el) || rows.length >= 20) return;
+    if (el.closest('#reward-display, #sync-task-cover')) return;
+    txt = norm(txt).slice(0, 160);
+    if (!txt) return;
+    rowSeen.add(el);
+    rows.push(`[${refOf(el)}] row "${txt}"`);
+  };
+  for (const tr of document.querySelectorAll('table tr')) {
+    if (!visible(tr)) continue;
+    const cells = Array.from(tr.querySelectorAll('td,th')).map(c => norm(c.innerText)).filter(Boolean);
+    if (cells.length >= 2) addRow(tr, cells.join(' | '));
+  }
+  for (const parent of document.querySelectorAll('div, ul, ol, section, article, tbody')) {
+    if (parent.closest('table')) continue;
+    const kids = Array.from(parent.children);
+    if (kids.length < 3) continue;
+    const groups = new Map();
+    for (const k of kids) {
+      const key = k.className || k.tagName;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(k);
+    }
+    for (const grp of groups.values()) {
+      if (grp.length < 3) continue;
+      const texts = grp.map(k => norm(k.innerText));
+      if (texts.some(t => t.length < 5 || t.length > 200)) continue;
+      grp.forEach((el, idx) => addRow(el, texts[idx]));
+    }
+  }
+  const scrollables = [];
+  for (const e of document.querySelectorAll('*')) {
+    const st = getComputedStyle(e);
+    if ((st.overflowY === 'auto' || st.overflowY === 'scroll') &&
+        e.scrollHeight > e.clientHeight + 10) {
+      scrollables.push({tag: e.tagName, cls: String(e.className).slice(0, 30),
+                        sh: e.scrollHeight, ch: e.clientHeight,
+                        top: Math.round(e.scrollTop)});
+    }
+  }
+  const body = norm(document.body.innerText).slice(0, 1800);
+  return {state: out, rows: rows, scroll: scrollables.slice(0, 3), body: body};
 }
 """
 
@@ -135,7 +182,9 @@ EXEC_SYS = (
     "7. 如果上一轮动作没有生效，不要重复同一个动作，换一个元素或动作类型；\n"
     "8. 复选框（checkbox）用 check；下拉框（select）用 select；菜单/链接/列表项"
     "用 click 或 click_text；多级菜单先 hover 再 click；\n"
-    "9. 列表/邮件/表格内容超出可视区域时用 scroll 向下翻，翻完再重新看元素列表。"
+    "9. 列表/邮件/表格内容超出可视区域时用 scroll 向下翻，翻完再重新看元素列表；\n"
+    "10. 给了 row 行时优先按行匹配（发件人/主题/价格等），直接 click 该行的 ref，"
+    "不要自己拼 click_text。"
 )
 
 
@@ -247,10 +296,24 @@ def execute(page, act):
             return True, "click", changed, (None if changed else
                                             "NO_STATE_CHANGE")
         if kind == "fill":
-            page.fill(q, str(act.get("text", "")), timeout=3000)
-            got = page.evaluate(
-                "(el) => el.value", page.query_selector(q))
-            ok = str(got) == str(act.get("text", ""))
+            text = str(act.get("text", ""))
+            try:
+                page.fill(q, text, timeout=3000)
+            except Exception:
+                # readonly / JS-widget inputs (date pickers, masked fields):
+                # write the value directly and fire the events frameworks listen to
+                page.evaluate("""([sel, val]) => {
+                  const el = document.querySelector(sel);
+                  if (!el) return false;
+                  el.focus();
+                  el.value = val;
+                  el.dispatchEvent(new Event('input', {bubbles: true}));
+                  el.dispatchEvent(new Event('change', {bubbles: true}));
+                  el.blur();
+                  return true;
+                }""", [q, text])
+            got = page.evaluate("(el) => el.value", page.query_selector(q))
+            ok = str(got) == text
             return True, "fill", ok, None if ok else "VALUE_MISMATCH"
         if kind == "select":
             want = str(act.get("value", "")) or str(act.get("text", ""))
@@ -501,7 +564,16 @@ def run_task(env, task, seed="dsh"):
                            "动作类型，不要重复同样的 JSON。\n")
         if len(used) >= 2 and used[-1] == used[-2]:
             repeat_hint = "注意：你已经把同一个动作重复了两次，必须换一个动作。\n"
+        rows_block = ""
+        if obs.get("rows"):
+            rows_block = "\n\n表格/列表行（点对应 ref 即点整行）：\n" + "\n".join(obs["rows"])
+        scroll_block = ""
+        if obs.get("scroll"):
+            scroll_block = "\n可滚动区域：" + "; ".join(
+                "%s %d/%dpx(top=%d)" % (x["tag"], x["ch"], x["sh"], x["top"])
+                for x in obs["scroll"])
         user = (f"任务：{utterance}\n\n可交互元素：\n" + "\n".join(obs["state"]) +
+                rows_block + scroll_block +
                 f"\n\n页面文字：{obs['body'][:1200]}\n\n"
                 + ("已执行：" + "; ".join(history[-5:]) + "\n\n" if history else "")
                 + repeat_hint
@@ -598,6 +670,7 @@ def main():
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--tasks", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--split", default="all", choices=["all", "dev", "holdout"])
     ap.add_argument("--max-steps", type=int, default=CFG["max_steps"])
     ap.add_argument("--out", default=os.path.join(ROOT, "p291_miniwob_report.json"))
     ap.add_argument("--llm", default="local", choices=["local", "ark", "ark2"])
@@ -618,6 +691,10 @@ def main():
     CFG["reflex"] = not args.no_reflex
     CFG["task_timeout"] = args.task_timeout
     tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] or TASKS
+    if args.split == "dev":
+        tasks = tasks[:len(tasks) // 2]
+    elif args.split == "holdout":
+        tasks = tasks[len(tasks) // 2:]
     if args.limit:
         tasks = tasks[:args.limit]
     httpd = serve()
@@ -640,6 +717,7 @@ def main():
                         and CFG.get("chain") and len(CFG["chain"]) > 1):
                     saved_chain, saved_prov = CFG["chain"], CFG.get("provider")
                     CFG["chain"], CFG["provider"] = None, saved_chain[-1]
+                    CFG["deadline"] = time.time() + args.task_timeout  # fresh budget
                     rec2 = run_task(env, t)
                     rec2["retried_strong"] = True
                     rec2["first_try_reward"] = rec["reward"]
