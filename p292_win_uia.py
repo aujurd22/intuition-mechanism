@@ -111,9 +111,10 @@ CONTROL_TYPES = ("Button", "Edit", "CheckBox", "RadioButton", "ComboBox",
 class WinApp:
     """One top-level window; snapshot -> refs -> verified background actions."""
 
-    def __init__(self, title_re, backend="uia"):
+    def __init__(self, title_re, pid=None, backend="uia"):
         self.desk = Desktop(backend=backend)
         self.title_re = re.compile(title_re, re.I)
+        self.pid = pid
         self._w = None
         self._els = {}
         self._find_window()
@@ -125,9 +126,16 @@ class WinApp:
                 t = w.window_text()
             except Exception:
                 continue
-            if t and self.title_re.search(t):
-                self._w = w
-                return w
+            if not t or not self.title_re.search(t):
+                continue
+            if self.pid is not None:
+                try:
+                    if w.process_id() != self.pid:
+                        continue
+                except Exception:
+                    continue
+            self._w = w
+            return w
         raise RuntimeError("window not found: %r" % self.title_re.pattern)
 
     @property
@@ -358,13 +366,13 @@ def selftest():
     if not os.path.exists(FIXTURE):
         print("fixture missing:", FIXTURE)
         return False
-    procs.append(subprocess.Popen(
-        ["pwsh", "-NoProfile", "-File", FIXTURE],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+    fx = subprocess.Popen(["pwsh", "-NoProfile", "-File", FIXTURE],
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    procs.append(fx)
     time.sleep(3.0)
     checks = []
     try:
-        app = WinApp("FastUse UIA Fixture")
+        app = WinApp("FastUse UIA Fixture", pid=fx.pid)
         time.sleep(0.4)
         snap = app.snapshot()
         for ln in snap["elements"]:
