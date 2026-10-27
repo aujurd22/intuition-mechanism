@@ -40,7 +40,7 @@ PORT = 8791
 
 CFG = {"llm_url": "http://127.0.0.1:8499/v1/chat/completions",
        "max_tokens": 400, "temperature": 0.1,
-       "max_steps": 8, "element_cap": 80}
+       "max_steps": 8, "element_cap": 120, "provider": "local"}
 
 # 24-task subset (DOM-form-like tasks; drag/draw/canvas tasks excluded on
 # purpose and reported separately).
@@ -58,15 +58,28 @@ OBS_JS = r"""
 (cap) => {
   const skip = new Set(['reward-display','sync-task-cover','episode-id',
                         'query','reward-last','episode-counter','countdown']);
-  const sel = 'button, input, select, textarea, a, [onclick], [role=link], ' +
-              '[role=button], [role=checkbox], [role=option], [role=tab], ' +
-              '[role=menuitem], [role=listitem], [contenteditable], td, li, ' +
-              'span[class*=link], span[class*=click], [class*=clickable], ' +
-              '[class*=btn], [class*=item], [class*=cell], [class*=tab]';
+  const CORE = 'button, input, select, textarea, a, [onclick], [role=link], ' +
+               '[role=button], [role=checkbox], [role=option], [role=tab], ' +
+               '[role=menuitem], [role=listitem], [contenteditable], td, li';
+  const EXTRA = 'span[class*=link], [class*=clickable], [class*=email], ' +
+                '[class*=thread], [class*=row], [class*=card], [class*=menu], ' +
+                '[class*=option], [class*=entry], [class*=item]';
   document.querySelectorAll('[data-ref]').forEach(e => e.removeAttribute('data-ref'));
+  const seen = new Set();
+  const cands = [];
+  for (const e of document.querySelectorAll(CORE)) { cands.push(e); seen.add(e); }
+  let extra = 0;
+  for (const e of document.querySelectorAll(EXTRA)) {
+    if (seen.has(e) || extra >= 16) continue;
+    if (e.closest('button, input, select, textarea, a')) continue;
+    const t = (e.innerText || '').replace(/\s+/g, ' ').trim();
+    if (!t) continue;
+    if (e.children.length > 4) continue;
+    cands.push(e); seen.add(e); extra++;
+  }
   const out = [];
   let i = 0;
-  for (const e of document.querySelectorAll(sel)) {
+  for (const e of cands) {
     if (skip.has(e.id)) continue;
     if (e.closest('#reward-display, #sync-task-cover')) continue;
     const r = e.getBoundingClientRect();
@@ -85,20 +98,20 @@ OBS_JS = r"""
       txt = (e.closest('label').innerText || '').replace(/\s+/g, ' ').trim();
     }
     txt = txt.slice(0, 40);
-    let extra = '';
+    let extraStr = '';
     if (tag === 'input') {
-      if (e.type === 'checkbox') extra = e.checked ? ' [checked]' : ' [unchecked]';
-      else extra = ` value="${(e.value || '').slice(0, 30)}"`;
+      if (e.type === 'checkbox') extraStr = e.checked ? ' [checked]' : ' [unchecked]';
+      else extraStr = ` value="${(e.value || '').slice(0, 30)}"`;
     } else if (tag === 'select') {
       const o = e.options[e.selectedIndex];
-      extra = ` selected="${o ? o.text : ''}"`;
+      extraStr = ` selected="${o ? o.text : ''}"`;
       const opts = Array.from(e.options).map(o => o.text).slice(0, 8).join('/');
-      extra += ` options="${opts}"`;
+      extraStr += ` options="${opts}"`;
     }
-    out.push(`[${ref}] ${tag} "${id} ${txt}"${extra}`);
+    out.push(`[${ref}] ${tag} "${id} ${txt}"${extraStr}`);
     if (out.length >= cap) break;
   }
-  const body = (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 700);
+  const body = (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 1800);
   return {state: out, body: body};
 }
 """
@@ -118,7 +131,8 @@ EXEC_SYS = (
     "6. 任务已完成、页面已给出结果时用 done；\n"
     "7. 如果上一轮动作没有生效，不要重复同一个动作，换一个元素或动作类型；\n"
     "8. 复选框（checkbox）用 check；下拉框（select）用 select；菜单/链接/列表项"
-    "用 click 或 click_text，多级菜单要逐级点击。"
+    "用 click 或 click_text；多级菜单先 hover 再 click；\n"
+    "9. 列表/邮件/表格内容超出可视区域时用 scroll 向下翻，翻完再重新看元素列表。"
 )
 
 
@@ -216,7 +230,7 @@ def execute(page, act):
                 page.evaluate("WOB_DONE_GLOBAL === true"))
             return True, "click_text:" + str(hit.get("tag")), changed, (
                 None if changed else "NO_STATE_CHANGE")
-        if not ref or page.locator(q).count() == 0:
+        if kind != "scroll" and (not ref or page.locator(q).count() == 0):
             return False, "element unavailable", False, "ELEMENT_UNAVAILABLE"
         if kind == "click":
             before = page.evaluate(
@@ -240,8 +254,11 @@ def execute(page, act):
             el = page.query_selector(q)
             # tolerate a model that says "select" on a checkbox: toggle it
             if page.evaluate("(el) => el.tagName === 'INPUT' && "
-                             "el.type === 'checkbox'", el):
-                page.set_checked(q, True, timeout=2000)
+                             "(el.type === 'checkbox' || el.type === 'radio')", el):
+                # real click so page handlers fire (MiniWob validates on click)
+                if not page.evaluate("(el) => !!el.checked", el):
+                    page.click(q, timeout=2000)
+                    page.wait_for_timeout(80)
                 checked = page.evaluate("(el) => !!el.checked", el)
                 return True, "check(coerced)", checked, (None if checked
                                                          else "CHECK_MISMATCH")
@@ -273,10 +290,50 @@ def execute(page, act):
                         ok = False
             got = page.evaluate("(el) => el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : ''", el)
             return True, "select", ok, None if ok else "SELECT_FAILED"
+        if kind == "scroll":
+            dy = 200 if str(act.get("direction", "down")) != "up" else -200
+            ref2 = ref
+            moved = page.evaluate("""([ref, dy]) => {
+              let el = null;
+              if (ref) {
+                const e = document.querySelector('[data-ref="' + ref + '"]');
+                if (e) {
+                  let p = e;
+                  while (p && p !== document.body) {
+                    const st = getComputedStyle(p);
+                    if ((st.overflowY === 'auto' || st.overflowY === 'scroll')
+                        && p.scrollHeight > p.clientHeight + 10) { el = p; break; }
+                    p = p.parentElement;
+                  }
+                }
+              }
+              if (!el) {
+                for (const e of document.querySelectorAll('*')) {
+                  const st = getComputedStyle(e);
+                  if ((st.overflowY === 'auto' || st.overflowY === 'scroll')
+                      && e.scrollHeight > e.clientHeight + 10) {
+                    if (!el || e.scrollHeight > el.scrollHeight) el = e;
+                  }
+                }
+              }
+              if (!el) { window.scrollBy(0, dy); return true; }
+              const before = el.scrollTop;
+              el.scrollTop = Math.max(0, Math.min(el.scrollHeight, before + dy));
+              return el.scrollTop !== before;
+            }""", [ref2, dy])
+            return True, "scroll", bool(moved), (None if moved else "NO_SCROLL")
+        if kind == "hover":
+            page.hover(q, timeout=3000)
+            page.wait_for_timeout(200)
+            return True, "hover", True, None
         if kind in ("check", "uncheck"):
-            page.set_checked(q, kind == "check", timeout=2000)
-            checked = page.evaluate("(el) => !!el.checked", page.query_selector(q))
             want = (kind == "check")
+            el2 = page.query_selector(q)
+            cur = page.evaluate("(el) => !!el.checked", el2)
+            if cur != want:
+                page.click(q, timeout=2000)   # native click, fires handlers
+                page.wait_for_timeout(80)
+            checked = page.evaluate("(el) => !!el.checked", page.query_selector(q))
             return True, kind, checked == want, None if checked == want else "CHECK_MISMATCH"
         return False, f"unknown action {kind}", False, "UNKNOWN_ACTION"
     except Exception as ex:
@@ -287,7 +344,44 @@ def execute(page, act):
 # LLM
 # --------------------------------------------------------------------------
 
+ARK2_URL = "https://ark.cn-beijing.volces.com/api/plan/v3/chat/completions"
+
+
+def _ark2_key():
+    k = os.environ.get("ARK2_API_KEY", "")
+    if k:
+        return k
+    p = os.path.join(ROOT, ".env_plan")
+    if os.path.exists(p):
+        for ln in open(p, encoding="utf-8"):
+            if ln.startswith("ARK2_API_KEY="):
+                return ln.split("=", 1)[1].strip()
+    return ""
+
+
+ARK2_KEY = _ark2_key()
+
+
+def _llm_ark2(messages, max_tokens=None):
+    body = {"model": "glm-5.3-flash", "messages": messages,
+            "max_tokens": max_tokens or 1600, "temperature": 0.1}
+    req = urllib.request.Request(ARK2_URL, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json",
+                                          "Authorization": "Bearer " + ARK2_KEY})
+    t0 = time.time()
+    r = json.loads(urllib.request.urlopen(req, timeout=180).read())
+    msg = r["choices"][0]["message"]
+    return (msg.get("content") or "").strip(), (time.time() - t0) * 1000
+
+
 def llm(messages, max_tokens=None):
+    if CFG.get("provider") == "ark2":
+        return _llm_ark2(messages, max_tokens)
+    if CFG.get("provider") == "ark":
+        import p282_fastuse as P
+        sysmsg = messages[0]["content"] if messages and messages[0].get("role") == "system" else ""
+        usr = messages[-1]["content"]
+        return P.glm((sysmsg + "\n\n" + usr)[:6000])
     body = {"model": "local", "messages": messages,
             "max_tokens": max_tokens or CFG["max_tokens"],
             "temperature": CFG["temperature"]}
@@ -339,7 +433,7 @@ def run_task(env, task, seed="dsh"):
         if len(used) >= 2 and used[-1] == used[-2]:
             repeat_hint = "注意：你已经把同一个动作重复了两次，必须换一个动作。\n"
         user = (f"任务：{utterance}\n\n可交互元素：\n" + "\n".join(obs["state"]) +
-                f"\n\n页面文字：{obs['body'][:300]}\n\n"
+                f"\n\n页面文字：{obs['body'][:1200]}\n\n"
                 + ("已执行：" + "; ".join(history[-5:]) + "\n\n" if history else "")
                 + repeat_hint
                 + "输出下一个动作 JSON。")
@@ -416,8 +510,10 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--max-steps", type=int, default=CFG["max_steps"])
     ap.add_argument("--out", default=os.path.join(ROOT, "p291_miniwob_report.json"))
+    ap.add_argument("--llm", default="local", choices=["local", "ark", "ark2"])
     args = ap.parse_args()
     CFG["max_steps"] = args.max_steps
+    CFG["provider"] = args.llm
     tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] or TASKS
     if args.limit:
         tasks = tasks[:args.limit]

@@ -1,0 +1,980 @@
+{
+ "tasks": 24,
+ "solved": 18,
+ "success_rate": 0.75,
+ "avg_turns": 2.9,
+ "avg_llm_ms": 19758,
+ "avg_wall_s": 20.8,
+ "refuted_actions": 4,
+ "records": [
+  {
+   "task": "click-button",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9676,
+   "llm_ms": 1664.4587516784668,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 2.4,
+   "utterance": "Click on the \"Next\" button."
+  },
+  {
+   "task": "click-button-sequence",
+   "turns": 2,
+   "solved": true,
+   "reward": 0.905,
+   "llm_ms": 5214.028835296631,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e2"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 6.1,
+   "utterance": "Click button ONE, then click button TWO."
+  },
+  {
+   "task": "click-test",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9036666666666666,
+   "llm_ms": 5502.086877822876,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 6.1,
+   "utterance": "Click the button."
+  },
+  {
+   "task": "click-test-2",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.92335,
+   "llm_ms": 4320.662498474121,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 5.0,
+   "utterance": "Click button ONE."
+  },
+  {
+   "task": "click-link",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9366833333333333,
+   "llm_ms": 3514.1029357910156,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e5"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 4.2,
+   "utterance": "Click on the link \"odio.\"."
+  },
+  {
+   "task": "click-option",
+   "turns": 2,
+   "solved": true,
+   "reward": 0.8853166666666666,
+   "llm_ms": 6472.144603729248,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "check",
+      "ref": "e5"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e6"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 7.3,
+   "utterance": "Select n2 and click Submit."
+  },
+  {
+   "task": "click-dialog",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9577833333333333,
+   "llm_ms": 2249.481201171875,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 2.9,
+   "utterance": "Close the dialog box by clicking the \"x\"."
+  },
+  {
+   "task": "click-dialog-2",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9687,
+   "llm_ms": 1580.744981765747,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e2"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 2.2,
+   "utterance": "Click the button in the dialog box labeled \"Cancel\"."
+  },
+  {
+   "task": "click-checkboxes",
+   "turns": 4,
+   "solved": true,
+   "reward": 0.4035833333333333,
+   "llm_ms": 35114.53938484192,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "check",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e3"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e4"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e6"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 36.2,
+   "utterance": "Select barYgH, 2cYH, 28iD and click Submit."
+  },
+  {
+   "task": "click-checkboxes-soft",
+   "turns": 6,
+   "solved": true,
+   "reward": 0.6475500000000001,
+   "llm_ms": 20265.92993736267,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "check",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e3"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e4"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e5"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e6"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e7"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 21.5,
+   "utterance": "Select words similar to homes, televisions, vehicle, chop, begin and click Submit."
+  },
+  {
+   "task": "click-checkboxes-transfer",
+   "turns": 3,
+   "solved": true,
+   "reward": 0.8703166666666666,
+   "llm_ms": 7268.859386444092,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "check",
+      "ref": "e3"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "check",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "check",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e7"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 8.2,
+   "utterance": "Select kDR2cY, arYg and click Submit."
+  },
+  {
+   "task": "click-tab",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9578333333333333,
+   "llm_ms": 2249.885082244873,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e6"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 2.9,
+   "utterance": "Click on Tab #3."
+  },
+  {
+   "task": "click-tab-2-easy",
+   "turns": 1,
+   "solved": true,
+   "reward": 0.9197666666666666,
+   "llm_ms": 4518.773078918457,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e7"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 5.2,
+   "utterance": "Switch between the tabs to find and click on the link \"odio.\"."
+  },
+  {
+   "task": "choose-list",
+   "turns": 2,
+   "solved": true,
+   "reward": 0.9414333333333333,
+   "llm_ms": 3209.3889713287354,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "select",
+      "ref": "e1",
+      "value": "Sweden"
+     },
+     "ok": true,
+     "why": "select",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e2"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 3.9,
+   "utterance": "Select Sweden from the list and click Submit."
+  },
+  {
+   "task": "enter-text",
+   "turns": 2,
+   "solved": true,
+   "reward": 0.9364166666666667,
+   "llm_ms": 3523.78249168396,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e1",
+      "text": "Vina"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e2"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 4.2,
+   "utterance": "Enter \"Vina\" into the text field and press Submit."
+  },
+  {
+   "task": "choose-date-easy",
+   "turns": 4,
+   "solved": true,
+   "reward": 0.6854333333333333,
+   "llm_ms": 15217.409372329712,
+   "refuted": 1,
+   "refuted_why": [
+    "EXCEPTION"
+   ],
+   "errors": [
+    "Page.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-ref=\\\"e1\\\"]\")\n    - locator resolved to <in"
+   ],
+   "actions": [
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e1",
+      "text": "12/21/2016"
+     },
+     "ok": false,
+     "why": "Page.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-ref=\\\"e1\\\"]\")\n    - locator resolved to <in",
+     "verified": false
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e50"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e2"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 19.2,
+   "utterance": "Select 12/21/2016 as the date and hit submit."
+  },
+  {
+   "task": "login-user",
+   "turns": 3,
+   "solved": true,
+   "reward": 0.8827833333333334,
+   "llm_ms": 6720.657110214233,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e1",
+      "text": "riley"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e2",
+      "text": "barYg"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e3"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 7.4,
+   "utterance": "Enter the username \"riley\" and the password \"barYg\" into the text fields and press login."
+  },
+  {
+   "task": "book-flight",
+   "turns": 7,
+   "solved": false,
+   "reward": -1.0,
+   "llm_ms": 64144.69289779663,
+   "refuted": 1,
+   "refuted_why": [
+    "EXCEPTION"
+   ],
+   "errors": [
+    "Page.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-ref=\\\"e3\\\"]\")\n    - locator resolved to <in",
+    "unparseable: "
+   ],
+   "actions": [
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e1",
+      "text": "OMA"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e2",
+      "text": "Hendersonville, NC"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e3",
+      "text": "10/06/2016"
+     },
+     "ok": false,
+     "why": "Page.fill: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-ref=\\\"e3\\\"]\")\n    - locator resolved to <in",
+     "verified": false
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e5"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e3",
+      "text": ""
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e5"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 68.2,
+   "utterance": "Book the shortest one-way flight from: OMA to: Hendersonville, NC on 10/06/2016."
+  },
+  {
+   "task": "email-inbox",
+   "turns": 6,
+   "solved": false,
+   "reward": -1.0,
+   "llm_ms": 71644.58727836609,
+   "refuted": 1,
+   "refuted_why": [
+    "TEXT_NOT_FOUND"
+   ],
+   "errors": [
+    "text not found: SEND"
+   ],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e11"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click_text",
+      "text": "Forward"
+     },
+     "ok": true,
+     "why": "click_text:SPAN",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e1",
+      "text": "Biddie"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e2",
+      "text": "Forwarding this email to you."
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "press_enter",
+      "ref": "e2"
+     },
+     "ok": true,
+     "why": "enter",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click_text",
+      "text": "SEND",
+      "ref": "",
+      "value": ""
+     },
+     "ok": false,
+     "why": "text not found: SEND",
+     "verified": false
+    }
+   ],
+   "wall_s": 72.7,
+   "utterance": "Find the email by Cynthea and forward that email to Biddie."
+  },
+  {
+   "task": "email-inbox-delete",
+   "turns": 5,
+   "solved": false,
+   "reward": -1.0,
+   "llm_ms": 65881.17694854736,
+   "refuted": 1,
+   "refuted_why": [
+    "NO_STATE_CHANGE"
+   ],
+   "errors": [
+    "unparseable: "
+   ],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e6"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click_text",
+      "text": "Delete"
+     },
+     "ok": true,
+     "why": "click_text:DIV",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click_text",
+      "text": "Delete",
+      "ref": "",
+      "value": ""
+     },
+     "ok": true,
+     "why": "click_text:DIV",
+     "verified": false
+    }
+   ],
+   "wall_s": 67.1,
+   "utterance": "Find the email by Blakelee and click the trash icon to delete it."
+  },
+  {
+   "task": "email-inbox-forward",
+   "turns": 7,
+   "solved": false,
+   "reward": -1.0,
+   "llm_ms": 90279.79707717896,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [
+    "unparseable: "
+   ],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e6"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click_text",
+      "text": "Forward"
+     },
+     "ok": true,
+     "why": "click_text:SPAN",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e1",
+      "text": "Sally"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e2",
+      "text": "FYI"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "press_enter",
+      "ref": "e1",
+      "text": "",
+      "value": ""
+     },
+     "ok": true,
+     "why": "enter",
+     "verified": true
+    }
+   ],
+   "wall_s": 91.5,
+   "utterance": "Find the email by Blakelee and forward that email to Sally."
+  },
+  {
+   "task": "email-inbox-reply",
+   "turns": 5,
+   "solved": false,
+   "reward": 0.0,
+   "llm_ms": 44261.80410385132,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e6"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click_text",
+      "text": "Reply"
+     },
+     "ok": true,
+     "why": "click_text:SPAN",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e1",
+      "text": "Vulputate nibh aliquet duis."
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "press_enter",
+      "ref": "e1"
+     },
+     "ok": true,
+     "why": "enter",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "done"
+     },
+     "ok": true,
+     "why": "done",
+     "verified": true
+    }
+   ],
+   "wall_s": 45.2,
+   "utterance": "Find the email by Blakelee and reply to them with the text \"Vulputate nibh aliquet duis.\"."
+  },
+  {
+   "task": "find-word",
+   "turns": 2,
+   "solved": true,
+   "reward": 0.8689166666666667,
+   "llm_ms": 7564.310073852539,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "fill",
+      "ref": "e1",
+      "text": "malesuada"
+     },
+     "ok": true,
+     "why": "fill",
+     "verified": true
+    },
+    {
+     "act": {
+      "action": "click",
+      "ref": "e2"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 8.2,
+   "utterance": "Find the 10th word in the paragraph, type that into the textbox and press \"Submit\"."
+  },
+  {
+   "task": "click-menu",
+   "turns": 1,
+   "solved": false,
+   "reward": -1.0,
+   "llm_ms": 1798.0296611785889,
+   "refuted": 0,
+   "refuted_why": [],
+   "errors": [],
+   "actions": [
+    {
+     "act": {
+      "action": "click",
+      "ref": "e7"
+     },
+     "ok": true,
+     "why": "click",
+     "verified": true
+    }
+   ],
+   "wall_s": 2.5,
+   "utterance": "Select Eloisa>Bette-Ann>Adelaida"
+  }
+ ]
+}

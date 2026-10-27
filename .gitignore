@@ -12,3 +12,5 @@ p290_loop_report*.json
 fastuse_report*.json
 
 bench/miniwob-plusplus/
+
+.env_plan
