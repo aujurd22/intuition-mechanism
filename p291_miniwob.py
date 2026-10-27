@@ -179,20 +179,32 @@ def execute(page, act):
                 "JSON.stringify([location.href, document.body.innerHTML.length])")
             hit = page.evaluate("""([w]) => {
               const norm = (s) => (s || '').replace(/\\s+/g, ' ').trim();
-              const wl = w.toLowerCase();
-              let best = null;
-              for (const e of document.querySelectorAll('*')) {
-                if (e.children.length) continue;          // leaf only
+              const wl = norm(w).toLowerCase();
+              if (!wl) return null;
+              let exact = null;
+              let contains = null;
+              for (const e of document.querySelectorAll('body *')) {
+                if (['HTML','BODY','SCRIPT','STYLE'].indexOf(e.tagName) >= 0) continue;
                 const t = norm(e.innerText);
                 if (!t) continue;
-                if (t.toLowerCase() === wl) {
-                  best = e; break;
+                const tl = t.toLowerCase();
+                const r = e.getBoundingClientRect();
+                if (r.width < 2 || r.height < 2) continue;
+                const leaf = e.children.length === 0;
+                if (tl === wl) {
+                  if (!exact || (!leaf && exact.children.length)) exact = e;
+                } else if (tl.indexOf(wl) >= 0) {
+                  const area = r.width * r.height;
+                  if (!contains || area < contains.area) contains = {el: e, area: area};
                 }
-                if (!best && t.toLowerCase().indexOf(wl) >= 0) best = e;
               }
-              if (!best) return false;
+              const best = exact || (contains && contains.el);
+              if (!best) return null;
               const r = best.getBoundingClientRect();
-              return {x: r.left + r.width / 2, y: r.top + r.height / 2};
+              return {x: r.left + Math.min(r.width / 2, 120),
+                      y: r.top + r.height / 2,
+                      tag: best.tagName,
+                      text: norm(best.innerText).slice(0, 60)};
             }""", [want])
             if not hit:
                 return False, f"text not found: {want}", False, "TEXT_NOT_FOUND"
@@ -202,8 +214,8 @@ def execute(page, act):
                 "JSON.stringify([location.href, document.body.innerHTML.length])")
             changed = (before != after) or bool(
                 page.evaluate("WOB_DONE_GLOBAL === true"))
-            return True, "click_text", changed, (None if changed else
-                                                 "NO_STATE_CHANGE")
+            return True, "click_text:" + str(hit.get("tag")), changed, (
+                None if changed else "NO_STATE_CHANGE")
         if not ref or page.locator(q).count() == 0:
             return False, "element unavailable", False, "ELEMENT_UNAVAILABLE"
         if kind == "click":
