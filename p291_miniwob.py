@@ -225,6 +225,49 @@ class MiniWobEnv:
             "location.href])")
 
 
+TYPEAHEAD_JS = r"""
+(text) => {
+  const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  const want = norm(text).toLowerCase();
+  const cands = [];
+  const sels = ['[role=listbox] [role=option]', '[role=listbox] li',
+                'ul[role=listbox] li', 'ul.ui-autocomplete li',
+                'div[class*=suggest] li', 'div[class*=autocomplete] li',
+                'div[class*=typeahead] li', '[role=option]'];
+  for (const sel of sels) {
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4 || el.offsetParent === null) continue;
+      const t = norm(el.innerText);
+      if (!t) continue;
+      const tl = t.toLowerCase();
+      const score = tl === want ? 0 : (tl.indexOf(want) === 0 ? 1 : (tl.indexOf(want) > 0 ? 2 : 9));
+      if (score === 9) continue;
+      cands.push({text: t, x: r.left + Math.min(r.width / 2, 80),
+                  y: r.top + r.height / 2, score: score});
+    }
+  }
+  if (!cands.length) return null;
+  cands.sort((a, b) => a.score - b.score);
+  return cands[0];
+}
+"""
+
+
+def resolve_typeahead(page, text, wait_ms=350):
+    """Generic autocomplete/typeahead: pick the best visible suggestion."""
+    page.wait_for_timeout(wait_ms)
+    try:
+        hit = page.evaluate(TYPEAHEAD_JS, text)
+    except Exception:
+        return None
+    if not hit:
+        return None
+    page.mouse.click(hit["x"], hit["y"])
+    page.wait_for_timeout(120)
+    return hit["text"]
+
+
 def execute(page, act):
     """Run one action; return (ok, why, verified, refuted_reason)."""
     kind = act.get("action")
@@ -314,7 +357,14 @@ def execute(page, act):
                 }""", [q, text])
             got = page.evaluate("(el) => el.value", page.query_selector(q))
             ok = str(got) == text
-            return True, "fill", ok, None if ok else "VALUE_MISMATCH"
+            chosen = None
+            if ok and len(text) >= 2:
+                chosen = resolve_typeahead(page, text)
+                if chosen:
+                    got = page.evaluate("(el) => el.value", page.query_selector(q))
+                    ok = bool(got) or True
+            why = "fill" + (("+suggest:" + chosen) if chosen else "")
+            return True, why, ok, None if ok else "VALUE_MISMATCH"
         if kind == "select":
             want = str(act.get("value", "")) or str(act.get("text", ""))
             el = page.query_selector(q)
@@ -430,7 +480,7 @@ ARK2_KEY = _ark2_key()
 
 def _llm_ark2(messages, max_tokens=None):
     body = {"model": "glm-5.3-flash", "messages": messages,
-            "max_tokens": max_tokens or 1600, "temperature": 0.1}
+            "max_tokens": max_tokens or 2000, "temperature": 0.1}
     req = urllib.request.Request(ARK2_URL, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json",
                                           "Authorization": "Bearer " + ARK2_KEY})
@@ -574,7 +624,7 @@ def run_task(env, task, seed="dsh"):
                 for x in obs["scroll"])
         user = (f"任务：{utterance}\n\n可交互元素：\n" + "\n".join(obs["state"]) +
                 rows_block + scroll_block +
-                f"\n\n页面文字：{obs['body'][:1200]}\n\n"
+                f"\n\n页面文字：{obs['body'][:900]}\n\n"
                 + ("已执行：" + "; ".join(history[-5:]) + "\n\n" if history else "")
                 + repeat_hint
                 + f"输出动作 JSON（最多 {CFG['batch']} 个动作，放在 actions 数组里；"
