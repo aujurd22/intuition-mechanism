@@ -65,7 +65,9 @@ OBS_JS = r"""
                '[role=menuitem], [role=listitem], [contenteditable], td, li';
   const EXTRA = 'span[class*=link], [class*=clickable], [class*=email], ' +
                 '[class*=thread], [class*=row], [class*=card], [class*=menu], ' +
-                '[class*=option], [class*=entry], [class*=item]';
+                '[class*=option], [class*=entry], [class*=item], ' +
+                '[aria-label], [title], [style*=background-image], ' +
+                'img, i[class*=icon], [class*=icon], [class*=btn]';
   document.querySelectorAll('[data-ref]').forEach(e => e.removeAttribute('data-ref'));
   let i = 0;
   const refOf = (e) => {
@@ -81,9 +83,18 @@ OBS_JS = r"""
     const tag = e.tagName.toLowerCase();
     const id = e.id ? ' id=' + e.id : '';
     let txt = norm(e.innerText || e.getAttribute('aria-label') ||
+                   e.getAttribute('title') || e.getAttribute('alt') ||
                    e.getAttribute('placeholder'));
     if (!txt && e.labels && e.labels.length) txt = norm(e.labels[0].innerText);
     if (!txt && e.closest && e.closest('label')) txt = norm(e.closest('label').innerText);
+    if (!txt) {
+      // icon-only controls: derive a name from class names / background image
+      const bg = getComputedStyle(e).backgroundImage || '';
+      const m = bg.match(/\/([A-Za-z0-9_\-]+)\.(png|svg|jpg|gif|webp)/);
+      const cls = String(e.className || '').match(/[A-Za-z][A-Za-z0-9_\-]{2,}/g) || [];
+      const hint = (m && m[1]) || cls.filter(c => !/^(fa|icon|btn|div|span)$/i.test(c)).slice(0, 2).join('-');
+      if (hint) txt = '[' + hint + ']';
+    }
     txt = txt.slice(0, 40);
     let extra = '';
     if (tag === 'input') {
@@ -97,6 +108,21 @@ OBS_JS = r"""
     }
     return `[${refOf(e)}] ${tag} "${id} ${txt}"${extra}`;
   };
+  const overlay = (() => {
+    const vw = innerWidth, vh = innerHeight;
+    let best = null, bestZ = -1;
+    for (const e of document.querySelectorAll('*')) {
+      const st = getComputedStyle(e);
+      if (st.position !== 'fixed' && st.position !== 'absolute') continue;
+      if (st.display === 'none' || st.visibility === 'hidden') continue;
+      const r = e.getBoundingClientRect();
+      if (r.width * r.height < 0.15 * vw * vh) continue;
+      const z = parseInt(st.zIndex) || 0;
+      if (z > bestZ) { bestZ = z; best = e; }
+    }
+    return best;
+  })();
+  const inOverlay = (e) => overlay && (overlay === e || overlay.contains(e));
   const out = [];
   const seen = new Set();
   for (const e of document.querySelectorAll(CORE)) {
@@ -111,8 +137,10 @@ OBS_JS = r"""
     if (seen.has(e) || extra >= 12 || out.length >= cap) continue;
     if (e.closest('button, input, select, textarea, a')) continue;
     if (!visible(e)) continue;
-    const t = norm(e.innerText);
-    if (!t || e.children.length > 4) continue;
+    const t = norm(e.innerText || e.getAttribute('aria-label') ||
+                   e.getAttribute('title') || e.getAttribute('alt'));
+    if (!t && e.children.length > 0) continue;
+    if (e.children.length > 4) continue;
     seen.add(e); extra++;
     out.push(line(e));
   }
@@ -159,8 +187,14 @@ OBS_JS = r"""
                         top: Math.round(e.scrollTop)});
     }
   }
+  if (overlay) {
+    const tag = overlay.tagName.toLowerCase();
+    const nm = norm(overlay.getAttribute('aria-label') || overlay.getAttribute('class') || '');
+    out.unshift('[overlay] ' + tag + ' "' + nm.slice(0, 30) + '"（下面的元素优先看前景面板）');
+  }
   const body = norm(document.body.innerText).slice(0, 1800);
-  return {state: out, rows: rows, scroll: scrollables.slice(0, 3), body: body};
+  return {state: out, rows: rows, scroll: scrollables.slice(0, 3), body: body,
+          overlay: !!overlay};
 }
 """
 
@@ -292,8 +326,23 @@ def execute(page, act):
               if (!wl) return null;
               let exact = null;
               let contains = null;
+              const ov = (() => {
+                let best = null, bz = -1;
+                for (const x of document.querySelectorAll('*')) {
+                  const st = getComputedStyle(x);
+                  if (st.position !== 'fixed' && st.position !== 'absolute') continue;
+                  if (st.display === 'none' || st.visibility === 'hidden') continue;
+                  const r0 = x.getBoundingClientRect();
+                  if (r0.width * r0.height < 0.15 * innerWidth * innerHeight) continue;
+                  const z = parseInt(st.zIndex) || 0;
+                  if (z > bz) { bz = z; best = x; }
+                }
+                return best;
+              })();
+              const inOv = (e) => ov && (ov === e || ov.contains(e));
               for (const e of document.querySelectorAll('body *')) {
                 if (['HTML','BODY','SCRIPT','STYLE'].indexOf(e.tagName) >= 0) continue;
+                if (ov && !inOv(e)) continue;
                 const t = norm(e.innerText);
                 if (!t) continue;
                 const tl = t.toLowerCase();

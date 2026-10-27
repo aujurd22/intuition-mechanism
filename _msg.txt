@@ -1,0 +1,10 @@
+P297: icon accessible-name extraction + overlay-aware observation
+
+- icon-only controls (div/span with background-image) get a derived name from
+  aria-label/title/alt or the background-image filename, so toolbar buttons
+  (Reply/Forward/Delete) become addressable in the state.
+- detect the topmost fixed/absolute overlay, label it as [overlay], and scope
+  click_text to it when present (prevents clicking the toolbar behind a compose
+  view).
+- email-forward now reaches open mail -> Forward -> fill recipient; remaining
+  gap is the compose panel's Send affordance.
