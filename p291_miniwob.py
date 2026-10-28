@@ -41,7 +41,7 @@ PORT = 8791
 CFG = {"llm_url": "http://127.0.0.1:8499/v1/chat/completions",
        "max_tokens": 400, "temperature": 0.1,
        "max_steps": 8, "element_cap": 120, "provider": "local", "batch": 3,
-       "task_timeout": 25.0}
+       "task_timeout": 25.0, "px_gate": False}
 
 # 24-task subset (DOM-form-like tasks; drag/draw/canvas tasks excluded on
 # purpose and reported separately).
@@ -336,6 +336,29 @@ def resolve_typeahead(page, text, wait_ms=350):
     return hit["text"]
 
 
+def _gray_shot(page, size=(320, 240)):
+    """Coarse grayscale frame (fly-style sampling) for change detection."""
+    try:
+        import io as _io
+        import numpy as np
+        from PIL import Image
+        png = page.screenshot()
+        img = Image.open(_io.BytesIO(png)).convert("L").resize(size)
+        return np.asarray(img, dtype=np.float32) / 255.0
+    except Exception:
+        return None
+
+
+def pixel_changed(a, b, thr=0.02):
+    if a is None or b is None:
+        return None
+    try:
+        import numpy as np
+        return bool((np.abs(b - a) > thr).mean() > 0.002)
+    except Exception:
+        return None
+
+
 def execute(page, act):
     """Run one action; return (ok, why, verified, refuted_reason)."""
     kind = act.get("action")
@@ -413,6 +436,7 @@ def execute(page, act):
         if kind == "click":
             before = page.evaluate(
                 "JSON.stringify([location.href, document.body.innerHTML.length])")
+            px_before = _gray_shot(page)
             try:
                 page.click(q, timeout=2500)
             except Exception:
@@ -426,6 +450,10 @@ def execute(page, act):
                 "JSON.stringify([location.href, document.body.innerHTML.length])")
             changed = (before != after) or bool(
                 page.evaluate("WOB_DONE_GLOBAL === true"))
+            px_ok = pixel_changed(px_before, _gray_shot(page))
+            REC_AUDIT.append({"dom": changed, "px": px_ok})
+            if CFG.get("px_gate") and changed and px_ok is False:
+                changed = False      # DOM moved but nothing visibly changed
             if not changed:
                 # handlers bound to mousedown/d3 need the full sequence
                 box = page.query_selector(q).bounding_box()
@@ -679,6 +707,8 @@ def _ark2_key():
 
 ARK2_KEY = _ark2_key()
 
+
+REC_AUDIT = []
 
 ARK2_MODEL = os.environ.get("ARK2_MODEL", "doubao-seed-2.1-lite")
 
@@ -940,6 +970,8 @@ def main():
     ap.add_argument("--chain", default="", help="provider cascade, e.g. local,ark2")
     ap.add_argument("--escalate-after", type=int, default=3)
     ap.add_argument("--no-reflex", action="store_true")
+    ap.add_argument("--px-gate", action="store_true",
+                    help="treat DOM-only (invisible) changes as no-ops")
     ap.add_argument("--task-timeout", type=float, default=25.0)
     ap.add_argument("--retry-strong", action="store_true",
                     help="on failure, rerun the task with the strongest provider")
@@ -951,6 +983,7 @@ def main():
         CFG["chain"] = [x.strip() for x in args.chain.split(",") if x.strip()]
     CFG["escalate_after"] = args.escalate_after
     CFG["reflex"] = not args.no_reflex
+    CFG["px_gate"] = args.px_gate
     CFG["task_timeout"] = args.task_timeout
     if args.all:
         import glob as _glob
