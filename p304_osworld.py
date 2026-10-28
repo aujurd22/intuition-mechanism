@@ -100,7 +100,20 @@ class OSWorldVM:
                          timeout)
         return (out or {}).get("output", "")
 
-    def exec_sh(self, cmd, timeout=None):
+    SUDO_PW = "password"
+
+    def exec_sh(self, cmd, timeout=None, sudo=False):
+        """Run a shell command in the guest.
+
+        The guest user has passwordless-free sudo; commands that mention sudo
+        are wrapped with `sudo -S` and the known password so they do not hang
+        waiting for a TTY (a very common silent failure).
+        """
+        cmd = str(cmd or "")
+        if sudo or "sudo " in cmd:
+            clean = cmd.replace("sudo ", "")
+            cmd = ("printf '%s\\n' '%s' | sudo -S bash -c %s"
+                   % (self.SUDO_PW, self.SUDO_PW, json.dumps(clean)))
         out = self._post("/execute", {"command": cmd, "shell": True}, timeout)
         return (out or {}).get("output", "")
 
@@ -197,10 +210,30 @@ def _rule_check(output, rules):
 
 def evaluate(vm, task):
     """Return (score, detail) for the evaluator subset we support."""
+    evs = task.get("evaluator") or {}
+    if isinstance(evs, list):
+        scores = []
+        details = []
+        for sub in evs:
+            sc, det = _evaluate_one(vm, dict(task, evaluator=sub))
+            if sc is None:
+                continue
+            scores.append(sc)
+            details.append("%s -> %s" % (sub.get("func"), sc))
+        if not scores:
+            return None, "unsupported evaluator list"
+        return sum(scores) / len(scores), "; ".join(details)
+    return _evaluate_one(vm, task)
+
+
+def _evaluate_one(vm, task):
     ev = task.get("evaluator") or {}
     func = ev.get("func")
-    rule = (ev.get("expected") or {}).get("rules") or {}
+    exp = ev.get("expected") or {}
+    rule = exp.get("rules") if isinstance(exp, dict) else {}
     res = ev.get("result") or {}
+    if isinstance(res, list):
+        res = res[0] if res else {}
     rtype = res.get("type")
 
     if rtype == "vm_command_line":
@@ -266,6 +299,63 @@ def _ark_key():
     return ""
 
 
+APP_LAUNCH = {
+    "chrome": "google-chrome --no-first-run --no-default-browser-check &",
+    "writer": "libreoffice --writer &",
+    "calc": "libreoffice --calc &",
+    "impress": "libreoffice --impress &",
+    "libreoffice": "libreoffice &",
+    "gimp": "gimp &",
+    "terminal": "gnome-terminal &",
+    "files": "nautilus ~ &",
+    "vscode": "code &",
+    "vlc": "vlc &",
+    "thunderbird": "thunderbird &",
+}
+
+PLAN_SYS = (
+    "你是任务解析器。把 Linux 桌面任务解析成严格的 JSON，不要解释：\n"
+    '{"app":"chrome|writer|calc|impress|libreoffice|gimp|terminal|files|vscode|vlc|thunderbird|unknown",'
+    '"need_launch":true/false,"targets":["涉及的文件或路径"],"goal":"一句话最终状态"}'
+)
+
+
+def parse_task(task, model="doubao-seed-2.1-lite"):
+    """Cheap one-shot plan: which app, must it be launched, what is the goal."""
+    try:
+        out = llm([{"role": "system", "content": PLAN_SYS},
+                   {"role": "user", "content": task.get("instruction", "")}],
+                  model=model)
+        obj = parse_action(out) or {}
+        return obj if isinstance(obj, dict) else {}
+    except Exception:
+        return {}
+
+
+def ensure_app(vm, plan, timeout=40):
+    """Launch the task's application if it is not already running."""
+    app = (plan or {}).get("app", "unknown")
+    cmd = APP_LAUNCH.get(app)
+    if not cmd:
+        return "no-launch:" + str(app)
+    probe = {"writer": "soffice.bin", "calc": "soffice.bin", "impress": "soffice.bin",
+             "libreoffice": "soffice.bin", "chrome": "chrome", "gimp": "gimp",
+             "terminal": "gnome-terminal", "files": "nautilus", "vscode": "code",
+             "vlc": "vlc", "thunderbird": "thunderbird"}.get(app, app)
+    out = vm.exec_sh("pgrep -f %s >/dev/null && echo RUNNING || echo STOPPED" % probe)
+    if "RUNNING" in str(out):
+        return "already-running:" + app
+    vm.exec_sh("nohup %s >/dev/null 2>&1 &" % cmd)
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        time.sleep(2)
+        out2 = vm.exec_sh("pgrep -f %s >/dev/null && echo RUNNING || echo STOPPED" % probe)
+        if "RUNNING" in str(out2):
+            time.sleep(3)
+            return "launched:" + app
+    return "launch-timeout:" + app
+
+
 def parse_action(text):
     i = text.find("{")
     if i < 0:
@@ -283,6 +373,12 @@ def run_task(vm, task, max_steps=8, timeout_s=120):
     trace = []
     nodes = []
     feedback = ""
+    plan = task.get("_plan")
+    if plan is None:
+        plan = parse_task(task)
+        task["_plan"] = plan
+    launch = ensure_app(vm, plan)
+    trace.append(launch)
     for step in range(max_steps):
         if time.time() - t0 > timeout_s:
             trace.append({"step": step, "stop": "timeout"})
@@ -293,8 +389,10 @@ def run_task(vm, task, max_steps=8, timeout_s=120):
             state.append('[e%d] %s "%s" at(%d,%d) %dx%d'
                          % (i, n["role"], n["name"], n["x"], n["y"], n["w"], n["h"]))
         wins = vm.windows()
-        user = ("任务：%s\n\n当前窗口：%s\n\n上一步输出：%s\n\n可访问元素：\n%s\n\n已执行：%s\n输出下一个动作 JSON。"
-                % (task.get("instruction", ""), ", ".join(wins[:3]) or "(none)",
+        user = ("任务：%s\n计划：应用=%s 目标=%s\n\n当前窗口：%s\n\n上一步输出：%s\n\n可访问元素：\n%s\n\n已执行：%s\n输出下一个动作 JSON。"
+                % (task.get("instruction", ""), plan.get("app", "?"),
+                   plan.get("goal", "")[:60],
+                   ", ".join(wins[:3]) or "(none)",
                    (feedback or "(none)")[:400],
                    "\n".join(state),
                    "; ".join(str(t) for t in trace[-4:]) if trace else ""))
