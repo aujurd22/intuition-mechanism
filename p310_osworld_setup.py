@@ -122,6 +122,16 @@ class SetupRunner:
             cmd = " ".join(_sh_quote(c) if " " in str(c) else str(c) for c in cmd)
         self.sh("nohup %s >/dev/null 2>&1 &" % cmd, timeout=30)
         time.sleep(1.0)
+        low = str(cmd).lower()
+        if "chrome" in low:
+            # the debug port is the readiness signal every later step depends on
+            for _ in range(20):
+                code = str(self.sh("curl -s -m 2 -o /dev/null -w '%{http_code}' "
+                                   "http://localhost:1337/json/version",
+                                   timeout=10)).strip()
+                if code == "200":
+                    break
+                time.sleep(1.0)
         self._note("launch", True, cmd)
 
     def execute(self, p):

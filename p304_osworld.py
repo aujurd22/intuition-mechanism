@@ -269,7 +269,11 @@ SYS = (
     "3. 打开网址：先用 ctrl+l 聚焦地址栏，再 type 网址，再 key Enter；\n"
     "4. 任务完成后用 done；\n"
     "5. 看不到目标时先滚动或换一个元素，不要重复同一个动作；\n"
-    "6. shell 动作格式：{\"action\":\"shell\",\"cmd\":\"ls ~/Desktop\"}。"
+    "6. shell 动作格式：{\"action\":\"shell\",\"cmd\":\"ls ~/Desktop\"}；\n"
+    "7. 文件类任务用 shell 最稳：查看 cat、列目录 ls、追加一行 "
+    "printf \"%s\\n\" \"内容\" >> 文件、替换 sed -i、压缩 unzip/tar；\n"
+    "8. 进程类任务用 shell：pgrep -a <名字> 查、pkill -f <名字> 杀；\n"
+    "9. 每次 shell 后看『上一步输出』，失败就换命令，不要原样重试。"
 )
 
 
