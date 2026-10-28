@@ -22,15 +22,78 @@ The guest password is injected for the {CLIENT_PASSWORD} placeholder OSWorld
 uses, and sudo is routed through `sudo -S` so commands never hang on a TTY.
 """
 
+import functools
+import http.server
 import json
 import os
+import shutil
+import threading
 import time
+import urllib.request
 
 CLIENT_PASSWORD = "password"
 
 
 def _sh_quote(s):
     return "'" + str(s).replace("'", "'\\''") + "'"
+
+
+HOST_SHARE_PORT = 8765
+_SHARE = {"dir": None}
+
+
+def _share_dir():
+    """A host directory served to the guest over the NAT gateway (10.0.2.2)."""
+    if _SHARE["dir"]:
+        return _SHARE["dir"]
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "bench", "osworld_assets")
+    os.makedirs(d, exist_ok=True)
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=d)
+    srv = http.server.ThreadingHTTPServer(("0.0.0.0", HOST_SHARE_PORT), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    _SHARE["dir"] = d
+    return d
+
+
+def host_fetch(url, timeout=180):
+    """Download on the host (which has working network/proxy), return local path."""
+    d = _share_dir()
+    name = os.path.basename(url.split("?")[0]) or "asset.bin"
+    local = os.path.join(d, name)
+    if os.path.exists(local) and os.path.getsize(local) > 0:
+        return local
+    opener = urllib.request.build_opener()
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    if proxy:
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+    with opener.open(url, timeout=timeout) as r, open(local, "wb") as f:
+        shutil.copyfileobj(r, f)
+    return local
+
+
+def push_file(vm, local_path, dest, chunk=48000):
+    """Copy a host file into the guest using only /execute (base64 chunks).
+
+    The guest has no outbound internet and inbound traffic to the host is
+    blocked by the Windows firewall, so /execute is the one channel that always
+    works.
+    """
+    import base64
+    data = open(local_path, "rb").read()
+    b64 = base64.b64encode(data).decode()
+    vm.exec_sh("rm -f /tmp/_up.b64", timeout=30)
+    for i in range(0, len(b64), chunk):
+        piece = b64[i:i + chunk]
+        vm.exec_sh("printf %s >> /tmp/_up.b64" % json.dumps(piece), timeout=60)
+    vm.exec_sh("mkdir -p %s" % _sh_quote(os.path.dirname(dest) or "/tmp"),
+               timeout=30)
+    vm.exec_sh("base64 -d /tmp/_up.b64 > %s && rm -f /tmp/_up.b64"
+               % _sh_quote(dest), timeout=60)
+    size = str(vm.exec_sh("stat -c %%s %s 2>/dev/null" % _sh_quote(dest),
+                          timeout=20)).strip()
+    return size.isdigit() and int(size) == len(data)
 
 
 class SetupRunner:
@@ -74,28 +137,36 @@ class SetupRunner:
         self._note("open", True, p.get("path", ""))
 
     def download(self, p):
+        """Fetch on the host, publish over NAT (guest has no direct internet)."""
         files = p.get("files") or []
         root = p.get("path") or "/home/user/Desktop"
         ok = True
         for f in files:
             url = f.get("url")
-            dest = f.get("path") or os.path.join(root, os.path.basename(url or ""))
-            d = os.path.dirname(dest)
-            self.sh("mkdir -p %s" % _sh_quote(d), timeout=30)
-            if f.get("type") == "cloud_file" or not url:
+            if not url:
                 ok = False
                 continue
-            out = self.sh("wget -q -O %s %s || curl -sL -o %s %s"
-                          % (_sh_quote(dest), _sh_quote(url),
-                             _sh_quote(dest), _sh_quote(url)), timeout=180)
-            chk = self.sh("ls -l %s 2>/dev/null | wc -l" % _sh_quote(dest), timeout=20)
-            if str(chk).strip() in ("0", ""):
+            dest = f.get("path") or os.path.join(
+                root, os.path.basename(url.split("?")[0]))
+            d = os.path.dirname(dest) or "/home/user"
+            self.sh("mkdir -p %s" % _sh_quote(d), timeout=30)
+            try:
+                local = host_fetch(url)
+            except Exception as ex:
                 ok = False
-            # unzip archives in place
+                self._note("host-fetch", False, "%s %s" % (url[-40:], ex))
+                continue
+            try:
+                pushed = push_file(self.vm, local, dest)
+            except Exception as ex:
+                pushed = False
+                self._note("push", False, str(ex)[:80])
+            if not pushed:
+                ok = False
             if str(dest).endswith(".zip"):
                 self.sh("cd %s && unzip -o %s >/dev/null 2>&1"
-                        % (_sh_quote(d), _sh_quote(dest)), timeout=60)
-        self._note("download", ok, str([f.get("url", "") for f in files])[:120])
+                        % (_sh_quote(d), _sh_quote(dest)), timeout=90)
+        self._note("download", ok, str([f.get("url", "")[-40:] for f in files])[:120])
 
     def chrome_open_tabs(self, p):
         urls = p.get("urls_to_open") or []
