@@ -1,0 +1,365 @@
+{
+ "rows": [
+  {
+   "task": "click-button",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0719,
+   "area_emd": 0.0139,
+   "ms_raw": 0.31,
+   "ms_emd": 1.2
+  },
+  {
+   "task": "click-button",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.77,
+   "ms_emd": 1.28
+  },
+  {
+   "task": "click-button-sequence",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0002,
+   "area_emd": 0.0019,
+   "ms_raw": 0.53,
+   "ms_emd": 1.19
+  },
+  {
+   "task": "click-button-sequence",
+   "kind": "scroll",
+   "area_raw": 0.0001,
+   "area_emd": 0.0004,
+   "ms_raw": 0.53,
+   "ms_emd": 1.3
+  },
+  {
+   "task": "click-test",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0719,
+   "area_emd": 0.0117,
+   "ms_raw": 0.69,
+   "ms_emd": 1.2
+  },
+  {
+   "task": "click-test",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.42,
+   "ms_emd": 0.9
+  },
+  {
+   "task": "click-test-2",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0719,
+   "area_emd": 0.0116,
+   "ms_raw": 0.51,
+   "ms_emd": 1.36
+  },
+  {
+   "task": "click-test-2",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.42,
+   "ms_emd": 1.12
+  },
+  {
+   "task": "click-link",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.52,
+   "ms_emd": 1.3
+  },
+  {
+   "task": "click-option",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0003,
+   "area_emd": 0.0006,
+   "ms_raw": 0.39,
+   "ms_emd": 1.42
+  },
+  {
+   "task": "click-option",
+   "kind": "scroll",
+   "area_raw": 0.0001,
+   "area_emd": 0.0004,
+   "ms_raw": 0.45,
+   "ms_emd": 1.7
+  },
+  {
+   "task": "click-dialog",
+   "kind": "action",
+   "hit_raw": 1,
+   "hit_emd": 1,
+   "prec_raw": 0.011,
+   "prec_emd": 0.039,
+   "rec_raw": 0.938,
+   "rec_emd": 0.618,
+   "area_raw": 0.0717,
+   "area_emd": 0.0131,
+   "ms_raw": 0.48,
+   "ms_emd": 1.04
+  },
+  {
+   "task": "click-dialog",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.42,
+   "ms_emd": 0.96
+  },
+  {
+   "task": "click-dialog-2",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0719,
+   "area_emd": 0.0152,
+   "ms_raw": 0.45,
+   "ms_emd": 1.24
+  },
+  {
+   "task": "click-dialog-2",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.32,
+   "ms_emd": 1.05
+  },
+  {
+   "task": "click-checkboxes",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0719,
+   "area_emd": 0.0153,
+   "ms_raw": 0.29,
+   "ms_emd": 0.69
+  },
+  {
+   "task": "click-checkboxes",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.34,
+   "ms_emd": 0.98
+  },
+  {
+   "task": "click-checkboxes-soft",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0005,
+   "area_emd": 0.0007,
+   "ms_raw": 0.48,
+   "ms_emd": 1.18
+  },
+  {
+   "task": "click-checkboxes-soft",
+   "kind": "scroll",
+   "area_raw": 0.0001,
+   "area_emd": 0.0004,
+   "ms_raw": 0.33,
+   "ms_emd": 0.96
+  },
+  {
+   "task": "click-checkboxes-transfer",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0005,
+   "area_emd": 0.0007,
+   "ms_raw": 0.56,
+   "ms_emd": 0.96
+  },
+  {
+   "task": "click-checkboxes-transfer",
+   "kind": "scroll",
+   "area_raw": 0.0001,
+   "area_emd": 0.0004,
+   "ms_raw": 0.28,
+   "ms_emd": 0.9
+  },
+  {
+   "task": "click-tab",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0717,
+   "area_emd": 0.0164,
+   "ms_raw": 0.53,
+   "ms_emd": 0.96
+  },
+  {
+   "task": "click-tab",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.57,
+   "ms_emd": 0.78
+  },
+  {
+   "task": "click-tab-2-easy",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0002,
+   "area_emd": 0.0003,
+   "ms_raw": 0.43,
+   "ms_emd": 0.69
+  },
+  {
+   "task": "click-tab-2-easy",
+   "kind": "scroll",
+   "area_raw": 0.0001,
+   "area_emd": 0.0004,
+   "ms_raw": 0.61,
+   "ms_emd": 0.83
+  },
+  {
+   "task": "choose-list",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0717,
+   "area_emd": 0.0128,
+   "ms_raw": 0.47,
+   "ms_emd": 1.03
+  },
+  {
+   "task": "choose-list",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.48,
+   "ms_emd": 1.1
+  },
+  {
+   "task": "enter-text",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0717,
+   "area_emd": 0.0117,
+   "ms_raw": 0.34,
+   "ms_emd": 0.77
+  },
+  {
+   "task": "enter-text",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.4,
+   "ms_emd": 0.92
+  },
+  {
+   "task": "choose-date-easy",
+   "kind": "action",
+   "hit_raw": 0,
+   "hit_emd": 0,
+   "prec_raw": 0.0,
+   "prec_emd": 0.0,
+   "rec_raw": 0.0,
+   "rec_emd": 0.0,
+   "area_raw": 0.0717,
+   "area_emd": 0.012,
+   "ms_raw": 0.29,
+   "ms_emd": 0.79
+  },
+  {
+   "task": "choose-date-easy",
+   "kind": "scroll",
+   "area_raw": 0.0,
+   "area_emd": 0.0,
+   "ms_raw": 0.37,
+   "ms_emd": 0.95
+  }
+ ],
+ "summary": {
+  "episodes": 31,
+  "action": {
+   "n": 15,
+   "hit_raw": 0.067,
+   "hit_emd": 0.067,
+   "precision_raw": 0.001,
+   "precision_emd": 0.003,
+   "recall_raw": 0.063,
+   "recall_emd": 0.041,
+   "detected_area_raw": 0.048,
+   "detected_area_emd": 0.009,
+   "ms_raw": 0.45,
+   "ms_emd": 1.048
+  },
+  "scroll": {
+   "n": 16,
+   "detected_area_raw": 0.0,
+   "detected_area_emd": 0.0,
+   "ms_raw": 0.452,
+   "ms_emd": 1.064
+  }
+ }
+}

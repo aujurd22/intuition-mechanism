@@ -1,0 +1,74 @@
+{
+ "static": {
+  "raw": {
+   "thr": 0.01,
+   "area": 0.0,
+   "precision": null,
+   "recall": null,
+   "f1": null
+  },
+  "emd": {
+   "thr": 0.0003,
+   "area": 0.0,
+   "precision": null,
+   "recall": null,
+   "f1": null
+  }
+ },
+ "popup": {
+  "raw": {
+   "thr": 0.12,
+   "area": 0.1144,
+   "precision": 0.971,
+   "recall": 0.925,
+   "f1": 0.947
+  },
+  "emd": {
+   "thr": 0.002,
+   "area": 0.0182,
+   "precision": 0.537,
+   "recall": 0.082,
+   "f1": 0.142
+  }
+ },
+ "scroll": {
+  "raw": {
+   "thr": 0.01,
+   "area": 0.0,
+   "precision": null,
+   "recall": null,
+   "f1": null
+  },
+  "emd": {
+   "thr": 0.0003,
+   "area": 0.0,
+   "precision": null,
+   "recall": null,
+   "f1": null
+  }
+ },
+ "raw": {
+  "best_popup": {
+   "thr": 0.12,
+   "precision": 0.971,
+   "recall": 0.925,
+   "f1": 0.947
+  },
+  "static_area": 0.0,
+  "scroll_area": 0.0
+ },
+ "emd": {
+  "best_popup": {
+   "thr": 0.002,
+   "precision": 0.537,
+   "recall": 0.082,
+   "f1": 0.142
+  },
+  "static_area": 0.0,
+  "scroll_area": 0.0
+ },
+ "latency_ms": {
+  "raw": 0.16,
+  "emd": 0.63
+ }
+}
