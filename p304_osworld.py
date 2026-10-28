@@ -39,8 +39,9 @@ except Exception as e:
 d = pyatspi.Registry.getDesktop(0)
 out = []
 SKIP = {"filler", "panel", "scroll pane", "viewport", "separator", "redundant object"}
+seen = set()
 def walk(n, depth=0):
-    if len(out) >= 80 or depth > 7:
+    if len(out) >= 60 or depth > 7:
         return
     try:
         role = n.getRoleName() or ""
@@ -53,10 +54,14 @@ def walk(n, depth=0):
         x, y, w, h = e.x, e.y, e.width, e.height
     except Exception:
         pass
-    if w > 4 and h > 4 and role not in SKIP and (name or role in (
-            "push button", "entry", "menu", "menu item", "check box",
-            "radio button", "combo box", "page tab", "link", "text", "label")):
-        out.append({"role": role, "name": name[:48],
+    ACT = ("push button", "entry", "menu item", "check box", "radio button",
+           "combo box", "page tab", "link", "text", "menu", "spin button",
+           "toggle button", "slider", "table cell", "list item", "frame")
+    key = (role, name[:40])
+    if (w > 4 and h > 4 and role not in SKIP and key not in seen
+            and (name or role in ACT)):
+        seen.add(key)
+        out.append({"role": role, "name": name[:48], "depth": depth,
                     "x": int(x), "y": int(y), "w": int(w), "h": int(h)})
     try:
         nchild = n.childCount
@@ -110,6 +115,12 @@ class OSWorldVM:
         except Exception:
             return []
         return data.get("nodes", []) if data.get("ok") else []
+
+    def windows(self):
+        try:
+            return [n["name"] for n in self.nodes() if n.get("role") == "frame"][:5]
+        except Exception:
+            return []
 
     def observe_text(self, cap=70):
         lines = []
@@ -214,7 +225,9 @@ def evaluate(vm, task):
 # ---------------------------------------------------------------------------
 
 SYS = (
-    "你是 Linux 桌面操作执行器。看到任务和可访问元素列表（AT-SPI），输出一个动作 JSON。\n"
+    "你是 Linux(Ubuntu) 桌面操作执行器。看到任务和可访问元素列表（AT-SPI），输出一个动作 JSON。\n"
+    "文件/系统/命令行类任务优先用 shell 动作（例如 ls、cat、mkdir、chmod、ssh 配置），"
+    "比点 GUI 稳；需要 GUI 时才点。\n"
     "格式：{\"action\":\"click|click_xy|double_click|right_click|type|key|scroll|done\","
     "\"ref\":\"eN\",\"x\":数字,\"y\":数字,\"text\":\"要输入的文字\",\"key\":\"ctrl+l\"}。\n"
     "规则：\n"
@@ -222,7 +235,8 @@ SYS = (
     "2. 元素列表里有对应元素时用 ref；只有坐标时用 click_xy；\n"
     "3. 打开网址：先用 ctrl+l 聚焦地址栏，再 type 网址，再 key Enter；\n"
     "4. 任务完成后用 done；\n"
-    "5. 看不到目标时先滚动或换一个元素，不要重复同一个动作。"
+    "5. 看不到目标时先滚动或换一个元素，不要重复同一个动作；\n"
+    "6. shell 动作格式：{\"action\":\"shell\",\"cmd\":\"ls ~/Desktop\"}。"
 )
 
 
@@ -268,6 +282,7 @@ def run_task(vm, task, max_steps=8, timeout_s=120):
     t0 = time.time()
     trace = []
     nodes = []
+    feedback = ""
     for step in range(max_steps):
         if time.time() - t0 > timeout_s:
             trace.append({"step": step, "stop": "timeout"})
@@ -277,9 +292,12 @@ def run_task(vm, task, max_steps=8, timeout_s=120):
         for i, n in enumerate(nodes[:70], 1):
             state.append('[e%d] %s "%s" at(%d,%d) %dx%d'
                          % (i, n["role"], n["name"], n["x"], n["y"], n["w"], n["h"]))
-        user = ("任务：%s\n\n可访问元素：\n%s\n\n已执行：%s\n输出下一个动作 JSON。"
-                % (task.get("instruction", ""), "\n".join(state),
-                   "; ".join(trace[-4:]) if trace else ""))
+        wins = vm.windows()
+        user = ("任务：%s\n\n当前窗口：%s\n\n上一步输出：%s\n\n可访问元素：\n%s\n\n已执行：%s\n输出下一个动作 JSON。"
+                % (task.get("instruction", ""), ", ".join(wins[:3]) or "(none)",
+                   (feedback or "(none)")[:400],
+                   "\n".join(state),
+                   "; ".join(str(t) for t in trace[-4:]) if trace else ""))
         try:
             out = llm([{"role": "system", "content": SYS},
                        {"role": "user", "content": user}])
@@ -320,6 +338,10 @@ def run_task(vm, task, max_steps=8, timeout_s=120):
             elif kind == "key":
                 vm.key(act.get("key", "Enter"))
                 trace.append("key(%s)" % act.get("key"))
+            elif kind == "shell":
+                out_s = vm.exec_sh(act.get("cmd", ""), timeout=60)
+                feedback = "shell> " + str(act.get("cmd", ""))[:80] + "\n" + str(out_s)[:400]
+                trace.append("shell(%s)" % act.get("cmd", "")[:30])
             elif kind == "scroll":
                 vm.scroll(int(act.get("amount", 3)))
                 trace.append("scroll")
