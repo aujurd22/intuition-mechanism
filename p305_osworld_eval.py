@@ -237,6 +237,11 @@ def main(task_ids):
         if not vm.reset():
             print("reset failed:", tid)
             continue
+        import p310_osworld_setup as S
+        try:
+            S.run_setup(vm, task, verbose=False)
+        except Exception as ex:
+            print("  setup error:", str(ex)[:80])
         rec = A.run_task(vm, task, max_steps=8)
         env = FakeEnv(ctrl, task.get("instruction", ""))
         score, detail = evaluate_task(env, task)
