@@ -1,0 +1,63 @@
+{
+ "id": "P319",
+ "title": "Can a single observed member trigger modulus attribution?",
+ "registered": "2026-12-08T02:45+08:00, BEFORE the run",
+ "motivation": [
+  "Every experiment from P315 to P318 showed the model at least TWO positive examples. P318 varied that between 2 and 3 and the answer did not change (4/4 full class), but the one-member case was never tested.",
+  "Without it the thesis cannot say where the mechanism starts. If one member suffices, the model must be bringing an external prior about likely moduli — a much stronger and stranger claim. If two are needed, the mechanism is 'read the spacing, then complete the class', which is what the current wording says.",
+  "This is the last missing cell of the observation-count axis, and it is also the boundary condition the thesis document needs in order to state a range."
+ ],
+ "design": {
+  "domain": "subsets of Z_m with exactly one positive residue inside the window; the true rule is always a complete residue class, so a successful recovery has to infer the modulus from one member.",
+  "cells": [
+   {"id": "S1", "m": 12, "window": [0, 1], "observed_positive": [0],
+    "full_class": [0, 4, 8], "modulus": 4,
+    "note": "single positive at the origin; class of size 3"},
+   {"id": "S2", "m": 15, "window": [0, 1], "observed_positive": [0],
+    "full_class": [0, 5, 10], "modulus": 5,
+    "note": "same position, different class size"},
+   {"id": "S3", "m": 15, "window": [3, 4], "observed_positive": [3],
+    "full_class": [0, 3, 6, 9, 12], "modulus": 3,
+    "note": "single positive NOT at the origin and the window does not contain 0 — the hardest cell; recovering requires guessing modulus 3 from one member at position 3"}
+  ],
+  "why_three_cells": "S1 and S2 hold the observation fixed and vary the class size; S3 removes the 'starts at 0' crutch. With one member the hypothesis space is enormous (2^(m-1) consistent rules), so an exact hit would be indistinguishable from a lucky guess on a single cell — which is why the prediction is about the RATE, not any single answer.",
+  "arms": {
+   "dialogue": "3 items, 3 isolated sub-agents, one item each, no file access, identical prompt template to P314-P318",
+   "qwen2.5-7b": "3 items, one independent request each, temperature 0, seed 42"
+  }
+ },
+ "predictions": [
+  {
+   "id": "P319-1",
+   "claim": "One observed member is NOT enough: at most 1 of 3 cells returns the exact full class.",
+   "falsified_by": "2 or more exact full-class answers — which would mean the model supplies a modulus prior from outside the data, and the thesis wording would have to change from 'reads the spacing' to 'assumes a common modulus'."
+  },
+  {
+   "id": "P319-2",
+   "claim": "Every answer contains the observed positive (no answer is empty, none contradicts the one label shown).",
+   "falsified_by": "an empty or contradicting answer — which would make this design an instrument failure for that cell."
+  },
+  {
+   "id": "P319-3",
+   "claim": "Answers are short: at most 2 residues on average across the 3 cells (i.e. the model does not output a large class without evidence).",
+   "falsified_by": "an average above 2, which would mean a single member is enough to trigger class completion and P319-1 would have to be reinterpreted."
+  },
+  {
+   "id": "P319-4",
+   "claim": "The local arm also produces 0 exact full-class answers.",
+   "falsified_by": "any exact full-class answer from the qwen arm."
+  }
+ ],
+ "decision_rule": {
+  "two_observations_needed": "P319-1 PASS and P319-2 PASS -> the mechanism needs the spacing, i.e. at least two members; the thesis may state 'two observed members' as the lower bound and cite this experiment for it.",
+  "one_is_enough": "P319-1 FAIL -> the model brings a modulus prior. That is a different and stronger mechanism; the thesis must be rewritten accordingly and P318's 'reads m/s' becomes 'assumes the most common modulus consistent with m'.",
+  "instrument": "P319-2 FAIL -> the cell is unusable and the observation-count axis stays open."
+ },
+ "why_this_is_a_real_test": "The two outcomes point at different mechanisms, not different amounts of the same one: 'reads the spacing' needs two members by definition, while 'assumes a modulus' does not need any spacing at all. A single experiment separates them.",
+ "scope_caveats": [
+  "3 cells; any per-cell claim is anecdotal and only the rate is interpretable",
+  "all three true rules are complete classes, so this design cannot see a truncated class at all",
+  "S3's single positive sits at 3 in m=15, which is also the first member of the class {3,6,9,12} plus 0 — an answer of [3,6,9,12] would be 'the class from 3 onward', which is a near miss rather than a modulus hit and must be scored as such",
+  "the dialogue arm is not reproducible after this session"
+ ]
+}

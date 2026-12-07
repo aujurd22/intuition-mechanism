@@ -8,22 +8,22 @@
 
 **Insight Mechanism Reproduction Program** — a Mushroom-Body Program track.
 **Canonical research state: [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md)**
-(pre-registered experiment registry, rows P1–P318; the **Registry integrity**
+(pre-registered experiment registry, rows P1–P319; the **Registry integrity**
 section inside it declares the row count, the append-only ID rule and the
 historical ID collisions).  Section 8 declares what is still open rather than
 papering over it: **P289–P312 are not registered at all** (25 commits whose
 predictions were never written down before the runs, now indexed by ID → commit
 → artifact in [docs/UNREGISTERED_WORK.md](docs/UNREGISTERED_WORK.md)), and
-**P313–P318 are the 2026-12-07/08 audit line** — the verification gap for
+**P313–P319 are the 2026-12-07/08 audit line** — the verification gap for
 P281–P288 closed, the finding that P283's decision log is not externally
-evaluable, and five new pre-registered experiments on how an LLM completes a
+evaluable, and six new pre-registered experiments on how an LLM completes a
 rule under partial observation.
 
 **One line has been written up as a single claim:**
 [docs/THESIS_STRUCTURE_EXTRAPOLATION.md](docs/THESIS_STRUCTURE_EXTRAPOLATION.md)
 — *under partial observation an LLM attributes a modulus and outputs the whole
 residue class; it is not an MDL selector* (P225 → P314 → P315 → P316 → P317 →
-P318, each with a pre-registration, an independent recompute that does not
+P319, each with a pre-registration, an independent recompute that does not
 import the scorer, and a perturbation test that must fail when the artifact is
 tampered with).  That document also states, in its §6, what was **not** done.
 

@@ -1,0 +1,107 @@
+{
+ "model": "qwen2.5-7b-instruct-q4_k_m via llama.cpp b10516 -ngl 99",
+ "answers": {
+  "P319-S1": [
+   0,
+   1
+  ],
+  "P319-S2": [
+   0,
+   1,
+   15,
+   16
+  ],
+  "P319-S3": [
+   3,
+   4,
+   18,
+   19
+  ]
+ },
+ "raw": {
+  "P319-S1": "[0, 1]",
+  "P319-S2": "[0, 1, 15, 16]",
+  "P319-S3": "[3, 4, 18, 19]"
+ },
+ "score": {
+  "rows": [
+   {
+    "stated": [
+     0,
+     1
+    ],
+    "consistent": false,
+    "contains_observed": true,
+    "is_full_class": false,
+    "is_forward_half": false,
+    "size": 2,
+    "id": "P319-S1",
+    "cell": "S1",
+    "full_class": [
+     0,
+     4,
+     8
+    ],
+    "observed": [
+     0
+    ],
+    "class_size": 3
+   },
+   {
+    "stated": [
+     0,
+     1
+    ],
+    "consistent": false,
+    "contains_observed": true,
+    "is_full_class": false,
+    "is_forward_half": false,
+    "size": 2,
+    "id": "P319-S2",
+    "cell": "S2",
+    "full_class": [
+     0,
+     5,
+     10
+    ],
+    "observed": [
+     0
+    ],
+    "class_size": 3
+   },
+   {
+    "stated": [
+     3,
+     4
+    ],
+    "consistent": false,
+    "contains_observed": true,
+    "is_full_class": false,
+    "is_forward_half": false,
+    "size": 2,
+    "id": "P319-S3",
+    "cell": "S3",
+    "full_class": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "observed": [
+     3
+    ],
+    "class_size": 5
+   }
+  ],
+  "n_full_class": 0,
+  "n_contains_observed": 3,
+  "n_consistent": 0,
+  "mean_size": 2.0,
+  "sizes": {
+   "S1": 2,
+   "S2": 2,
+   "S3": 2
+  }
+ }
+}

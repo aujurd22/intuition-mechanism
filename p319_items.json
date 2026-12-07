@@ -1,0 +1,121 @@
+[
+ {
+  "id": "P319-S1",
+  "cell": "S1",
+  "m": 12,
+  "window": [
+   0,
+   1
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> N\n13 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "observed_positives": [
+   0
+  ],
+  "full_class": [
+   0,
+   4,
+   8
+  ],
+  "class_modulus": 4,
+  "class_size": 3,
+  "consistent_rules": 1024
+ },
+ {
+  "id": "P319-S2",
+  "cell": "S2",
+  "m": 15,
+  "window": [
+   0,
+   1
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> N\n16 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "observed_positives": [
+   0
+  ],
+  "full_class": [
+   0,
+   5,
+   10
+  ],
+  "class_modulus": 5,
+  "class_size": 3,
+  "consistent_rules": 8192
+ },
+ {
+  "id": "P319-S3",
+  "cell": "S3",
+  "m": 15,
+  "window": [
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 18,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n3 -> Y\n18 -> Y\n4 -> N\n19 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "observed_positives": [
+   3
+  ],
+  "full_class": [
+   0,
+   3,
+   6,
+   9,
+   12
+  ],
+  "class_modulus": 3,
+  "class_size": 5,
+  "consistent_rules": 8192
+ }
+]

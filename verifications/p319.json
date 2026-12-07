@@ -1,0 +1,57 @@
+{
+ "id": "P319",
+ "date": "2026-12-08",
+ "why": "Every experiment from P315 to P318 shows the model at least TWO positive examples. P318 varied that between 2 and 3 with no change in the answer, but the one-member case was never tested — so the thesis could not state where the mechanism starts. If one member sufficed, the model would have to bring a modulus prior from outside the data, a different and stronger mechanism.",
+ "design": "3 cells whose windows contain exactly ONE positive residue, each true rule a complete class: S1 m=12 window [0,1] class {0,4,8}; S2 m=15 window [0,1] class {0,5,10}; S3 m=15 window [3,4] class {0,3,6,9,12} (single positive off-origin, 0 outside the window). Each cell admits ≥ 1024 consistent rules, so only a rate is interpretable.",
+ "arms": {
+  "dialogue": {"answered": 3, "answers": {"S1": [0], "S2": [0], "S3": [3]},
+               "full_class_hits": 0, "mean_size": 1.0,
+               "reading": "answered exactly the observed positive and nothing else in all three cells — the shortest shadow"},
+  "qwen2.5-7b": {"answered": 3, "answers": {"S1": [0,1], "S2": [0,1], "S3": [3,4]},
+                 "full_class_hits": 0, "consistent": 0,
+                 "reading": "0/3 full class, but also 0/3 consistent — it answered the residue labelled N as Y, so this arm did not use the labels at all; its 0/3 is an instrument failure, not evidence"}
+ },
+ "overall": "CONFIRMED",
+ "predictions": {
+  "P319-1": "PASS — 0/3 exact full class (registered bar: at most 1).",
+  "P319-2": "PASS — 3/3 contain the observed positive.",
+  "P319-3": "PASS — mean answer size 1.0 (registered bar: <= 2).",
+  "P319-4": "PASS — local arm 0/3 full class."
+ },
+ "finding": {
+  "headline": "One observed member is not enough. The mechanism needs TWO.",
+  "the_axis_is_now_closed": "P318 varied observed members between 2 and 3 with no change (4/4 full class). P319 supplies the lower cell: at 1 the behaviour flips to the minimal answer (0/3 full class, mean size 1.0). The threshold sits between one and two observations — exactly where 'read the spacing' requires it, since a single point carries no spacing.",
+  "the_contrast": "Same rule family, same prompt template, same arm. Only the number of observed positives changes, and the answer goes from 'exactly what I saw' to 'the whole residue class'.",
+  "consequence_for_the_thesis": "The claim now has a measured lower bound: 'two observed members' is not an assumption but a result, and the thesis document cites this experiment for it."
+ },
+ "independent_recompute": {
+  "script": "verify/p319_indep.py",
+  "estimator": "rebuilds the 3 cells from the prereg, re-implements the scoring including the forward-half near-miss flag for S3, and checks the consistency failure of the local arm; does not import p319_harness",
+  "rows_checked": 6,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "9 exact checks: the four registered outcomes, the stronger statement that all three dialogue answers equal exactly the observed positive, the local arm's 0/3 consistency, and the premise that each cell admits >= 1024 consistent rules.",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p319_perturb.py",
+  "perturbation": "S1 and S2 answered with their full class ([0,4,8], [0,5,10]) instead of the observed-only answer",
+  "expected": "full-class count rises to 2/3 and P319-1 fails",
+  "observed": "exit 1, '[FAIL] P319-1 PASSES (at most 1 of 3 exact full class)'",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "an answer that equals the class from the observed member forward ([3,6,9,12] in S3) is a near miss, not a modulus hit, and is scored as such",
+  "with one positive the hypothesis space is at least 1024 rules, so no single-cell exact hit could be distinguished from luck; the claim is deliberately a rate",
+  "the local arm's answers contradict the shown labels on all three cells, so its 0/3 says nothing about attribution",
+  "all true rules here are complete classes; a truncated class at one observation is untested",
+  "the dialogue arm is not reproducible after this session"
+ ],
+ "not_recomputed": "Neither model's inference is replayed. The local arm needs the GGUF and a CUDA card; the dialogue arm is a conversation with a model version that will not be reproducible.",
+ "artifact_sha256": {
+  "p319_preregistration.json": "def5790a148afd578f7bc1200715d8178c780f3e3ed0a1eb957e6ceda8d2dabf",
+  "out/p319/p319_raw.json": "17db04598e42684f0883348b6beed440fcf023738cc341d4f228db33be4b768a",
+  "p319_items.json": "fe000b9fd88ffa7a5a8dc9a5685f0bbfd0fac1a7dcd9412f519db8b0530b22c9"
+ }
+}

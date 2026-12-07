@@ -1,0 +1,80 @@
+{
+ "dialogue": {
+  "S1": {
+   "stated": [
+    0
+   ],
+   "size": 1,
+   "contains_observed": true,
+   "consistent": true,
+   "is_full_class": false,
+   "is_forward_half": false
+  },
+  "S2": {
+   "stated": [
+    0
+   ],
+   "size": 1,
+   "contains_observed": true,
+   "consistent": true,
+   "is_full_class": false,
+   "is_forward_half": false
+  },
+  "S3": {
+   "stated": [
+    3
+   ],
+   "size": 1,
+   "contains_observed": true,
+   "consistent": true,
+   "is_full_class": false,
+   "is_forward_half": false
+  }
+ },
+ "qwen": {
+  "S1": {
+   "stated": [
+    0,
+    1
+   ],
+   "size": 2,
+   "contains_observed": true,
+   "consistent": false,
+   "is_full_class": false,
+   "is_forward_half": false
+  },
+  "S2": {
+   "stated": [
+    0,
+    1
+   ],
+   "size": 2,
+   "contains_observed": true,
+   "consistent": false,
+   "is_full_class": false,
+   "is_forward_half": false
+  },
+  "S3": {
+   "stated": [
+    3,
+    4
+   ],
+   "size": 2,
+   "contains_observed": true,
+   "consistent": false,
+   "is_full_class": false,
+   "is_forward_half": false
+  }
+ },
+ "checks": {
+  "dialogue answered all 3": true,
+  "qwen answered all 3": true,
+  "P319-1 PASSES (at most 1 of 3 exact full class)": true,
+  "P319-2 PASSES (every answer contains the observed positive)": true,
+  "P319-3 PASSES (mean size <= 2)": true,
+  "P319-4 PASSES (local arm 0 exact full class)": true,
+  "dialogue answers are exactly the observed positive in all 3": true,
+  "local arm contradicts the labels on all 3 (records the failure mode)": true,
+  "premise: each cell admits >= 1024 consistent rules": true
+ }
+}

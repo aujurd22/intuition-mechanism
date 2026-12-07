@@ -1,0 +1,25 @@
+{
+ "model": "workbuddy dialogue model (3 isolated sub-agents)",
+ "date": "2026-12-08",
+ "items_answered": 3,
+ "parsed": [
+  {
+   "id": "S1",
+   "answer": [
+    0
+   ]
+  },
+  {
+   "id": "S2",
+   "answer": [
+    0
+   ]
+  },
+  {
+   "id": "S3",
+   "answer": [
+    3
+   ]
+  }
+ ]
+}
