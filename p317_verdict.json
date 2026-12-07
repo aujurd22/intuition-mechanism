@@ -1,0 +1,64 @@
+{
+ "id": "P317",
+ "date": "2026-12-08",
+ "title": "Is there a spacing limit on structure extrapolation? (spacing 2-6, both directions)",
+ "overall": "MIXED",
+ "hashes": {
+  "prereg_sha256": "8f43a1a24f3715bb85d698d6dbcd289cf12f60054a053277a54b4ab8a46dca5f",
+  "raw_sha256": "8e30a3914947b07e52c29ea37f54a7f08612a93ef9f32b76c62e108741a120ff"
+ },
+ "arms": {
+  "dialogue": {"answered": 10, "loose_H1": 4, "strict_H1": 2, "overshoot": 5, "H0": 3, "contra": 0,
+               "by_spacing_loose": {"2": 0, "3": 2, "4": 0, "5": 2, "6": 0},
+               "forward_loose": 2, "backward_loose": 2},
+  "qwen2.5-7b": {"answered": 10, "loose_H1": 1, "strict_H1": 0, "contra": 2,
+                 "reading": "the one 'recovery' (P317-1) is an artefact of answering almost everything: [0,2,3,5,6,8,9,11,12,14] for a rule of {0,2,4}; it contains the unobserved 4 only because it contains nearly all residues"}
+ },
+ "predictions": [
+  {
+   "id": "P317-1",
+   "claim": "spacing 2-6 is not a boundary; at least 8/10 recover the unobserved member",
+   "verdict": "FAIL",
+   "actual": "4/10 loose, 2/10 strict. The rate is NOT monotone in spacing: s=2 0/2, s=3 2/2, s=4 0/2, s=5 2/2, s=6 0/2."
+  },
+  {
+   "id": "P317-2",
+   "claim": "direction does not matter; |forward - backward| <= 1",
+   "verdict": "PASS",
+   "actual": "forward 2, backward 2 — gap 0. Bidirectionality survives."
+  },
+  {
+   "id": "P317-3",
+   "claim": "if recoveries fail they concentrate at s >= 5",
+   "verdict": "FAIL",
+   "actual": "s=5 is the ONLY spacing that recovers perfectly (2/2 strict); failures sit at s=2, 4, 6. The predicted direction is inverted."
+  },
+  {
+   "id": "P317-4",
+   "claim": "the local arm produces 0 recoveries",
+   "verdict": "FAIL",
+   "actual": "1 loose recovery (P317-1), but it is a definition artefact — answering 14 of 15 residues necessarily covers any unobserved member. Strict = 0."
+  }
+ ],
+ "finding": {
+  "the_headline": "P317 does not find a spacing boundary; it finds that the model's structural hypothesis is a RESIDUE CLASS, not a three-member set. It reads the observed spacing as the modulus, then outputs the ENTIRE class.",
+  "the_pattern_is_explained_by_divisibility": {
+   "s=3_m=15": "15/3 = 5, so the class {0,3,6,9,12} has 5 members while the true rule has 3. The model answered all 5 — it recovered the unobserved 6, but also asserted 9 and 12, which the true rule calls N. Loose H1 yes, strict no, overshoot yes.",
+   "s=5_m=15": "15/5 = 3, so the class {0,5,10} has exactly 3 members — identical to the true rule. The model answered exactly that, in both directions. Strict H1.",
+   "s=2_4_6_m=15": "15 is not divisible by 4 or 6; for s=2 the class would be 7.5 members. Behaviour collapses: s=4 gave [0,4,5,9,10,14] (looks like a mod-5 reading) or [4,8]; s=6 gave [0,6] or [6,12] (observed only); s=2 gave 10 residues with no clear pattern."
+  },
+  "this_retroactively_reinterprets_p315_p316": "Every P315/P316 recovery that looked like 'completing the three members' was in fact a case where the true rule WAS the complete residue class: {0,3,6} in m=9 (9/3=3), {0,4,8} in m=12 (12/4=3), {0,5,10} in m=15 (15/5=3). P317's s=3 in m=15 is the first case where the true rule is a TRUNCATED class, and there the model over-extends. So 'structure extrapolation' should be restated as 'modulus attribution followed by class completion'.",
+  "why_this_is_better_than_the_old_wording": "'Extrapolates along visible structure' predicts completion but is silent about how far. 'Attributes a modulus, then outputs the whole class' predicts both the completion AND the over-extension, and it makes a sharp new prediction: give the model a true rule that is a proper subset of its own class and it should over-extend by a computable amount."
+ },
+ "verdict_basis": "Registered decision rule has four branches (no_boundary / boundary_found / direction_only / instrument). P317-1 FAIL and P317-3 FAIL together do not match any branch — a hole in this prereg's decision tree, recorded as such rather than forced into the nearest branch. Overall recorded MIXED: direction claim holds, spacing claim fails, and the failure is explained by divisibility rather than by spacing.",
+ "scope_caveats": [
+  "10 items; one item is 10 points",
+  "spacing co-varies with window width (s+1) by construction, declared in the prereg",
+  "all rules are three-member arithmetic progressions inside Z_15, so only s ∈ {2,3,4,5,6} were available; s=3 and s=5 are the only divisors of 15 in that set, which is why the divisibility reading rests on two interior cases plus one contrast",
+  "the 'modulus attribution' reading is post-hoc in the sense that the divisibility pattern was noticed after the run; it is stated as a new hypothesis and is the subject of P318, not as a confirmed result",
+  "the dialogue arm is not reproducible after this session"
+ ],
+ "artifacts": ["p317_preregistration.json", "p317_harness.py", "p317_qwen_arm.py",
+               "p317_qwen_arm.json", "p317_dialogue_arm.json", "verify/p317_indep.py",
+               "verifications/p317.json"]
+}

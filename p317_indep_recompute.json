@@ -1,0 +1,91 @@
+{
+ "dialogue": {
+  "loose": 4,
+  "strict": 2,
+  "overshoot": 5,
+  "H0": 3,
+  "H2other": 3,
+  "contra": 0,
+  "fwd": 2,
+  "bwd": 2,
+  "by_spacing": {
+   "2": {
+    "loose": 0,
+    "n": 2,
+    "strict": 0
+   },
+   "3": {
+    "loose": 2,
+    "n": 2,
+    "strict": 0
+   },
+   "4": {
+    "loose": 0,
+    "n": 2,
+    "strict": 0
+   },
+   "5": {
+    "loose": 2,
+    "n": 2,
+    "strict": 2
+   },
+   "6": {
+    "loose": 0,
+    "n": 2,
+    "strict": 0
+   }
+  }
+ },
+ "qwen": {
+  "loose": 1,
+  "strict": 0,
+  "overshoot": 1,
+  "H0": 7,
+  "H2other": 0,
+  "contra": 2,
+  "fwd": 1,
+  "bwd": 0,
+  "by_spacing": {
+   "2": {
+    "loose": 1,
+    "n": 2,
+    "strict": 0
+   },
+   "3": {
+    "loose": 0,
+    "n": 2,
+    "strict": 0
+   },
+   "4": {
+    "loose": 0,
+    "n": 2,
+    "strict": 0
+   },
+   "5": {
+    "loose": 0,
+    "n": 2,
+    "strict": 0
+   },
+   "6": {
+    "loose": 0,
+    "n": 2,
+    "strict": 0
+   }
+  }
+ },
+ "checks": {
+  "dialogue answered all 10": true,
+  "qwen answered all 10": true,
+  "dialogue loose H1 == 4": true,
+  "dialogue strict H1 == 2": true,
+  "dialogue overshoot == 5": true,
+  "dialogue H0 == 3": true,
+  "dialogue contra == 0": true,
+  "direction gap is 0 (P317-2 PASS)": true,
+  "P317-1 FAILS as registered (loose 4/10 < 8)": true,
+  "P317-3 FAILS as registered (s=5 is not where failures sit)": true,
+  "only s=3 and s=5 (the divisors of 15) recover": true,
+  "s=3 overshoots, s=5 does not (the divisibility story)": true,
+  "qwen strict == 0 (P317-4 artefact)": true
+ }
+}

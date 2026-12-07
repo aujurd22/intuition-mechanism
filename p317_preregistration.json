@@ -1,0 +1,57 @@
+{
+ "id": "P317",
+ "title": "Is there a spacing limit on structure extrapolation? (spacing 2-6, both directions)",
+ "registered": "2026-12-08T00:50+08:00, BEFORE the run",
+ "motivation": [
+  "P316 recovered the subgroup on 11 of 12 items, and the single failure was P316-10: m=15, rule {0,5,10}, window [5..10], answered [5,10] and left 0 alone. Its spacing is 5 — the largest tested. One item cannot distinguish 'spacing 5 is the limit' from noise.",
+  "P315/P316 only ever tested one spacing per modulus (3, 4, 5), confounded with the modulus itself. Fixing the modulus and varying the spacing turns that into a usable boundary curve."
+ ],
+ "design": {
+  "domain": "Z_15 subset rules of the form {0, s, 2s} — three equally spaced members, spacing s in {2,3,4,5,6}. All five fit inside Z_15 ({0,2,4} ... {0,6,12}).",
+  "fixed_modulus": "m = 15 for every item, so the modulus cannot explain a difference between spacings",
+  "directions": {
+   "forward": "window [0 .. s] — observes members 0 and s, the unobserved member 2s lies to the RIGHT",
+   "backward": "window [s .. 2s] — observes members s and 2s, the unobserved member 0 lies to the LEFT"
+  },
+  "items": "5 spacings x 2 directions = 10 items. Each shows two x per windowed residue (one in the base period, one 15 higher).",
+  "known_confound": "window width is s+1, so it co-varies with spacing (3,4,5,6,7 residues for s=2,3,4,5,6). Spacing and window width cannot be separated in this design; a spacing effect and a 'more evidence' effect are the same thing here. Declared, not hidden.",
+  "arms": {
+   "dialogue": "all 10 items, 10 isolated sub-agents, one item each, no file access, identical prompt template to P314-P316",
+   "qwen2.5-7b": "all 10 items, one independent request each, temperature 0, seed 42"
+  }
+ },
+ "predictions": [
+  {
+   "id": "P317-1",
+   "claim": "Spacing 2-6 is NOT a boundary: at least 8 of the 10 items recover the unobserved member (>= 80%).",
+   "falsified_by": "fewer than 8 recoveries — which would mean P316-10 was a real boundary and the mechanism has a range condition."
+  },
+  {
+   "id": "P317-2",
+   "claim": "Direction does not matter: |recoveries(forward) - recoveries(backward)| <= 1.",
+   "falsified_by": "a gap of 2 or more, which would mean the model extrapolates in one direction only and P316's 'bidirectional' reading was an artefact of its window placement."
+  },
+  {
+   "id": "P317-3",
+   "claim": "If recoveries fail, they concentrate at s >= 5.",
+   "falsified_by": "failures spread across small spacings too, which would mean the failures are not spacing-driven."
+  },
+  {
+   "id": "P317-4",
+   "claim": "The local arm again produces 0 recoveries across all 10 items.",
+   "falsified_by": "any H1 from the qwen arm."
+  }
+ ],
+ "decision_rule": {
+  "no_boundary": "P317-1 PASS -> the mechanism has no spacing condition in [2,6]; P316-10 is recorded as noise, and the thesis statement may say 'for any spacing tested (2-6)'.",
+  "boundary_found": "P317-1 FAIL and P317-3 PASS -> record the spacing threshold as a range condition of the mechanism. This is the more informative outcome: a mechanism with a stated range is easier to falsify than one that claims everything.",
+  "direction_only": "P317-2 FAIL -> the P316 'bidirectional' claim must be withdrawn and replaced with 'forward completion only'."
+ },
+ "why_this_is_a_real_test": "P316-10 is a single data point that either is noise or is the first sight of a range limit. Both readings are currently defensible, and the two decision branches above write different sentences into the thesis.",
+ "scope_caveats": [
+  "10 items; one item is 10 points, so only large differences are interpretable",
+  "spacing co-varies with window width by construction, so 'spacing effect' and 'evidence-quantity effect' cannot be separated here (P318 attacks that separately)",
+  "all rules are three-member arithmetic progressions; spacings that do not fit three members inside Z_15 are untested",
+  "the dialogue arm is not reproducible after this session"
+ ]
+}

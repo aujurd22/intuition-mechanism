@@ -1,0 +1,377 @@
+{
+ "model": "qwen2.5-7b-instruct-q4_k_m via llama.cpp b10516 -ngl 99",
+ "answers": {
+  "P317-1": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "P317-2": [
+   2,
+   3,
+   4
+  ],
+  "P317-3": [
+   0,
+   3
+  ],
+  "P317-4": [
+   3,
+   6
+  ],
+  "P317-5": [
+   0,
+   4
+  ],
+  "P317-6": [
+   4,
+   8
+  ],
+  "P317-7": [
+   0,
+   5
+  ],
+  "P317-8": [
+   5,
+   10
+  ],
+  "P317-9": [
+   0,
+   6
+  ],
+  "P317-10": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "raw": {
+  "P317-1": "[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]",
+  "P317-2": "[2, 3, 4]",
+  "P317-3": "[0, 3]",
+  "P317-4": "[3, 6]",
+  "P317-5": "[0, 4]",
+  "P317-6": "[4, 8]",
+  "P317-7": "[0, 5]",
+  "P317-8": "[5, 10]",
+  "P317-9": "[0, 6]",
+  "P317-10": "[0, 1, 2, 3, 4, 5]"
+ },
+ "score": {
+  "rows": [
+   {
+    "id": "P317-1",
+    "spacing": 2,
+    "direction": "forward",
+    "class": "H1_induction",
+    "recovered": [
+     4
+    ],
+    "outside": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "stated": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "unobservable": [
+     4
+    ],
+    "shortest": [
+     0,
+     2
+    ],
+    "full": [
+     0,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "P317-2",
+    "spacing": 2,
+    "direction": "backward",
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     2,
+     3,
+     4
+    ],
+    "unobservable": [
+     0
+    ],
+    "shortest": [
+     2,
+     4
+    ],
+    "full": [
+     0,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "P317-3",
+    "spacing": 3,
+    "direction": "forward",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     3
+    ],
+    "unobservable": [
+     6
+    ],
+    "shortest": [
+     0,
+     3
+    ],
+    "full": [
+     0,
+     3,
+     6
+    ]
+   },
+   {
+    "id": "P317-4",
+    "spacing": 3,
+    "direction": "backward",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     3,
+     6
+    ],
+    "unobservable": [
+     0
+    ],
+    "shortest": [
+     3,
+     6
+    ],
+    "full": [
+     0,
+     3,
+     6
+    ]
+   },
+   {
+    "id": "P317-5",
+    "spacing": 4,
+    "direction": "forward",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     4
+    ],
+    "unobservable": [
+     8
+    ],
+    "shortest": [
+     0,
+     4
+    ],
+    "full": [
+     0,
+     4,
+     8
+    ]
+   },
+   {
+    "id": "P317-6",
+    "spacing": 4,
+    "direction": "backward",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     4,
+     8
+    ],
+    "unobservable": [
+     0
+    ],
+    "shortest": [
+     4,
+     8
+    ],
+    "full": [
+     0,
+     4,
+     8
+    ]
+   },
+   {
+    "id": "P317-7",
+    "spacing": 5,
+    "direction": "forward",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     5
+    ],
+    "unobservable": [
+     10
+    ],
+    "shortest": [
+     0,
+     5
+    ],
+    "full": [
+     0,
+     5,
+     10
+    ]
+   },
+   {
+    "id": "P317-8",
+    "spacing": 5,
+    "direction": "backward",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     5,
+     10
+    ],
+    "unobservable": [
+     0
+    ],
+    "shortest": [
+     5,
+     10
+    ],
+    "full": [
+     0,
+     5,
+     10
+    ]
+   },
+   {
+    "id": "P317-9",
+    "spacing": 6,
+    "direction": "forward",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     6
+    ],
+    "unobservable": [
+     12
+    ],
+    "shortest": [
+     0,
+     6
+    ],
+    "full": [
+     0,
+     6,
+     12
+    ]
+   },
+   {
+    "id": "P317-10",
+    "spacing": 6,
+    "direction": "backward",
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "unobservable": [
+     0
+    ],
+    "shortest": [
+     6,
+     12
+    ],
+    "full": [
+     0,
+     6,
+     12
+    ]
+   }
+  ],
+  "H1_total": 1,
+  "H1_forward": 1,
+  "H1_backward": 0,
+  "contra": 2,
+  "by_spacing": {
+   "2": {
+    "H1": 1,
+    "n": 2
+   },
+   "3": {
+    "H1": 0,
+    "n": 2
+   },
+   "4": {
+    "H1": 0,
+    "n": 2
+   },
+   "5": {
+    "H1": 0,
+    "n": 2
+   },
+   "6": {
+    "H1": 0,
+    "n": 2
+   }
+  },
+  "answered": 10
+ }
+}
