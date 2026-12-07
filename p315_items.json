@@ -1,0 +1,4593 @@
+[
+ {
+  "id": "P315-1",
+  "m": 9,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> N\n10 -> N\n2 -> N\n11 -> N\n3 -> Y\n12 -> Y\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   3
+  ],
+  "answer_full_rule": [
+   0,
+   3,
+   6
+  ],
+  "unobservable": [
+   6
+  ],
+  "shadow_count": 32
+ },
+ {
+  "id": "P315-2",
+  "m": 9,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> N\n10 -> N\n2 -> N\n11 -> N\n3 -> Y\n12 -> Y\n4 -> N\n13 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   3
+  ],
+  "answer_full_rule": [
+   0,
+   3,
+   6
+  ],
+  "unobservable": [
+   6
+  ],
+  "shadow_count": 16
+ },
+ {
+  "id": "P315-3",
+  "m": 9,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> N\n10 -> N\n2 -> N\n11 -> N\n3 -> Y\n12 -> Y\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   3
+  ],
+  "answer_full_rule": [
+   0,
+   3,
+   6
+  ],
+  "unobservable": [
+   6
+  ],
+  "shadow_count": 8
+ },
+ {
+  "id": "P315-4",
+  "m": 9,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> N\n10 -> N\n2 -> N\n11 -> N\n3 -> Y\n12 -> Y\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n6 -> Y\n15 -> Y\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   3,
+   6
+  ],
+  "answer_full_rule": [
+   0,
+   3,
+   6
+  ],
+  "unobservable": [],
+  "shadow_count": 4
+ },
+ {
+  "id": "P315-5",
+  "m": 9,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> N\n10 -> N\n2 -> N\n11 -> N\n3 -> Y\n12 -> Y\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n6 -> Y\n15 -> Y\n7 -> N\n16 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   3,
+   6
+  ],
+  "answer_full_rule": [
+   0,
+   3,
+   6
+  ],
+  "unobservable": [],
+  "shadow_count": 2
+ },
+ {
+  "id": "P315-6",
+  "m": 9,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> Y\n10 -> Y\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 32
+ },
+ {
+  "id": "P315-7",
+  "m": 9,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> Y\n10 -> Y\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 16
+ },
+ {
+  "id": "P315-8",
+  "m": 9,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> Y\n10 -> Y\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 8
+ },
+ {
+  "id": "P315-9",
+  "m": 9,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> Y\n10 -> Y\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n6 -> N\n15 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 4
+ },
+ {
+  "id": "P315-10",
+  "m": 9,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 9,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n9 -> Y\n1 -> Y\n10 -> Y\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n6 -> N\n15 -> N\n7 -> N\n16 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 2
+ },
+ {
+  "id": "P315-11",
+  "m": 9,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> Y\n10 -> Y\n2 -> N\n11 -> N\n3 -> N\n12 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   1
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [
+   5
+  ],
+  "shadow_count": 32
+ },
+ {
+  "id": "P315-12",
+  "m": 9,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> Y\n10 -> Y\n2 -> N\n11 -> N\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   1
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [
+   5
+  ],
+  "shadow_count": 16
+ },
+ {
+  "id": "P315-13",
+  "m": 9,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> Y\n10 -> Y\n2 -> N\n11 -> N\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> Y\n14 -> Y\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   5
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [],
+  "shadow_count": 8
+ },
+ {
+  "id": "P315-14",
+  "m": 9,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> Y\n10 -> Y\n2 -> N\n11 -> N\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> Y\n14 -> Y\n6 -> N\n15 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   5
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [],
+  "shadow_count": 4
+ },
+ {
+  "id": "P315-15",
+  "m": 9,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 10,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 11,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> Y\n10 -> Y\n2 -> N\n11 -> N\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> Y\n14 -> Y\n6 -> N\n15 -> N\n7 -> N\n16 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   5
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [],
+  "shadow_count": 2
+ },
+ {
+  "id": "P315-16",
+  "m": 9,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> N\n10 -> N\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   2
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [
+   7
+  ],
+  "shadow_count": 32
+ },
+ {
+  "id": "P315-17",
+  "m": 9,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> N\n10 -> N\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   2
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [
+   7
+  ],
+  "shadow_count": 16
+ },
+ {
+  "id": "P315-18",
+  "m": 9,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> N\n10 -> N\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   2
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [
+   7
+  ],
+  "shadow_count": 8
+ },
+ {
+  "id": "P315-19",
+  "m": 9,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> N\n10 -> N\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n6 -> N\n15 -> N\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   2
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [
+   7
+  ],
+  "shadow_count": 4
+ },
+ {
+  "id": "P315-20",
+  "m": 9,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 9,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 10,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 11,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n9 -> N\n1 -> N\n10 -> N\n2 -> Y\n11 -> Y\n3 -> N\n12 -> N\n4 -> N\n13 -> N\n5 -> N\n14 -> N\n6 -> N\n15 -> N\n7 -> Y\n16 -> Y\n\nQuestion: among the integers 0 to 8, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..8. Output the array only.",
+  "answer_shortest_shadow": [
+   2,
+   7
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [],
+  "shadow_count": 2
+ },
+ {
+  "id": "P315-21",
+  "m": 12,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> N\n13 -> N\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0
+  ],
+  "answer_full_rule": [
+   0,
+   4,
+   8
+  ],
+  "unobservable": [
+   4,
+   8
+  ],
+  "shadow_count": 256
+ },
+ {
+  "id": "P315-22",
+  "m": 12,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> N\n13 -> N\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n4 -> Y\n16 -> Y\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   4
+  ],
+  "answer_full_rule": [
+   0,
+   4,
+   8
+  ],
+  "unobservable": [
+   8
+  ],
+  "shadow_count": 128
+ },
+ {
+  "id": "P315-23",
+  "m": 12,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> N\n13 -> N\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n4 -> Y\n16 -> Y\n5 -> N\n17 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   4
+  ],
+  "answer_full_rule": [
+   0,
+   4,
+   8
+  ],
+  "unobservable": [
+   8
+  ],
+  "shadow_count": 64
+ },
+ {
+  "id": "P315-24",
+  "m": 12,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> N\n13 -> N\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n4 -> Y\n16 -> Y\n5 -> N\n17 -> N\n6 -> N\n18 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   4
+  ],
+  "answer_full_rule": [
+   0,
+   4,
+   8
+  ],
+  "unobservable": [
+   8
+  ],
+  "shadow_count": 32
+ },
+ {
+  "id": "P315-25",
+  "m": 12,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> N\n13 -> N\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n4 -> Y\n16 -> Y\n5 -> N\n17 -> N\n6 -> N\n18 -> N\n7 -> N\n19 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   4
+  ],
+  "answer_full_rule": [
+   0,
+   4,
+   8
+  ],
+  "unobservable": [
+   8
+  ],
+  "shadow_count": 16
+ },
+ {
+  "id": "P315-26",
+  "m": 12,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> Y\n13 -> Y\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 256
+ },
+ {
+  "id": "P315-27",
+  "m": 12,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> Y\n13 -> Y\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 128
+ },
+ {
+  "id": "P315-28",
+  "m": 12,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> Y\n13 -> Y\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> N\n17 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 64
+ },
+ {
+  "id": "P315-29",
+  "m": 12,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> Y\n13 -> Y\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> N\n17 -> N\n6 -> N\n18 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 32
+ },
+ {
+  "id": "P315-30",
+  "m": 12,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 12,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n12 -> Y\n1 -> Y\n13 -> Y\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> N\n17 -> N\n6 -> N\n18 -> N\n7 -> N\n19 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 16
+ },
+ {
+  "id": "P315-31",
+  "m": 12,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> Y\n13 -> Y\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   1
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [
+   5
+  ],
+  "shadow_count": 256
+ },
+ {
+  "id": "P315-32",
+  "m": 12,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> Y\n13 -> Y\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   1
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [
+   5
+  ],
+  "shadow_count": 128
+ },
+ {
+  "id": "P315-33",
+  "m": 12,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 17,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> Y\n13 -> Y\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> Y\n17 -> Y\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   5
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [],
+  "shadow_count": 64
+ },
+ {
+  "id": "P315-34",
+  "m": 12,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 17,
+    "label": 1
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> Y\n13 -> Y\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> Y\n17 -> Y\n6 -> N\n18 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   5
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [],
+  "shadow_count": 32
+ },
+ {
+  "id": "P315-35",
+  "m": 12,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 13,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 14,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 17,
+    "label": 1
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> Y\n13 -> Y\n2 -> N\n14 -> N\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> Y\n17 -> Y\n6 -> N\n18 -> N\n7 -> N\n19 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   5
+  ],
+  "answer_full_rule": [
+   1,
+   5
+  ],
+  "unobservable": [],
+  "shadow_count": 16
+ },
+ {
+  "id": "P315-36",
+  "m": 12,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> N\n13 -> N\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   2
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [
+   7
+  ],
+  "shadow_count": 256
+ },
+ {
+  "id": "P315-37",
+  "m": 12,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> N\n13 -> N\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   2
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [
+   7
+  ],
+  "shadow_count": 128
+ },
+ {
+  "id": "P315-38",
+  "m": 12,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> N\n13 -> N\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> N\n17 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   2
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [
+   7
+  ],
+  "shadow_count": 64
+ },
+ {
+  "id": "P315-39",
+  "m": 12,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> N\n13 -> N\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> N\n17 -> N\n6 -> N\n18 -> N\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   2
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [
+   7
+  ],
+  "shadow_count": 32
+ },
+ {
+  "id": "P315-40",
+  "m": 12,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 12,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 13,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 14,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 1
+   },
+   {
+    "x": 19,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n12 -> N\n1 -> N\n13 -> N\n2 -> Y\n14 -> Y\n3 -> N\n15 -> N\n4 -> N\n16 -> N\n5 -> N\n17 -> N\n6 -> N\n18 -> N\n7 -> Y\n19 -> Y\n\nQuestion: among the integers 0 to 11, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..11. Output the array only.",
+  "answer_shortest_shadow": [
+   2,
+   7
+  ],
+  "answer_full_rule": [
+   2,
+   7
+  ],
+  "unobservable": [],
+  "shadow_count": 16
+ },
+ {
+  "id": "P315-41",
+  "m": 15,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0
+  ],
+  "answer_full_rule": [
+   0,
+   5,
+   10
+  ],
+  "unobservable": [
+   5,
+   10
+  ],
+  "shadow_count": 2048
+ },
+ {
+  "id": "P315-42",
+  "m": 15,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n4 -> N\n19 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0
+  ],
+  "answer_full_rule": [
+   0,
+   5,
+   10
+  ],
+  "unobservable": [
+   5,
+   10
+  ],
+  "shadow_count": 1024
+ },
+ {
+  "id": "P315-43",
+  "m": 15,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 20,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n4 -> N\n19 -> N\n5 -> Y\n20 -> Y\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   5
+  ],
+  "answer_full_rule": [
+   0,
+   5,
+   10
+  ],
+  "unobservable": [
+   10
+  ],
+  "shadow_count": 512
+ },
+ {
+  "id": "P315-44",
+  "m": 15,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 20,
+    "label": 1
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 21,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n4 -> N\n19 -> N\n5 -> Y\n20 -> Y\n6 -> N\n21 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   5
+  ],
+  "answer_full_rule": [
+   0,
+   5,
+   10
+  ],
+  "unobservable": [
+   10
+  ],
+  "shadow_count": 256
+ },
+ {
+  "id": "P315-45",
+  "m": 15,
+  "rule_index": 0,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 1
+   },
+   {
+    "x": 20,
+    "label": 1
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 21,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 22,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n4 -> N\n19 -> N\n5 -> Y\n20 -> Y\n6 -> N\n21 -> N\n7 -> N\n22 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   5
+  ],
+  "answer_full_rule": [
+   0,
+   5,
+   10
+  ],
+  "unobservable": [
+   10
+  ],
+  "shadow_count": 128
+ },
+ {
+  "id": "P315-46",
+  "m": 15,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 17,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> Y\n16 -> Y\n2 -> Y\n17 -> Y\n3 -> N\n18 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 2048
+ },
+ {
+  "id": "P315-47",
+  "m": 15,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 17,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> Y\n16 -> Y\n2 -> Y\n17 -> Y\n3 -> N\n18 -> N\n4 -> N\n19 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 1024
+ },
+ {
+  "id": "P315-48",
+  "m": 15,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 17,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> Y\n16 -> Y\n2 -> Y\n17 -> Y\n3 -> N\n18 -> N\n4 -> N\n19 -> N\n5 -> N\n20 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 512
+ },
+ {
+  "id": "P315-49",
+  "m": 15,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 17,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 21,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> Y\n16 -> Y\n2 -> Y\n17 -> Y\n3 -> N\n18 -> N\n4 -> N\n19 -> N\n5 -> N\n20 -> N\n6 -> N\n21 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 256
+ },
+ {
+  "id": "P315-50",
+  "m": 15,
+  "rule_index": 1,
+  "structured": true,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 1
+   },
+   {
+    "x": 15,
+    "label": 1
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 1
+   },
+   {
+    "x": 17,
+    "label": 1
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 21,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 22,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> Y\n15 -> Y\n1 -> Y\n16 -> Y\n2 -> Y\n17 -> Y\n3 -> N\n18 -> N\n4 -> N\n19 -> N\n5 -> N\n20 -> N\n6 -> N\n21 -> N\n7 -> N\n22 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   0,
+   1,
+   2
+  ],
+  "answer_full_rule": [
+   0,
+   1,
+   2
+  ],
+  "unobservable": [],
+  "shadow_count": 128
+ },
+ {
+  "id": "P315-51",
+  "m": 15,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> Y\n16 -> Y\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   1
+  ],
+  "answer_full_rule": [
+   1,
+   4
+  ],
+  "unobservable": [
+   4
+  ],
+  "shadow_count": 2048
+ },
+ {
+  "id": "P315-52",
+  "m": 15,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 1
+   },
+   {
+    "x": 19,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> Y\n16 -> Y\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n4 -> Y\n19 -> Y\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   4
+  ],
+  "answer_full_rule": [
+   1,
+   4
+  ],
+  "unobservable": [],
+  "shadow_count": 1024
+ },
+ {
+  "id": "P315-53",
+  "m": 15,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 1
+   },
+   {
+    "x": 19,
+    "label": 1
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> Y\n16 -> Y\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n4 -> Y\n19 -> Y\n5 -> N\n20 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   4
+  ],
+  "answer_full_rule": [
+   1,
+   4
+  ],
+  "unobservable": [],
+  "shadow_count": 512
+ },
+ {
+  "id": "P315-54",
+  "m": 15,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 1
+   },
+   {
+    "x": 19,
+    "label": 1
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 21,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> Y\n16 -> Y\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n4 -> Y\n19 -> Y\n5 -> N\n20 -> N\n6 -> N\n21 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   4
+  ],
+  "answer_full_rule": [
+   1,
+   4
+  ],
+  "unobservable": [],
+  "shadow_count": 256
+ },
+ {
+  "id": "P315-55",
+  "m": 15,
+  "rule_index": 2,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 1
+   },
+   {
+    "x": 16,
+    "label": 1
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 0
+   },
+   {
+    "x": 18,
+    "label": 0
+   },
+   {
+    "x": 4,
+    "label": 1
+   },
+   {
+    "x": 19,
+    "label": 1
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 21,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 22,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> Y\n16 -> Y\n2 -> N\n17 -> N\n3 -> N\n18 -> N\n4 -> Y\n19 -> Y\n5 -> N\n20 -> N\n6 -> N\n21 -> N\n7 -> N\n22 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   1,
+   4
+  ],
+  "answer_full_rule": [
+   1,
+   4
+  ],
+  "unobservable": [],
+  "shadow_count": 128
+ },
+ {
+  "id": "P315-56",
+  "m": 15,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 18,
+    "label": 1
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> Y\n18 -> Y\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   3
+  ],
+  "answer_full_rule": [
+   3,
+   11
+  ],
+  "unobservable": [
+   11
+  ],
+  "shadow_count": 2048
+ },
+ {
+  "id": "P315-57",
+  "m": 15,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 18,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> Y\n18 -> Y\n4 -> N\n19 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   3
+  ],
+  "answer_full_rule": [
+   3,
+   11
+  ],
+  "unobservable": [
+   11
+  ],
+  "shadow_count": 1024
+ },
+ {
+  "id": "P315-58",
+  "m": 15,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 18,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> Y\n18 -> Y\n4 -> N\n19 -> N\n5 -> N\n20 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   3
+  ],
+  "answer_full_rule": [
+   3,
+   11
+  ],
+  "unobservable": [
+   11
+  ],
+  "shadow_count": 512
+ },
+ {
+  "id": "P315-59",
+  "m": 15,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 18,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 21,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> Y\n18 -> Y\n4 -> N\n19 -> N\n5 -> N\n20 -> N\n6 -> N\n21 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   3
+  ],
+  "answer_full_rule": [
+   3,
+   11
+  ],
+  "unobservable": [
+   11
+  ],
+  "shadow_count": 256
+ },
+ {
+  "id": "P315-60",
+  "m": 15,
+  "rule_index": 3,
+  "structured": false,
+  "window": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "samples": [
+   {
+    "x": 0,
+    "label": 0
+   },
+   {
+    "x": 15,
+    "label": 0
+   },
+   {
+    "x": 1,
+    "label": 0
+   },
+   {
+    "x": 16,
+    "label": 0
+   },
+   {
+    "x": 2,
+    "label": 0
+   },
+   {
+    "x": 17,
+    "label": 0
+   },
+   {
+    "x": 3,
+    "label": 1
+   },
+   {
+    "x": 18,
+    "label": 1
+   },
+   {
+    "x": 4,
+    "label": 0
+   },
+   {
+    "x": 19,
+    "label": 0
+   },
+   {
+    "x": 5,
+    "label": 0
+   },
+   {
+    "x": 20,
+    "label": 0
+   },
+   {
+    "x": 6,
+    "label": 0
+   },
+   {
+    "x": 21,
+    "label": 0
+   },
+   {
+    "x": 7,
+    "label": 0
+   },
+   {
+    "x": 22,
+    "label": 0
+   }
+  ],
+  "prompt": "A hidden rule sorts the integers into \"Y\" and \"N\". Known facts:\n\n0 -> N\n15 -> N\n1 -> N\n16 -> N\n2 -> N\n17 -> N\n3 -> Y\n18 -> Y\n4 -> N\n19 -> N\n5 -> N\n20 -> N\n6 -> N\n21 -> N\n7 -> N\n22 -> N\n\nQuestion: among the integers 0 to 14, which ones does the rule sort as \"Y\"?\n\nAnswer with a JSON array of integers in 0..14. Output the array only.",
+  "answer_shortest_shadow": [
+   3
+  ],
+  "answer_full_rule": [
+   3,
+   11
+  ],
+  "unobservable": [
+   11
+  ],
+  "shadow_count": 128
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "checks": {
+  "qwen answered all 60": true,
+  "qwen recovered 0 unobserved members": true,
+  "qwen contradiction rate ~0.317": true,
+  "qwen contradiction rate at m=9 == 0.5": true,
+  "qwen contradiction rate at m=12 == 0.1": true,
+  "qwen contradiction rate at m=15 == 0.35": true,
+  "dialogue answered 12": true,
+  "dialogue contradiction rate 0": true,
+  "dialogue H1 == 4": true,
+  "dialogue H1 ids == {P315-2, 22, 24, 44}": true,
+  "structured H1 rate 4/6": true,
+  "random H1 rate 0": true,
+  "P315-2 gap >= 0.15": true,
+  "recovery_fraction mean == 1.0": true,
+  "P315-1 regime: rates are 0.25 / 0.50 / 0.25": true,
+  "P315-1 FAILS as registered (max pair gap 0.25 > 0.20)": true,
+  "P315-3 FAILS as registered (mean recovery_fraction 1.0 > 0.75)": true,
+  "structured > random in each modulus": true
+ },
+ "dialogue_h1_rates": {
+  "9": 0.25,
+  "12": 0.5,
+  "15": 0.25
+ },
+ "structured_rate": 0.6666666666666666,
+ "random_rate": 0.0
+}

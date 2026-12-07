@@ -1,0 +1,70 @@
+{
+ "id": "P315",
+ "title": "Does shadow recovery depend on the modulus, or is m=12 special?",
+ "registered": "2026-12-08T00:30+08:00, BEFORE the run",
+ "motivation": [
+  "P314 found that an LLM recovered unobserved TRUE members on 2 of 4 items — the shortest-shadow prediction (P226) failed, and the mechanism claim 'LLM = MDL selector over shadows' was narrowed.",
+  "But 4 items cannot distinguish 'LLMs have a generic periodic-induction bias' from 'm=12 happened to be guessable'. P314's own scope note said exactly this.",
+  "P314 also showed the local Qwen2.5-7B arm was instrument-invalid (4/16 answers contradicted their own data), so the recovery question could only be asked of the dialogue arm. This experiment asks it at a scale where a RATE, not an existence, is reportable — and re-checks whether the local arm's failure was a model limit or a task-format problem."
+ ],
+ "background": "P225: for subset-rules of Z_m, the number of hypotheses consistent with a window is 2^(m-|R(W)|) — the same freedom argument for any m. P226: the MDL posterior mode is S_r ∩ R(W). P314: that prediction failed on an LLM; this measures how often, and whether it varies with m.",
+ "design": {
+  "domain": "subset-rules of Z_m for m in {9, 12, 15}; a rule S is positive exactly on residues in S.",
+  "rules_per_modulus": {
+   "structured": "two rules with visible arithmetic shape: a subgroup and a short consecutive block",
+   "random": "two rules with no visible shape, chosen to be non-adjacent"
+  },
+  "true_rules": {
+   "9": [[0, 3, 6], [0, 1, 2], [1, 5], [2, 7]],
+   "12": [[0, 4, 8], [0, 1, 2], [1, 5], [2, 7]],
+   "15": [[0, 5, 10], [0, 1, 2], [1, 4], [3, 11]]
+  },
+  "windows": "five windows per modulus, residues 0..k for k in {3,4,5,6,7} — i.e. window sizes 4..8, always starting at 0",
+  "items": "3 moduli x 4 rules x 5 windows = 60 items. Each item shows (x, label) for every residue in its window only, two x per residue (one in the base period, one m higher, so the period is discoverable), and asks which residues 0..(m-1) are positive.",
+  "arms": {
+   "qwen2.5-7b": "all 60 items, one independent request each, llama.cpp b10516 -ngl 99, temperature 0, seed 42 — identical prompt template to P314",
+   "dialogue": "12 items (4 per modulus: one structured + one random rule, two window sizes each), isolated sub-agents, one item per agent, identical prompt template"
+  }
+ },
+ "metrics": {
+  "H1_rate": "fraction of answered items that recover at least one TRUE member outside the window",
+  "recovery_fraction": "for H1 items, (number of unobserved true members named) / (number of unobserved true members) — tests whether recovery is partial or complete",
+  "contradiction_rate": "fraction of answers that contradict the shown labels",
+  "per_modulus": "all three metrics computed separately for m = 9, 12, 15"
+ },
+ "predictions": [
+  {
+   "id": "P315-1",
+   "claim": "H1_rate does not vary with the modulus: for every pair of moduli, |H1_rate(m_i) - H1_rate(m_j)| <= 0.20 on the dialogue arm.",
+   "falsified_by": "any pair differing by more than 0.20 — which would mean m=12 is not representative and the P314 result is modulus-specific."
+  },
+  {
+   "id": "P315-2",
+   "claim": "Structured rules are recovered more often than random ones: H1_rate(structured) - H1_rate(random) >= 0.15 on the dialogue arm.",
+   "falsified_by": "a gap below 0.15, in either direction — which would mean recovery is not driven by visible arithmetic shape."
+  },
+  {
+   "id": "P315-3",
+   "claim": "Recovery is PARTIAL, not complete: among H1 items, mean recovery_fraction <= 0.75.",
+   "falsified_by": "mean recovery_fraction > 0.75 — which would mean the model usually reconstructs the full rule from a partial window, a much stronger claim than P314 could support."
+  },
+  {
+   "id": "P315-4",
+   "claim": "The local arm's contradiction rate stays above 10% even at m=9 and m=15 with the same prompt, i.e. the P314 failure was a model limit rather than a task-format artifact at m=12.",
+   "falsified_by": "contradiction rate <= 10% on the qwen arm across all three moduli — which would mean the m=12 failures were an artifact of that particular modulus or its rules."
+  }
+ ],
+ "decision_rule": {
+  "mechanism_statement_narrowed_further": "P315-1 PASS and P315-2 PASS -> the recovery is a generic bias toward visible arithmetic structure, not a modulus artifact; the narrowed statement from P314 should say 'LLMs extrapolate along visible arithmetic structure, not along MDL-shortest shadows'.",
+  "p314_result_weakened": "P315-1 FAIL -> m=12 must be reported as a special case and P314's narrowing cannot be generalised.",
+  "no_shape_effect": "P315-2 FAIL -> recovery is not shape-driven; it is noise or driven by something uncaptured, and the narrowed statement must stay purely negative ('not the shortest shadow') without a positive replacement.",
+  "instrument_rehabilitated": "P315-4 FAIL -> the local arm is usable after all and P314's instrument-failure reading was too harsh."
+ },
+ "why_this_is_a_real_test": "Every prediction has a numeric threshold fixed before the run, and each one can fail in a way that changes a published statement. P315-2 is the interesting one: it distinguishes 'the model reconstructs the true rule' (which would be impressive) from 'the model extrapolates along visible shape' (which is a bias, and the honest reading of P314).",
+ "scope_caveats": [
+  "the dialogue arm answers 12 of 60 items; rates from 12 items are coarse (one item = 8.3 points) and no significance test is claimed",
+  "windows always start at 0, so residue 0 is always observed; this is a design simplification that could interact with subgroup rules containing 0",
+  "m in {9, 12, 15} are all small and all composite; prime moduli are not tested",
+  "the same prompt template as P314 is used deliberately, so a prompt-format artifact would be inherited rather than fixed"
+ ]
+}

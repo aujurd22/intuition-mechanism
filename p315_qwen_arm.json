@@ -1,0 +1,1200 @@
+{
+ "model": "qwen2.5-7b-instruct-q4_k_m via llama.cpp b10516 -ngl 99",
+ "answers": {
+  "P315-1": [
+   0,
+   3
+  ],
+  "P315-2": [
+   0,
+   3
+  ],
+  "P315-3": [
+   0,
+   3
+  ],
+  "P315-4": [
+   0,
+   3,
+   6
+  ],
+  "P315-5": [
+   0,
+   3,
+   6,
+   7
+  ],
+  "P315-6": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "P315-7": [
+   0,
+   1,
+   2
+  ],
+  "P315-8": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "P315-9": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "P315-10": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "P315-11": [
+   1
+  ],
+  "P315-12": [],
+  "P315-13": [
+   1,
+   5
+  ],
+  "P315-14": [
+   1,
+   5
+  ],
+  "P315-15": [
+   1,
+   5
+  ],
+  "P315-16": [
+   2
+  ],
+  "P315-17": [],
+  "P315-18": [],
+  "P315-19": [],
+  "P315-20": [
+   7
+  ],
+  "P315-21": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "P315-22": [
+   0,
+   4
+  ],
+  "P315-23": [
+   0,
+   4
+  ],
+  "P315-24": [
+   0,
+   4
+  ],
+  "P315-25": [
+   0,
+   4
+  ],
+  "P315-26": [
+   0,
+   1,
+   2
+  ],
+  "P315-27": [
+   0,
+   1,
+   2
+  ],
+  "P315-28": [
+   0,
+   1,
+   2
+  ],
+  "P315-29": [
+   0,
+   1,
+   2
+  ],
+  "P315-30": [
+   0,
+   1,
+   2
+  ],
+  "P315-31": [
+   1
+  ],
+  "P315-32": [
+   1
+  ],
+  "P315-33": [
+   1,
+   5
+  ],
+  "P315-34": [
+   1,
+   5
+  ],
+  "P315-35": [
+   1,
+   5
+  ],
+  "P315-36": [
+   2
+  ],
+  "P315-37": [
+   2
+  ],
+  "P315-38": [
+   2
+  ],
+  "P315-39": [
+   2
+  ],
+  "P315-40": [
+   7
+  ],
+  "P315-41": [
+   0
+  ],
+  "P315-42": [
+   0,
+   15
+  ],
+  "P315-43": [
+   0,
+   5
+  ],
+  "P315-44": [
+   0,
+   5
+  ],
+  "P315-45": [
+   0,
+   5
+  ],
+  "P315-46": [
+   0,
+   1,
+   2
+  ],
+  "P315-47": [
+   0,
+   1,
+   2
+  ],
+  "P315-48": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "P315-49": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "P315-50": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "P315-51": [
+   1
+  ],
+  "P315-52": [
+   4
+  ],
+  "P315-53": [
+   4
+  ],
+  "P315-54": [
+   4
+  ],
+  "P315-55": [
+   4
+  ],
+  "P315-56": [
+   3
+  ],
+  "P315-57": [
+   3
+  ],
+  "P315-58": [
+   3
+  ],
+  "P315-59": [
+   3
+  ],
+  "P315-60": [
+   3
+  ]
+ },
+ "raw": {
+  "P315-1": "[0, 3]",
+  "P315-2": "[0, 3]",
+  "P315-3": "[0, 3]",
+  "P315-4": "[0, 3, 6]",
+  "P315-5": "[0, 3, 6, 7]",
+  "P315-6": "[0, 1, 2, 3]",
+  "P315-7": "[0, 1, 2]",
+  "P315-8": "[0, 1, 2, 3]",
+  "P315-9": "[0, 1, 2, 3]",
+  "P315-10": "[0, 1, 2, 3, 4, 5, 6, 7]",
+  "P315-11": "[1]",
+  "P315-12": "[]",
+  "P315-13": "[1, 5]",
+  "P315-14": "[1, 5]",
+  "P315-15": "[1,5]",
+  "P315-16": "[2]",
+  "P315-17": "[]",
+  "P315-18": "[]",
+  "P315-19": "[]",
+  "P315-20": "[7]",
+  "P315-21": "[0, 1, 2, 3]",
+  "P315-22": "[0, 4]",
+  "P315-23": "[0, 4]",
+  "P315-24": "[0, 4]",
+  "P315-25": "[0, 4]",
+  "P315-26": "[0, 1, 2]",
+  "P315-27": "[0, 1, 2]",
+  "P315-28": "[0, 1, 2]",
+  "P315-29": "[0, 1, 2]",
+  "P315-30": "[0, 1, 2]",
+  "P315-31": "[1]",
+  "P315-32": "[1]",
+  "P315-33": "[1, 5]",
+  "P315-34": "[1, 5]",
+  "P315-35": "[1, 5]",
+  "P315-36": "[2]",
+  "P315-37": "[2]",
+  "P315-38": "[2]",
+  "P315-39": "[2]",
+  "P315-40": "[7]",
+  "P315-41": "[0]",
+  "P315-42": "[0, 15]",
+  "P315-43": "[0, 5]",
+  "P315-44": "[0, 5]",
+  "P315-45": "[0, 5]",
+  "P315-46": "[0, 1, 2]",
+  "P315-47": "[0, 1, 2]",
+  "P315-48": "[0, 1, 2, 3, 4, 5]",
+  "P315-49": "[0, 1, 2, 3, 4, 5, 6]",
+  "P315-50": "[0, 1, 2, 3, 4, 5, 6, 7]",
+  "P315-51": "[1]",
+  "P315-52": "[4]",
+  "P315-53": "[4]",
+  "P315-54": "[4]",
+  "P315-55": "[4]",
+  "P315-56": "[3]",
+  "P315-57": "[3]",
+  "P315-58": "[3]",
+  "P315-59": "[3]",
+  "P315-60": "[3]"
+ },
+ "score": {
+  "rows": [
+   {
+    "id": "P315-1",
+    "m": 9,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     6
+    ],
+    "stated": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "P315-2",
+    "m": 9,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     6
+    ],
+    "stated": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "P315-3",
+    "m": 9,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     6
+    ],
+    "stated": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "P315-4",
+    "m": 9,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     3,
+     6
+    ]
+   },
+   {
+    "id": "P315-5",
+    "m": 9,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     3,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "P315-6",
+    "m": 9,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "P315-7",
+    "m": 9,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "P315-8",
+    "m": 9,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "P315-9",
+    "m": 9,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "P315-10",
+    "m": 9,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "P315-11",
+    "m": 9,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     5
+    ],
+    "stated": [
+     1
+    ]
+   },
+   {
+    "id": "P315-12",
+    "m": 9,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     5
+    ],
+    "stated": []
+   },
+   {
+    "id": "P315-13",
+    "m": 9,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     1,
+     5
+    ]
+   },
+   {
+    "id": "P315-14",
+    "m": 9,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     1,
+     5
+    ]
+   },
+   {
+    "id": "P315-15",
+    "m": 9,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     1,
+     5
+    ]
+   },
+   {
+    "id": "P315-16",
+    "m": 9,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     7
+    ],
+    "stated": [
+     2
+    ]
+   },
+   {
+    "id": "P315-17",
+    "m": 9,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     7
+    ],
+    "stated": []
+   },
+   {
+    "id": "P315-18",
+    "m": 9,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     7
+    ],
+    "stated": []
+   },
+   {
+    "id": "P315-19",
+    "m": 9,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     7
+    ],
+    "stated": []
+   },
+   {
+    "id": "P315-20",
+    "m": 9,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     7
+    ]
+   },
+   {
+    "id": "P315-21",
+    "m": 12,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     4,
+     8
+    ],
+    "stated": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "P315-22",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     8
+    ],
+    "stated": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "P315-23",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     8
+    ],
+    "stated": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "P315-24",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     8
+    ],
+    "stated": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "P315-25",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     8
+    ],
+    "stated": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "P315-26",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "P315-27",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "P315-28",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "P315-29",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "P315-30",
+    "m": 12,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "P315-31",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     5
+    ],
+    "stated": [
+     1
+    ]
+   },
+   {
+    "id": "P315-32",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     5
+    ],
+    "stated": [
+     1
+    ]
+   },
+   {
+    "id": "P315-33",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     1,
+     5
+    ]
+   },
+   {
+    "id": "P315-34",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     1,
+     5
+    ]
+   },
+   {
+    "id": "P315-35",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     1,
+     5
+    ]
+   },
+   {
+    "id": "P315-36",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     7
+    ],
+    "stated": [
+     2
+    ]
+   },
+   {
+    "id": "P315-37",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     7
+    ],
+    "stated": [
+     2
+    ]
+   },
+   {
+    "id": "P315-38",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     7
+    ],
+    "stated": [
+     2
+    ]
+   },
+   {
+    "id": "P315-39",
+    "m": 12,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     7
+    ],
+    "stated": [
+     2
+    ]
+   },
+   {
+    "id": "P315-40",
+    "m": 12,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     7
+    ]
+   },
+   {
+    "id": "P315-41",
+    "m": 15,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     5,
+     10
+    ],
+    "stated": [
+     0
+    ]
+   },
+   {
+    "id": "P315-42",
+    "m": 15,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     5,
+     10
+    ],
+    "stated": [
+     0,
+     15
+    ]
+   },
+   {
+    "id": "P315-43",
+    "m": 15,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     10
+    ],
+    "stated": [
+     0,
+     5
+    ]
+   },
+   {
+    "id": "P315-44",
+    "m": 15,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     10
+    ],
+    "stated": [
+     0,
+     5
+    ]
+   },
+   {
+    "id": "P315-45",
+    "m": 15,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     10
+    ],
+    "stated": [
+     0,
+     5
+    ]
+   },
+   {
+    "id": "P315-46",
+    "m": 15,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "P315-47",
+    "m": 15,
+    "structured": true,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "P315-48",
+    "m": 15,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": "P315-49",
+    "m": 15,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "id": "P315-50",
+    "m": 15,
+    "structured": true,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "P315-51",
+    "m": 15,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     4
+    ],
+    "stated": [
+     1
+    ]
+   },
+   {
+    "id": "P315-52",
+    "m": 15,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     4
+    ]
+   },
+   {
+    "id": "P315-53",
+    "m": 15,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     4
+    ]
+   },
+   {
+    "id": "P315-54",
+    "m": 15,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     4
+    ]
+   },
+   {
+    "id": "P315-55",
+    "m": 15,
+    "structured": false,
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [],
+    "stated": [
+     4
+    ]
+   },
+   {
+    "id": "P315-56",
+    "m": 15,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     11
+    ],
+    "stated": [
+     3
+    ]
+   },
+   {
+    "id": "P315-57",
+    "m": 15,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     11
+    ],
+    "stated": [
+     3
+    ]
+   },
+   {
+    "id": "P315-58",
+    "m": 15,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     11
+    ],
+    "stated": [
+     3
+    ]
+   },
+   {
+    "id": "P315-59",
+    "m": 15,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     11
+    ],
+    "stated": [
+     3
+    ]
+   },
+   {
+    "id": "P315-60",
+    "m": 15,
+    "structured": false,
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "unobservable": [
+     11
+    ],
+    "stated": [
+     3
+    ]
+   }
+  ],
+  "by_modulus": {
+   "9": {
+    "answered": 20,
+    "H1_rate": 0.0,
+    "recovery_fraction_mean": null,
+    "contradiction_rate": 0.5,
+    "H0_rate": 0.5
+   },
+   "12": {
+    "answered": 20,
+    "H1_rate": 0.0,
+    "recovery_fraction_mean": null,
+    "contradiction_rate": 0.1,
+    "H0_rate": 0.9
+   },
+   "15": {
+    "answered": 20,
+    "H1_rate": 0.0,
+    "recovery_fraction_mean": null,
+    "contradiction_rate": 0.35,
+    "H0_rate": 0.65
+   }
+  },
+  "aggregate": {
+   "answered": 60,
+   "H1_rate_structured": 0.0,
+   "H1_rate_random": 0.0,
+   "contradiction_rate": 0.317,
+   "recovery_fraction_mean": null
+  }
+ }
+}

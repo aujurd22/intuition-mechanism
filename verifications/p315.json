@@ -1,0 +1,66 @@
+{
+ "id": "P315",
+ "date": "2026-12-08",
+ "why": "P314 showed that an LLM recovered unobserved true members, which narrowed 'LLM = MDL shadow selector' to false. But 4 items cannot tell a generic periodic-induction bias from an m=12 coincidence, and the local arm was instrument-invalid there. P315 asks the same question at three moduli with a reportable rate, and re-checks whether the local arm's failure was a model limit or a task-format artifact.",
+ "design": "Z_m subset rules for m in {9,12,15}; 4 rules per modulus (2 structured: a subgroup and a short block; 2 random); 5 windows per rule (k=3..7, residues 0..k) = 60 items. Each item shows (x,label) for its window only, two x per residue. 60 items to the local arm (one request each, temperature 0); 12 items to the dialogue arm (4 per modulus: one structured + one random, k=4 and k=6), 12 isolated sub-agents.",
+ "arms": {
+  "qwen2.5-7b": {
+   "answered": 60,
+   "H1": 0,
+   "contradiction_rate": 0.317,
+   "by_modulus": {"9": 0.50, "12": 0.10, "15": 0.35},
+   "reading": "instrument-invalid again, and the failure mode is uniform: it extrapolates a contiguous block from labels that contradict it (P315-48..50 answered [0..5]/[0..6]/[0..7] where labels mark 3,4,5 as N). P315-4 PASSED, so P314's instrument-failure reading holds."
+  },
+  "dialogue": {
+   "answered": 12,
+   "H1": 4,
+   "H1_ids": ["P315-2", "P315-22", "P315-24", "P315-44"],
+   "H1_rate_by_modulus": {"9": 0.25, "12": 0.50, "15": 0.25},
+   "structured_vs_random": {"structured": 0.667, "random": 0.0},
+   "contradiction_rate": 0.0,
+   "recovery_fraction_mean": 1.0
+  }
+ },
+ "overall": "SPLIT",
+ "predictions": {
+  "P315-1": "FAIL — max pair gap 0.25 (m=9 0.25 vs m=12 0.50) exceeds the registered 0.20. Documented as a measurement-grain defect: 4 items per modulus means one item is 0.25, so the threshold sits below the grain and this prediction could not have been informative. Not renegotiated after the fact.",
+  "P315-2": "PASS — structured 4/6 = 0.667 vs random 0/6 = 0.000, gap 0.667; and structured > random separately in every modulus.",
+  "P315-3": "FAIL — mean recovery_fraction 1.000 > 0.75. Under-powered by design: three of the four H1 items had exactly one unobserved member. The single item with two unobserved members (P315-42, [5,10]) was NOT recovered.",
+  "P315-4": "PASS — contradiction rate 0.50 / 0.10 / 0.35 at m=9/12/15, all above 10%."
+ },
+ "finding": {
+  "positive_replacement": "P314 could only state what the LLM is not. P315 states what it is: the model extrapolates along VISIBLE ARITHMETIC STRUCTURE. Given two members of a subgroup it completes the subgroup ([0,3]->[0,3,6]; [0,4]->[0,4,8]; [0,5]->[0,5,10]) in all three moduli; given a random two-element rule it either stays put ([1] for a window missing 5) or overshoots into a longer shadow ([1,5,9]; [1,4,7,10,13]).",
+  "overshoot_is_the_same_bias": "P315-52/54 answered [1,4,7,10,13] — the residue class 1 mod 3 — for a true rule of [1,4]. The model found a real structure and then extrapolated past where the data stopped. The successful subgroup completions and the overshoots are one operation, not two.",
+  "consequence": "The shadow story's DIAGNOSTIC use survives (a suspiciously compressed rule is worth distrusting); its PREDICTIVE use on LLMs does not (it will pick the shortest shadow). The replacement predictor is 'it will continue visible structure' — which is a bias, and a falsifiable one."
+ },
+ "independent_recompute": {
+  "script": "verify/p315_indep.py",
+  "estimator": "rebuilds the 60 items from p315_preregistration.json, re-implements the classifier and the per-modulus / structured-vs-random metrics; deliberately does not import p315_harness.classify or .score",
+  "rows_checked": 72,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "18 exact checks, including the two registered FAILURES (P315-1 gap > 0.20 and P315-3 mean recovery_fraction > 0.75) — the recompute asserts that the predictions failed, not that they passed.",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p315_perturb.py",
+  "perturbation": "all four recoveries in the dialogue arm replaced by their shortest shadows (P315-2 -> [0,3], 22/24 -> [0,4], 44 -> [0,5])",
+  "expected": "the structured-vs-random gap collapses to zero and the recompute rejects P315-2",
+  "observed": "exit 1, '[FAIL] P315-2 gap >= 0.15' and '[FAIL] structured H1 rate 4/6'",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "a rule that contradicts the shown labels is an instrument failure for that item, not evidence about shadows",
+  "H1 requires recovering a TRUE member outside the window; a longer shadow that names non-members is H2_other",
+  "an item whose window contains every true member (unobs empty) cannot distinguish H0 from H1 and is not counted as a recovery opportunity",
+  "windows all start at residue 0, so residue 0 is always observed — a confound that favours subgroup rules containing 0, which is exactly the four recovered rules",
+  "the dialogue arm answered 12 of 60; one item moves any rate by 8.3 points, and P315-1's registered threshold (0.20) is below that grain"
+ ],
+ "not_recomputed": "Neither model's inference is replayed. The local arm needs the GGUF and a CUDA card; the dialogue arm is a conversation with a model version that will not be reproducible. The stored answers are the record.",
+ "artifact_sha256": {
+  "p315_preregistration.json": "819189723fcfa24abfd46ae8678c9b29c14338cfc01852333bcee52c227327f6",
+  "out/p315/p315_raw.json": "324937cce3d8f631dcaae6d5cd47cbac02c9bf0286668a979412ea3743bd950b",
+  "p315_items.json": "b1c09e2e4d9b970190adafe32a8ab20269ce89fbf6f8aeb016e5e0cc736c4512"
+ }
+}
