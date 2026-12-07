@@ -1,0 +1,24 @@
+{
+ "checks": {
+  "7 cells present": true,
+  "C: 4/4 answered the full class": true,
+  "C: 4/4 agree with the dialogue arm": true,
+  "S: 1/3 answered the full class (S3)": true,
+  "S: 0/3 agree with the dialogue arm": true,
+  "P322-1 PASSES (C full >= 3)": true,
+  "P322-2 PASSES (S full <= 1)": true,
+  "P322-3 FAILS as registered (agreement < 5)": true,
+  "P322-4 PASSES (trace names modulus >= 3 under the independent detector)": true,
+  "both detectors clear the registered bar of 3": true,
+  "S1 and S2 share the observation set but got different answers": true
+ },
+ "trace_flags": {
+  "P318-C1": true,
+  "P318-C2": true,
+  "P318-C3": true,
+  "P318-C4": true,
+  "P319-S1": true,
+  "P319-S2": true,
+  "P319-S3": true
+ }
+}

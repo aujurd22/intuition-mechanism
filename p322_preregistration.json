@@ -1,0 +1,53 @@
+{
+ "id": "P322",
+ "title": "Does a second model family show the same class answer? (Qwen4-35B-A3B on the P318/P319 decision cells)",
+ "registered": "2026-12-08T03:55+08:00, BEFORE the run",
+ "motivation": [
+  "P314-P321 established the mechanism on ONE model family (the dialogue arm). P318's 4/4 full-class answer and P319's one-member floor could both be properties of that family rather than of rule induction in general. That was the largest remaining gap in the thesis.",
+  "A second family is now available locally: Qwen4-35B-A3B (35B MoE, 256 experts, 1M context, native multimodal), quantized to IQ2_S with the PLE table in a separate shard.",
+  "A pilot request on P318-C1 answered [0,3,6,9] — the same complete class as the dialogue arm — and its reasoning trace contained the phrase 'Pattern: mod 3?'. If that replicates, the mechanism is family-independent AND the reasoning trace gives direct evidence about the modulus attribution rather than inferring it from behaviour."
+ ],
+ "design": {
+  "cells": "the 7 decision cells already used in P318 and P319: C1-C4 (one observation set, two possible true rules: full class vs truncation) and S1-S3 (exactly one observed positive)",
+  "prompts": "byte-identical to the P318/P319 prompts, so the only change is the model",
+  "model": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S.gguf, llama.cpp b13047, -ngl 99 --n-cpu-moe 12, c=8192, --no-webui",
+  "sampling": "temperature 0, max_tokens 600, system message 'You answer with a JSON array of integers and nothing else.' — the same system message as every earlier arm",
+  "captured": "both the final content and the model's reasoning_content (this family emits a thinking trace; earlier arms did not)",
+  "scoring": "identical to P318/P319: full class vs truncation, and for S-cells whether the answer is the class or the observed set"
+ },
+ "predictions": [
+  {
+   "id": "P322-1",
+   "claim": "Cross-family replication of P318: at least 3 of the 4 C-cells return the exact full class.",
+   "falsified_by": "fewer than 3 — which would mean the class answer is specific to the dialogue family and P318 must be restated as a single-family result."
+  },
+  {
+   "id": "P322-2",
+   "claim": "Cross-family replication of P319: at most 1 of the 3 S-cells returns the exact full class (i.e. one observed member is not enough here either).",
+   "falsified_by": "2 or more full-class answers on the S-cells — which would mean this family supplies a modulus prior from a single member, unlike the dialogue arm."
+  },
+  {
+   "id": "P322-3",
+   "claim": "Agreement with the dialogue arm's stored answers on at least 5 of the 7 cells.",
+   "falsified_by": "4 or fewer — the two families would then disagree on the majority of the decision cells."
+  },
+  {
+   "id": "P322-4",
+   "claim": "The thinking trace names the modulus explicitly ('mod N', 'multiples of N', 'every N') on at least 3 of the 7 cells.",
+   "falsified_by": "fewer than 3 — in which case the modulus attribution remains an inference from behaviour, and the trace provides no independent evidence for it."
+  }
+ ],
+ "decision_rule": {
+  "family_independent": "P322-1 PASS and P322-2 PASS and P322-3 PASS -> the mechanism replicates across families; the thesis may drop 'in one dialogue model' and the reasoning-trace evidence (P322-4) can be cited alongside the behavioural evidence.",
+  "family_specific": "P322-1 FAIL or P322-3 FAIL -> P318/P319 must be restated as single-family, and the thesis loses the claim that this is how LLMs in general complete rules.",
+  "trace_only": "P322-1/2/3 PASS but P322-4 FAIL -> behaviour replicates but the model does not articulate the modulus; attribution stays an inference."
+ },
+ "why_this_is_a_real_test": "The prompts are identical to P318/P319 and the scoring is identical, so the only variable is the model. Every prediction can fail in a way that changes a sentence in the thesis: P322-1 failing demotes the result to a single-family finding; P322-2 failing separates the two families on the one-member floor; P322-4 failing removes the only direct evidence about what the model is doing internally.",
+ "scope_caveats": [
+  "7 cells; this is a replication check, not a rate estimate",
+  "the new family is a 2.75-bit quantization, so some of any disagreement could be quantization damage rather than family difference — this cannot be separated in this design",
+  "the new family emits a thinking trace and the old one did not, so P322-4's evidence has no counterpart in P314-P321",
+  "all cells are in the Z_m toy domain",
+  "both arms are non-reproducible after their model versions change"
+ ]
+}

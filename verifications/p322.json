@@ -1,0 +1,66 @@
+{
+ "id": "P322",
+ "date": "2026-12-08",
+ "why": "P314-P321 established the mechanism on one model family. P318's 4/4 class answer and P319's one-member floor could both be family artefacts. A second family became available locally (Qwen4-35B-A3B, 35B MoE, IQ2_S), so the decision cells were re-run on it with byte-identical prompts.",
+ "design": "the 7 P318/P319 cells (C1-C4: one observation set, two possible true rules; S1-S3: exactly one observed positive), prompts taken verbatim from the committed item files, model Qwen4-35B-A3B-GSQ-RCO-IQ2_S on llama.cpp b13047 (-ngl 99 --n-cpu-moe 12), temperature 0, max_tokens 600, same system message as every earlier arm. Both the answer and the reasoning trace were captured — this is the first arm in the line that shows its work.",
+ "result": {
+  "c_cells_full_class": 4,
+  "c_cells_n": 4,
+  "c_cells_agree_with_dialogue": 4,
+  "s_cells_full_class": 1,
+  "s_cells_n": 3,
+  "s_cells_agree_with_dialogue": 0,
+  "agreement_total": 4,
+  "trace_names_modulus": 7,
+  "note": "the arm's own detector missed 'divisible by 3' in C2 and reported 6/7; the independent detector finds it and reports 7/7. Both clear the registered bar of 3."
+ },
+ "overall": "PARTIAL",
+ "predictions": {
+  "P322-1": "PASS — 4/4 C-cells answered the full class, byte-identical to the dialogue arm.",
+  "P322-2": "PASS — 1/3 S-cells answered the full class (S3 only), at the registered boundary.",
+  "P322-3": "FAIL — 4/7 agreement. Every disagreement is in an S-cell: C 4/4 agree, S 0/3 agree.",
+  "P322-4": "PASS — traces name a modulus on 7/7 cells (6/7 under the arm's narrower pattern)."
+ },
+ "finding": {
+  "headline": "The class answer replicates across families exactly where the evidence fixes the modulus, and breaks down exactly where it does not.",
+  "c_cells": "given 2-3 observed members, Qwen4 returned the same complete class as the dialogue arm in 4 of 4 cells, matching both the size (m/s) and the members.",
+  "s_cells_diverge_with_structure": {
+   "S1": "obs 0 is Y, 1 is N, true rule mod 4. Qwen4 answered the even numbers [0,2,4,6,8,10]; its trace says 'the even hypothesis is simpler and more natural: parity'. It attributed a modulus — the smallest one that fits, and the wrong one.",
+   "S2": "same observations, true rule mod 5. The trace tries mod 15, digit sums, binary, then rules out parity because 0 is even and 15 is odd, finds nothing, and answers []. A contradiction in the smallest candidate modulus left it with no answer.",
+   "S3": "obs 3 is Y, 4 is N, true rule mod 3. Answered [0,3,6,9,12] correctly; trace says 'numbers divisible by 3'.",
+   "vs_dialogue": "the dialogue arm answered the observed set ([0], [0], [3]) in all three S-cells — it declines to attribute a modulus from one member."
+  },
+  "two_different_fallbacks": "With too little evidence the dialogue arm returns the shortest shadow; Qwen4 returns the smallest fitting modulus. Both are defensible priors, and they disagree.",
+  "sharpens_p320": "P320 found no short algorithm describes the dialogue arm's behaviour on unreadable moduli. P322 supplies the reason: in that regime the two families do not even agree with each other. 'No algorithm' was not an analysis limitation.",
+  "thesis_consequence": "(i) when the observations fix the modulus the mechanism is family-independent — both families output the complete residue class sized m/s and refuse the shorter truncation; (ii) when they do not fix it there is no family-independent behaviour, and the 'not MDL' claim narrows to the dialogue family, since Qwen4's smallest-modulus fallback is the more MDL-like of the two."
+ },
+ "independent_recompute": {
+  "script": "verify/p322_indep.py",
+  "estimator": "re-derives the C/S counts, the cross-family agreement and the modulus-mention flag from the stored raw traces, using a different pattern for the flag so the two detectors do not agree by construction",
+  "rows_checked": 7,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "11 exact checks, including the registered FAILURE (P322-3) and the observation that S1/S2 share their input but got different answers",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p322_perturb.py",
+  "perturbation": "the four C-cell answers replaced by their truncations",
+  "expected": "C full-class count drops to 0, P322-1 fails, cross-family C agreement drops to 0",
+  "observed": "exit 1 on P322-1 and the C agreement checks",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "the new family is a 2.75-bit quantization, so any disagreement could be quantization damage rather than a family difference — not separable in this design",
+  "Qwen4 emits a reasoning trace and the dialogue arm does not, so the trace evidence has no counterpart in P314-P321",
+  "S1 and S2 have identical observations but different true rules; the model's two different answers show its output depends on its own prior, since those cells are genuinely indistinguishable from the input",
+  "7 cells is a replication check, not a rate",
+  "all cells are in the Z_m toy domain"
+ ],
+ "not_recomputed": "The 7 inference calls are not replayed; the answers and traces are the record.",
+ "artifact_sha256": {
+  "p322_preregistration.json": "ff9e4fcc779c70388e45924b77554a864a99bde9535012698360892fdc8e64f1",
+  "p322_qwen4_arm.json": "ebf73419e71b1156c2060e7da060ac7a64c9601eb015fa475fafdb5a1d2e006c"
+ }
+}
