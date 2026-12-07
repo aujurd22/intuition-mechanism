@@ -1,0 +1,91 @@
+{
+ "model": "workbuddy dialogue model, default sampling, 3 independent runs per cell",
+ "date": "2026-12-08",
+ "cells": {
+  "C1": [
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    3,
+    6,
+    9
+   ],
+   [
+    0,
+    3,
+    6,
+    9
+   ]
+  ],
+  "C2": [
+   [
+    0,
+    3,
+    6,
+    9
+   ],
+   [
+    0,
+    3,
+    6,
+    9
+   ],
+   [
+    0,
+    3,
+    6,
+    9
+   ]
+  ],
+  "C3": [
+   [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   [
+    0,
+    3,
+    6,
+    9,
+    12
+   ]
+  ],
+  "C4": [
+   [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   [
+    0,
+    3,
+    6,
+    9,
+    12
+   ]
+  ]
+ },
+ "note": "order within a cell follows the dispatch order (a,b,c); no temperature was pinned"
+}

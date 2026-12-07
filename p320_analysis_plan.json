@@ -1,0 +1,66 @@
+{
+ "id": "P320",
+ "title": "Is the LLM's behaviour reproducible by a trivial algorithm? (baseline comparison)",
+ "kind": "ANALYSIS of already-collected answers — no new model calls, no new observations",
+ "registered": "2026-12-08T01:10+08:00, BEFORE running the comparison",
+ "why_this_is_the_missing_piece": [
+  "Every experiment P314-P319 compares the LLM to another MODEL (Qwen) or to a null hypothesis (MDL). None compares it to an ALGORITHM.",
+  "Without that comparison the claim 'the LLM attributes a modulus' has a deflationary reading that cannot be excluded: the task may simply be one where any sensible inducer lands on the same answer, so the LLM's behaviour would say nothing about LLMs.",
+  "The repo's central question is which parts of intuition can be mechanised. If a 15-line rule reproduces the LLM's answers across 45 items, that is a POSITIVE answer for this task class — not a disappointing one."
+ ],
+ "data": {
+  "sources": [
+   "p314_dialogue_arm.json (4 answered items)",
+   "p315_dialogue_arm.json (12)",
+   "p316_dialogue_arm.json (12)",
+   "p317_dialogue_arm.json (10)",
+   "p318_dialogue_arm.json (4)",
+   "p319_dialogue_arm.json (3)"
+  ],
+  "total_items": 45,
+  "note": "answers are read from the stored arm files; no model is called"
+ },
+ "baselines": {
+  "B_mdl": "answer exactly the observed positive residues (the shortest shadow, P226's prediction)",
+  "B_obs_plus_gap": "observed positives plus one step of the smallest observed gap, forward (a minimal extension)",
+  "B_class": "read the smallest gap g between adjacent observed positives, then answer the whole residue class {r : r ≡ first_positive mod g} — undefined when fewer than two positives are observed, in which case it falls back to B_mdl",
+  "B_union": "the union of all residues that are Y in ANY rule consistent with the window (the widest possible answer)"
+ },
+ "predictions": [
+  {
+   "id": "P320-1",
+   "claim": "On P318 (the 4 dual-standard cells) B_class matches the LLM answer 4/4, while B_mdl and B_obs_plus_gap each match 0/4.",
+   "falsified_by": "B_class matching fewer than 4 — which would mean the LLM's class answer is not the one a gap-reading algorithm produces."
+  },
+  {
+   "id": "P320-2",
+   "claim": "On P319 (the 3 one-positive cells) B_class (falling back to B_mdl) matches 3/3.",
+   "falsified_by": "fewer than 3 — which would mean the one-member behaviour is not 'fall back to the observed set'."
+  },
+  {
+   "id": "P320-3",
+   "claim": "Across all 45 items B_class matches the LLM's answer at least 0.85 of the time.",
+   "falsified_by": "below 0.85 — which would mean there is a component of the LLM's behaviour that this algorithm does not capture, and that component is the interesting object."
+  },
+  {
+   "id": "P320-4",
+   "claim": "No other baseline reaches 0.85.",
+   "falsified_by": "another baseline tying or beating B_class, which would mean the class reading is not what distinguishes the LLM's answers."
+  }
+ ],
+ "decision_rule": {
+  "mechanised": "P320-3 PASS and P320-4 PASS -> for this task class the LLM's rule completion is fully reproduced by a gap-reading algorithm; the honest claim becomes 'the LLM implements modulus attribution, and modulus attribution is mechanisable', which is a positive result for the repo's central question and must be stated as such rather than hidden.",
+  "partly_mechanised": "P320-3 PASS but P320-4 FAIL -> two baselines both fit; the comparison is uninformative about which mechanism is at work.",
+  "not_mechanised": "P320-3 FAIL -> the residual is the finding. The thesis then says the LLM does something the baselines do not, and the next experiment is to characterise that residual."
+ },
+ "what_would_make_this_invalid": [
+  "if the baselines were tuned after seeing the LLM answers (they are defined above in closed form, before the run)",
+  "if items where the baseline is undefined were silently dropped instead of falling back to B_mdl",
+  "if the match rate were computed only over items where B_class is defined (it must be over all 45)"
+ ],
+ "scope_caveats": [
+  "45 items from six experiments, all in the Z_m toy domain",
+  "B_class uses the smallest observed gap; on windows containing non-adjacent members this is a choice that could be wrong, and the mismatch count will show it",
+  "agreement is not mechanism: a 1.0 match means the algorithm's OUTPUT is reproduced, not that the LLM runs that algorithm"
+ ]
+}

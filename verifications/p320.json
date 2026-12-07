@@ -1,0 +1,62 @@
+{
+ "id": "P320",
+ "date": "2026-12-08",
+ "why": "Every earlier experiment compared the LLM to another model or a null hypothesis. None compared it to an algorithm, leaving a deflationary reading open: maybe any sensible inducer gives the same answer, so the behaviour says nothing about LLMs. This is the baseline comparison the thesis needed.",
+ "kind": "analysis of already-collected answers; no model was called",
+ "baselines": "B_mdl (observed positives only) / B_obs_plus_gap (observed + one gap step) / B_class (smallest gap -> whole residue class, falling back to B_mdl under two positives) / B_union (every residue not observed as N), all fixed in p320_analysis_plan.json before the run",
+ "result": {
+  "n": 45,
+  "B_class": 35,
+  "B_obs_plus_gap": 27,
+  "B_mdl": 13,
+  "B_union": 1,
+  "by_experiment_B_class": {
+   "P314": "1/4",
+   "P315": "12/12",
+   "P316": "11/12",
+   "P317": "4/10",
+   "P318": "4/4",
+   "P319": "3/3"
+  }
+ },
+ "overall": "NOT_MECHANISED",
+ "predictions": {
+  "P320-1": "PARTIAL — P318 B_class 4/4 PASSES; the second half ('B_obs_plus_gap 0/4') is wrong: it hits 1/4 because in C2 the observed positives plus one step coincide with the full class. Recorded as a partial failure, not amended.",
+  "P320-2": "PASS — P319 3/3.",
+  "P320-3": "FAIL — 35/45 = 0.778, below the registered 0.85.",
+  "P320-4": "PASS — no other baseline reaches 0.85."
+ },
+ "finding": {
+  "conditional_not_uniform": "B_class is 12/12, 11/12, 4/4 and 3/3 on the tasks whose modulus is READABLE (P315, P316, P318, P319) and 1/4, 4/10 on the ones where it is not (P314 random rules, P317 spacings that do not divide 15). The algorithm fits exactly where the modulus can be attributed.",
+  "misses_go_both_ways": "On unreadable moduli the model is not simply 'another algorithm': it over-answers (P317-1, P317-2 with 10 residues each; P317-5 with 6) and under-answers (P317-6, P317-9, P317-10, P316-10 return exactly the observed positives).",
+  "consequence": "The claim survives as a conditional: when the spacing yields a modulus the output is indistinguishable from a 15-line gap-reading algorithm; when it does not, no algorithm in this family describes it."
+ },
+ "stratification_is_post_hoc": "The readable/unreadable split was computed after seeing the 0.778 aggregate. It is reported as a description of the residual; the registered verdict stays NOT_MECHANISED.",
+ "independent_recompute": {
+  "script": "verify/p320_baselines.py",
+  "estimator": "re-derives every baseline from the stored item files and compares against the stored arm answers; imports no model and no harness",
+  "rows_checked": 45,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "asserts the facts, including the two registered failures (P320-3, and the B_obs_plus_gap half of P320-1), so the script exits 0 on the correct outcome",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p320_perturb.py",
+  "perturbation": "the four P318 answers replaced by B_mdl",
+  "expected": "P318's B_class column drops from 4/4 to 0/4 and the analysis exits non-zero",
+  "observed": "exit 1 with P318 columns 0/4 0/4 0/4 0/4",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "agreement is not mechanism: a 1.0 match means the output is reproduced, not that the model runs the algorithm",
+  "B_class uses the SMALLEST observed gap; on windows with non-adjacent members that choice can be wrong",
+  "undefined cells fall back to B_mdl rather than being dropped, which is why P319 scores 3/3",
+  "all 45 items are in the Z_m toy domain"
+ ],
+ "not_recomputed": "Nothing to replay: the answers were already committed with P314-P319 and this analysis only reads them.",
+ "artifact_sha256": {
+  "p320_analysis_plan.json": "cd3023f52eef4313055fe66cad17c2c3f164f60745f6cafd530da032d33709f6"
+ }
+}

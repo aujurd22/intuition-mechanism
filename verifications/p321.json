@@ -1,0 +1,56 @@
+{
+ "id": "P321",
+ "date": "2026-12-08",
+ "why": "Every dialogue-arm answer in this line was collected with a 'JSON array only' instruction at the harness default. P318's 4/4 full-class answers could be a greedy-decoding artefact rather than a preference the model holds. This samples the same four cells repeatedly, without pinning a temperature (pinning one would presuppose the answer).",
+ "design": "the 4 P318 cells, 3 independent samples each = 12 runs, each in its own sub-agent context, identical prompts, default sampling.",
+ "result": {
+  "C1": {"answers": [[0,3],[0,3,6,9],[0,3,6,9]], "n_full": 2, "n": 3, "distinct": 2},
+  "C2": {"answers": [[0,3,6,9],[0,3,6,9],[0,3,6,9]], "n_full": 3, "n": 3, "distinct": 1},
+  "C3": {"answers": [[0,3,6,9,12],[0,3,6,9,12],[0,3,6,9,12]], "n_full": 3, "n": 3, "distinct": 1},
+  "C4": {"answers": [[0,3,6,9,12],[0,3,6,9,12],[0,3,6,9,12]], "n_full": 3, "n": 3, "distinct": 1},
+  "total_full": 11,
+  "total": 12,
+  "cells_with_majority": 4,
+  "truncation_never_chosen": true
+ },
+ "overall": "STABLE",
+ "predictions": {
+  "P321-1": "PASS — 4/4 cells have the full class as their majority (C1 2/3, the rest 3/3).",
+  "P321-2": "PASS — 11 of 12 runs return the full class (registered bar: >= 8).",
+  "P321-3": "PASS — no cell produced 3 distinct answers (max distinct 2)."
+ },
+ "finding": {
+  "headline": "The full-class answer is a stable preference, not a temperature-0 artefact: 11 of 12 samples across three independent runs per cell.",
+  "the_one_exception_is_where_it_should_be": "The single deviation is C1 sample (a): [0,3], i.e. the observed set rather than the class. C1 is the cell with the LEAST evidence — 2 of 4 class members observed — so a fallback there is what a threshold near 'two observations' would predict. P319 put the threshold between one and two observations; C1 sits right above it and shows the jitter.",
+  "the_truncation_never_wins": "Across all 12 runs the description-length-shortest hypothesis (the truncation) was never chosen, including in the two cells (C2, C4) where it required no extrapolation at all.",
+  "what_this_adds_to_p318": "P318 showed 4/4 under one decoding path. P321 shows the same answer survives re-sampling, so 'systematically' is earned."
+ },
+ "independent_recompute": {
+  "script": "verify/p321_indep.py",
+  "estimator": "rebuilds the full-class standard from p318_preregistration.json and recomputes the per-cell distribution, majority count and distinct-answer count from p321_samples.json",
+  "rows_checked": 12,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "5 exact checks including 'the truncation is never the answer'",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p321_perturb.py",
+  "perturbation": "all C2 and C3 samples replaced by the truncation [0,3,6]",
+  "expected": "majority cells drop to 2/4 and P321-1 fails",
+  "observed": "exit 1 with '[FAIL] P321-1 PASSES (full class is the majority in >= 3 cells)'",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "3 samples per cell detects gross instability, not a distribution",
+  "sampling parameters are harness defaults and not recorded — this is why the claim is only 'stable vs not'",
+  "C1's 2/3 is a majority but not unanimity; the report says so",
+  "the same four cells with the same prompts as P318, so a prompt-format artefact would be inherited rather than fixed",
+  "the dialogue arm is not reproducible after this session"
+ ],
+ "not_recomputed": "The 12 inference calls are not replayed; the answers are the record.",
+ "artifact_sha256": {
+  "p321_samples.json": "58cd1a1ae16c4684120841e5eb6d1d9dfbe4f91ba413cffa247a9b0b5cb54736"
+ }
+}

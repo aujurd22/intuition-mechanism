@@ -1,0 +1,135 @@
+{
+ "rows": {
+  "C1": {
+   "answers": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3,
+     6,
+     9
+    ],
+    [
+     0,
+     3,
+     6,
+     9
+    ]
+   ],
+   "distinct": 2,
+   "n_full": 2,
+   "n_trunc": 0,
+   "n": 3,
+   "dist": {
+    "[0, 3]": 1,
+    "[0, 3, 6, 9]": 2
+   }
+  },
+  "C2": {
+   "answers": [
+    [
+     0,
+     3,
+     6,
+     9
+    ],
+    [
+     0,
+     3,
+     6,
+     9
+    ],
+    [
+     0,
+     3,
+     6,
+     9
+    ]
+   ],
+   "distinct": 1,
+   "n_full": 3,
+   "n_trunc": 0,
+   "n": 3,
+   "dist": {
+    "[0, 3, 6, 9]": 3
+   }
+  },
+  "C3": {
+   "answers": [
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ]
+   ],
+   "distinct": 1,
+   "n_full": 3,
+   "n_trunc": 0,
+   "n": 3,
+   "dist": {
+    "[0, 3, 6, 9, 12]": 3
+   }
+  },
+  "C4": {
+   "answers": [
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ]
+   ],
+   "distinct": 1,
+   "n_full": 3,
+   "n_trunc": 0,
+   "n": 3,
+   "dist": {
+    "[0, 3, 6, 9, 12]": 3
+   }
+  }
+ },
+ "total_full": 11,
+ "total": 12,
+ "cells_with_majority": 4,
+ "checks": {
+  "12 runs across 4 cells": true,
+  "P321-1 PASSES (full class is the majority in >= 3 cells)": true,
+  "P321-2 PASSES (>= 8 of 12 runs return the full class)": true,
+  "P321-3 PASSES (no cell produced 3 distinct answers)": true,
+  "the truncation is never the answer": true
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "P321",
+ "title": "Is the full-class answer a stable preference or a temperature-0 artefact?",
+ "registered": "2026-12-08T01:20+08:00, BEFORE the run",
+ "motivation": [
+  "Every dialogue-arm result in this line was collected at the model's default sampling with a 'answer with a JSON array only' instruction. P318's 4/4 full-class answers could be a consequence of greedy decoding rather than a preference the model actually holds.",
+  "If the same cells sampled repeatedly at a non-zero temperature keep landing on the full class, the finding is a stable prior. If they scatter, then '4/4' describes one decoding path, not the model, and the thesis must say so."
+ ],
+ "design": {
+  "cells": "the 4 P318 cells (m=12 and m=15, s=3, windows [0..3] and [0..6], full class vs truncation)",
+  "repeats": "3 independent samples per cell = 12 runs, each in its own sub-agent context",
+  "sampling": "the model's default sampling (no temperature pinned). The point is to vary the decoding path, not to tune it — pinning a temperature would presuppose the answer.",
+  "scoring": "each run scored against BOTH standards exactly as in P318, plus a tally of how many distinct answers each cell produced"
+ },
+ "predictions": [
+  {
+   "id": "P321-1",
+   "claim": "The full class is the majority answer in at least 3 of the 4 cells (>= 2 of 3 samples each).",
+   "falsified_by": "fewer than 3 cells with a full-class majority — which would mean P318's 4/4 was a single-decoding-path artefact."
+  },
+  {
+   "id": "P321-2",
+   "claim": "Across all 12 runs at least 8 return the full class.",
+   "falsified_by": "fewer than 8 of 12 — the same conclusion, at the run level."
+  },
+  {
+   "id": "P321-3",
+   "claim": "No cell produces 3 different answers (i.e. every cell has at least one repeated answer).",
+   "falsified_by": "any cell with 3 distinct answers, which would mean the within-cell variance is as large as the between-cell variance."
+  }
+ ],
+ "decision_rule": {
+  "stable": "P321-1 and P321-2 PASS -> the class answer is a stable preference; P318 may be cited without a decoding caveat.",
+  "artefact": "P321-1 or P321-2 FAIL -> P318 must be restated as 'under greedy decoding the model answers the full class, but sampling scatters', and the thesis loses the word 'systematically'.",
+  "noisy_but_centred": "P321-3 FAIL but P321-1 PASS -> answers vary within a cell yet centre on the class; report the distribution, not a point."
+ },
+ "scope_caveats": [
+  "12 runs; 3 per cell is enough to detect gross instability, not to estimate a distribution",
+  "the sampling parameters are the harness defaults and are not recorded by the model; this is a weakness of the design and is why the claim is only 'stable vs not'",
+  "the truncation could in principle appear as a minority answer; if it does, that is more interesting than the majority result and must be reported",
+  "the dialogue arm is not reproducible after this session"
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "P320",
+ "date": "2026-12-08",
+ "title": "Is the LLM's behaviour reproducible by a trivial algorithm? (baseline comparison)",
+ "kind": "ANALYSIS of already-collected answers — no new model calls",
+ "overall": "NOT_MECHANISED",
+ "why_this_was_the_missing_piece": "Every earlier experiment compared the LLM to another model or to a null hypothesis. None compared it to an algorithm, which left a deflationary reading open: maybe any sensible inducer lands on the same answer, so the behaviour says nothing about LLMs.",
+ "baselines": {
+  "B_mdl": "answer exactly the observed positives",
+  "B_obs_plus_gap": "observed positives plus one step of the smallest gap",
+  "B_class": "smallest gap g -> whole residue class {r : r ≡ first mod g}, falling back to B_mdl when fewer than two positives are seen",
+  "B_union": "every residue not observed as N"
+ },
+ "results": {
+  "n_items": 45,
+  "B_class": 35,
+  "B_obs_plus_gap": 27,
+  "B_mdl": 13,
+  "B_union": 1,
+  "by_experiment_B_class": {"P314": "1/4", "P315": "12/12", "P316": "11/12",
+                            "P317": "4/10", "P318": "4/4", "P319": "3/3"}
+ },
+ "predictions": {
+  "P320-1": "PARTIAL — P318 B_class 4/4 PASSES, but the second half ('B_mdl 0/4 AND B_obs_plus_gap 0/4') FAILS: B_obs_plus_gap hits 1/4, because in C2 the observed positives plus one step coincide with the full class. The criterion was written too strictly; recorded as a partial failure rather than amended.",
+  "P320-2": "PASS — P319 B_class 3/3 (the fallback-to-B_mdl branch is what the model does).",
+  "P320-3": "FAIL — B_class covers 35/45 = 0.778, below the registered 0.85.",
+  "P320-4": "PASS — no other baseline reaches 0.85 (B_obs_plus_gap 0.600, B_mdl 0.289, B_union 0.022)."
+ },
+ "finding": {
+  "headline": "No trivial algorithm reproduces the LLM across the whole corpus; the best one covers 77.8% and the residual has structure.",
+  "the_residual_is_conditional_not_random": "B_class is not uniformly 78%. It is 12/12 on P315, 11/12 on P316, 4/4 on P318 and 3/3 on P319 — every one of those tasks has a READABLE modulus (the true rule is a complete class, and m is divisible by the spacing). It collapses to 1/4 on P314 (random rules, one all-N window) and 4/10 on P317 (spacing 2,4,6 do not divide 15). So the algorithm fits exactly where the modulus is attributable, and fails where it is not.",
+  "the_misses_go_both_ways": "Where the modulus is unreadable the model does not degrade into one other algorithm: it sometimes over-answers (P317-1 and P317-2 with 10 residues each, P317-5 with 6) and sometimes under-answers (P317-6, P317-9, P317-10 and P316-10 all return exactly the observed positives). Two opposite deviations, not one.",
+  "what_this_means_for_the_thesis": "'LLM implements modulus attribution' survives, but as a CONDITIONAL statement: when the spacing yields a modulus, its output is indistinguishable from a 15-line gap-reading algorithm; when it does not, there is no algorithm in this family that describes it, and the behaviour is a mix of over- and under-completion.",
+  "what_this_does_not_mean": "Agreement is not mechanism. 12/12 means the algorithm's OUTPUT is reproduced, not that the model runs that algorithm. What it does establish is that for this task class the behaviour is mechanisable in the weak sense — a third party can predict the model's answer with a short program whenever the modulus is readable."
+ },
+ "this_analysis_is_post_hoc_in_one_respect": "The stratified view (readable vs unreadable modulus) was computed AFTER seeing the aggregate 0.778. It is reported as a description of the residual, not as a registered prediction, and the registered verdict stays NOT_MECHANISED.",
+ "validity_clauses": [
+  "the baselines are closed-form and were fixed in p320_analysis_plan.json before the comparison ran",
+  "B_class's choice of the SMALLEST observed gap is a design choice; on windows with non-adjacent members it can be wrong, and the mismatch list shows where",
+  "items where B_class is undefined fall back to B_mdl rather than being dropped — this is why P319 scores 3/3",
+  "agreement does not establish that the model computes the same thing; it establishes predictability",
+  "all 45 items are in the Z_m toy domain; nothing here speaks to natural-language rules"
+ ],
+ "consequence": "The thesis document gets a new section: the mechanism is mechanisable exactly when the modulus is readable, and the unreadable case is where the LLM's behaviour stops being describable by a short program.",
+ "artifacts": ["p320_analysis_plan.json", "verify/p320_baselines.py", "p320_baseline_compare.json"]
+}
