@@ -35,8 +35,8 @@
   "P280-3": "PASS — random selection fails 2 of 5 rows (0.2353, 0.6972), so the control is discriminative here, unlike P279's cohort"
  },
  "hashes": {
-  "prereg_sha256": "031036a2c7beb0a79be62055297c968fd72026a15272e97a9810dc1593bd06ef",
-  "raw_sha256": "986b6bd521ea5ddc350963527252c1fa7a1c1b58ea6307a30ca1ec133bb7657e",
+  "prereg_sha256": "733283776abac40e0cb0885c0c3101482a81e056d65da6375bcc60d3ea54903d",
+  "raw_sha256": "f54556fb16e6588a1eaae176430f0ef0ed94e3a42315133d4549b5579edd06ff",
   "objects_sha256": "5b338c88d4e2be576caf40edc9d76d302731f194de3042383ca8bfad6b131542"
  }
 }

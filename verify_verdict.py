@@ -44,7 +44,11 @@ def sha256(path):
     if not os.path.exists(path):
         return None
     with open(path, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
+        # Line endings are normalised before hashing. The frozen hashes were
+        # taken on a Windows worktree (CRLF) while CI checks out LF, so a plain
+        # checkout read as tampering on every Linux run. A semantic edit still
+        # changes the hash, which is what the freeze is for.
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def verdict_files():

@@ -113,8 +113,11 @@ try:
     check("P278: template composition is 12x9 + 3 + 1",
           sorted(r["grid_n"] for r in _r278), sorted([9] * 12 + [3, 1]))
     import hashlib as _hashlib
+    # CRLF -> LF before hashing, so a Windows worktree and a Linux checkout
+    # produce the same digest (see verify_verdict.sha256 for the reasoning).
     _sha = lambda p: _hashlib.sha256(
-        open(os.path.join(_ROOT, p), "rb").read()).hexdigest()
+        open(os.path.join(_ROOT, p), "rb").read()
+        .replace(b"\r\n", b"\n")).hexdigest()
     check("P278: frozen prereg hash matches",
           _v278["hashes"]["prereg_sha256"], _sha("p278_preregistration.json"))
     check("P278: frozen raw-data hash matches",

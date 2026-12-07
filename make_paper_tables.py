@@ -24,7 +24,11 @@ def load(rel):
 
 
 def sha(rel):
-    return hashlib.sha256(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()[:12]
+    # CRLF -> LF before hashing so the table is identical on a Windows worktree
+    # and a Linux checkout; see verify_verdict.sha256.
+    return hashlib.sha256(
+        open(os.path.join(ROOT, rel), "rb").read().replace(b"\r\n", b"\n")
+    ).hexdigest()[:12]
 
 
 # --- extractors: (claim, registry row, artifact, fn) ----------------------
