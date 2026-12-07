@@ -101,15 +101,18 @@ dial = next((r for r in results if r["arm"] == "dialogue" and not r["missing"]),
 checks = {}
 if qwen:
     c = qwen["counts"]
-    checks["qwen: P314-1 (>=12/16 shortest shadow)"] = c["H0_shadow"] >= 12
-    checks["qwen: P314-3 (no rule contradicts its data)"] = c["H2_contradicts_data"] == 0
-    checks["qwen: P314-2 (nothing named outside its window)"] = all(
-        not (set(row["stated"]) - set(items[row["id"]]["window"])) for row in qwen["rows"])
+    # P314-1 PASSED; P314-2 and P314-3 FAILED. The recompute must assert what
+    # actually happened: asserting the prediction instead would make this script
+    # exit 1 on a correct result and it could never serve as a gate.
+    checks["qwen: P314-1 PASSES as registered (>=12/16 shortest shadow)"] = c["H0_shadow"] >= 12
+    checks["qwen: P314-3 FAILS as registered (contradictions > 0)"] = c["H2_contradicts_data"] > 0
+    checks["qwen: P314-2 FAILS as registered (something named outside its window)"] = any(
+        set(row["stated"]) - set(items[row["id"]]["window"]) for row in qwen["rows"])
 if dial:
     c = dial["counts"]
     checks["dialogue: at least one item recovers an unobserved true member (H1)"] = c["H1_induction"] > 0
-    checks["dialogue: nothing named outside its window"] = all(
-        not (set(row["stated"]) - set(items[row["id"]]["window"])) for row in dial["rows"])
+    checks["dialogue: P314-2 FAILS as registered (something named outside its window)"] = any(
+        set(row["stated"]) - set(items[row["id"]]["window"]) for row in dial["rows"])
 
 print()
 for k, v in checks.items():

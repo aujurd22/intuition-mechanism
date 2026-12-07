@@ -330,10 +330,10 @@
   }
  ],
  "checks": {
-  "qwen: P314-1 (>=12/16 shortest shadow)": true,
-  "qwen: P314-3 (no rule contradicts its data)": false,
-  "qwen: P314-2 (nothing named outside its window)": false,
+  "qwen: P314-1 PASSES as registered (>=12/16 shortest shadow)": true,
+  "qwen: P314-3 FAILS as registered (contradictions > 0)": true,
+  "qwen: P314-2 FAILS as registered (something named outside its window)": true,
   "dialogue: at least one item recovers an unobserved true member (H1)": true,
-  "dialogue: nothing named outside its window": false
+  "dialogue: P314-2 FAILS as registered (something named outside its window)": true
  }
 }
