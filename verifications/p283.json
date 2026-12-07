@@ -25,6 +25,11 @@
   "the operator was the conversation model itself, so 'the operator model is sufficient as the click LLM' is a statement about that model at that moment, not about a class of models"
  ],
  "not_recomputed": "The end-to-end completion of the four sub-goals is not replayable: it needs the conversation model online, a browser and the daemon file protocol. This record verifies the recorded decisions, not the run.",
+ "evaluability": {
+  "verdict": "NOT externally evaluable — audited in P313",
+  "detail": "Of the 13 compact records, 2 carry an empty snapshot (steps 8, 12), 2 carry byte-identical snapshots with different answers (steps 5/6), and 1 answers with an element absent from its snapshot (step 7: e9). Two models shown the remaining 6 items as (state, subgoal) only both score 2/6 with identical error sets {3, 9, 10, 11}. The 13/13 is therefore a record of one live run with real DOM and dialogue history, not an externally scoreable benchmark. This record's count checks remain valid; what they do not establish is that the log can be scored from outside.",
+  "see": "verifications/p313.json"
+ },
  "artifact_sha256": {
   "p282_distill.jsonl": "ca2f8c31221f7e2e2a8580a3e07cd8d8c89b53b350ecefcf11d6fe3086bd2141"
  }

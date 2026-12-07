@@ -1,0 +1,65 @@
+{
+ "id": "P313",
+ "date": "2026-12-07",
+ "registration": "POST-HOC, declared as such. The run happened before this row was written, because the run was an audit prompted by a verification record (verifications/p283.json) that checked counts but never asked whether the P283 decision log can be evaluated from outside. Registering it as pre-registered would be exactly the failure this ledger exists to prevent.",
+ "why": "P283's verdict is 'the conversation model itself is sufficient as the click LLM — 13 decisions, all ok'. That claim was made with live DOM and conversation history; the archived log keeps only a state snapshot per step. If the log can be scored by an outside model, the claim is externally checkable. If it cannot, the 13/13 is a record of one run, not a benchmark — and the ledger should say which.",
+ "design": "13 compact records in p282_distill.jsonl, of which 2 carry an empty state snapshot (steps 8, 12), 2 carry byte-identical snapshots with different answers (steps 5/6), 1 answers with an element absent from its snapshot (step 7, e9), leaving 6 items (3, 4, 9, 10, 11, 13). The 6 were shown to two models as (state, subgoal) only, recorded action withheld, asked for the element ref and action type. Arms: the WorkBuddy dialogue model in an isolated sub-agent context, and Qwen2.5-7B-Instruct Q4_K_M served locally by llama.cpp b10516 with -ngl 99.",
+ "result": {
+  "dialogue_model": {
+   "top1": "2/6",
+   "hits": [4, 13],
+   "errors": [3, 9, 10, 11],
+   "answers": {"3": "e1/fill", "4": "e1/click", "9": "e3/click", "10": "e5/select", "11": "e6/fill", "13": "e6/click"},
+   "note": "self-reported that steps 9/10/11 share one snapshot and were read as consecutive steps of a single flow"
+  },
+  "qwen2_5_7b": {
+   "top1": "2/6",
+   "hits": [4, 13],
+   "errors": [3, 9, 10, 11],
+   "answers": {"3": "e1/fill", "4": "e1/click", "9": "e3/click", "10": "e3/click", "11": "e3/click", "13": "e6/click"}
+  },
+  "shared_error_set": true,
+  "verdict": "NOT EXTERNALLY EVALUABLE — the two arms' error sets are identical, which by P186's meta-lesson (cross-model identical errors = measurement bug signature) locates the failure in the exam, not in the models. Both models answer both derivable items (4: click the named link; 13: 93 is the largest of 47/93/61/29) and fail the four whose answers presuppose state the snapshot does not contain."
+ },
+ "derivability": {
+  "derivable": [4, 13],
+  "not_derivable": {
+   "3": "snapshot shows both login inputs value=\"\" while the recorded answer clicks submit, i.e. the recorded step presupposes two earlier fills",
+   "9": "snapshot contains nav links e1-e4 AND form elements e5-e7, so 'have I entered the form page yet' is ambiguous",
+   "10": "snapshot shows the select still at \"-- 选择 --\" and the text input empty, while the recorded answer assumes the select is already done",
+   "11": "same snapshot as 9/10; the recorded answer assumes the fill is already done"
+  },
+  "note": "the derivable/not-derivable split is this audit's documented reading, not something the script derives; verify/p313_indep.py holds the arms to it."
+ },
+ "independent_recompute": {
+  "script": "verify/p313_indep.py",
+  "estimator": "recomputes both hit rates, both error sets, the byte-identical-snapshot group and the id-3 empty-input fact from the four stored JSON artifacts; imports no model",
+  "rows_checked": 6,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "seven exact equalities; the two that matter are 'error sets identical across the two models' and 'ids 9/10/11 share a byte-identical snapshot but have three different answers'.",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p313_perturb.py",
+  "perturbation": "Qwen arm id=4 ref e1 -> e3 in a staged copy of verify/, breaking the shared error set and the 2/6 hit rate",
+  "expected": "the recompute must reject the tampered arm on three checks",
+  "observed": "exit 1: ['qwen2.5-7b top-1 == 2/6', 'error sets identical across the two models', 'both models answer every derivable item, and only those']",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "a state snapshot is what the decision was based on only if it was taken immediately before that action; steps 5/6 and 9/10/11 show it was not, so their answers are not functions of their snapshots",
+  "an item whose answer is a later step of the same subgoal is not evaluable in isolation, no matter how good the model",
+  "the two arms are not a capability ranking: one is a frontier dialogue model in a chat context, the other a 4-bit 7B with a 4096-token window, and both were given identical prompts at temperature 0",
+  "reachable prompts only: Qwen was served locally (llama.cpp b10516, -ngl 99, port 8089, killed after the run), the dialogue arm ran in an isolated sub-agent context with no file access"
+ ],
+ "not_recomputed": "Neither model's inference is replayed. The dialogue arm is a conversation with a model version that will not be reproducible later; the Qwen arm needs the local GGUF and a CUDA card. The stored answers are the record.",
+ "consequence_for_p283": "P283's '13 decisions, all ok' stands as a record of one live run with real DOM and history; it does not stand as an externally scoreable benchmark. The verification record verifications/p283.json has been amended to say so.",
+ "artifact_sha256": {
+  "verify/p313_blind.json": "09c13d3a6500a88fbb14640ae2320016cabd19c31e7eb3c93df6d648f44d431b",
+  "verify/p313_key.json": "4292df13985e83d7d88aaea293c8fb767f38e38940c7e2d1ec3b3a8d773eafcd",
+  "verify/p313_dialogue_arm.json": "6afbfd1360632db3917737314d5f39d6c93717bb5156303c88d5684e68bce6a6",
+  "verify/p313_qwen_arm.json": "486b5b33b558da702ffeba3fb3bf8c082b79c910f8ec0aca620d7ab3f313783e"
+ }
+}

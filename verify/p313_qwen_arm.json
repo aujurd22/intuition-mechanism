@@ -1,0 +1,50 @@
+{
+ "model": "D:/models/Qwen2.5-7B-Instruct-GGUF/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "raw": "[\n  {\"id\": 3, \"ref\": \"e1\", \"action\": \"fill\", \"reason\": \"不超过 12 字\"},\n  {\"id\": 4, \"ref\": \"e1\", \"action\": \"click\", \"reason\": \"不超过 12 字\"},\n  {\"id\": 9, \"ref\": \"e3\", \"action\": \"click\", \"reason\": \"不超过 12 字\"},\n  {\"id\": 10, \"ref\": \"e3\", \"action\": \"click\", \"reason\": \"不超过 12 字\"},\n  {\"id\": 11, \"ref\": \"e3\", \"action\": \"click\", \"reason\": \"不超过 12 字\"},\n  {\"id\": 13, \"ref\": \"e6\", \"action\": \"click\", \"reason\": \"不超过 12 字\"}\n]",
+ "parsed": [
+  {
+   "id": 3,
+   "ref": "e1",
+   "action": "fill",
+   "reason": "不超过 12 字"
+  },
+  {
+   "id": 4,
+   "ref": "e1",
+   "action": "click",
+   "reason": "不超过 12 字"
+  },
+  {
+   "id": 9,
+   "ref": "e3",
+   "action": "click",
+   "reason": "不超过 12 字"
+  },
+  {
+   "id": 10,
+   "ref": "e3",
+   "action": "click",
+   "reason": "不超过 12 字"
+  },
+  {
+   "id": 11,
+   "ref": "e3",
+   "action": "click",
+   "reason": "不超过 12 字"
+  },
+  {
+   "id": 13,
+   "ref": "e6",
+   "action": "click",
+   "reason": "不超过 12 字"
+  }
+ ],
+ "usage": {
+  "completion_tokens": 186,
+  "prompt_tokens": 773,
+  "total_tokens": 959,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ }
+}

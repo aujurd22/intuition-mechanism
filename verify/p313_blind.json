@@ -1,0 +1,69 @@
+[
+ {
+  "id": 3,
+  "subgoal": "用 admin/admin123 登录",
+  "state": [
+   "[e1] input \"admin\" value=\"\"",
+   "[e2] input \"password\" value=\"\"",
+   "[e3] button \"登录\""
+  ]
+ },
+ {
+  "id": 4,
+  "subgoal": "进入复选框任务，恰好勾选 alpha 和 delta，然后提交",
+  "state": [
+   "[e1] a \"复选框任务\"",
+   "[e2] a \"表单任务\"",
+   "[e3] a \"报表任务\""
+  ]
+ },
+ {
+  "id": 9,
+  "subgoal": "进入表单任务，选 High，填 incident-42，提交",
+  "state": [
+   "[e1] a \"控制台\"",
+   "[e2] a \"复选框任务\"",
+   "[e3] a \"表单任务\"",
+   "[e4] a \"报表任务\"",
+   "[e5] select \"-- 选择 --\"",
+   "[e6] input \"incident\" value=\"\"",
+   "[e7] button \"提交表单\""
+  ]
+ },
+ {
+  "id": 10,
+  "subgoal": "进入表单任务，选 High，填 incident-42，提交",
+  "state": [
+   "[e1] a \"控制台\"",
+   "[e2] a \"复选框任务\"",
+   "[e3] a \"表单任务\"",
+   "[e4] a \"报表任务\"",
+   "[e5] select \"-- 选择 --\"",
+   "[e6] input \"incident\" value=\"\"",
+   "[e7] button \"提交表单\""
+  ]
+ },
+ {
+  "id": 11,
+  "subgoal": "进入表单任务，选 High，填 incident-42，提交",
+  "state": [
+   "[e1] a \"控制台\"",
+   "[e2] a \"复选框任务\"",
+   "[e3] a \"表单任务\"",
+   "[e4] a \"报表任务\"",
+   "[e5] select \"-- 选择 --\"",
+   "[e6] input \"incident\" value=\"\"",
+   "[e7] button \"提交表单\""
+  ]
+ },
+ {
+  "id": 13,
+  "subgoal": "进入报表任务，点击数值最大那行的选择按钮",
+  "state": [
+   "[e5] button \"选择\" [Orion 47 选择]",
+   "[e6] button \"选择\" [Vega 93 选择]",
+   "[e7] button \"选择\" [Lyra 61 选择]",
+   "[e8] button \"选择\" [Draco 29 选择]"
+  ]
+ }
+]

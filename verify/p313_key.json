@@ -1,0 +1,44 @@
+[
+ {
+  "id": 3,
+  "subgoal": "用 admin/admin123 登录",
+  "answer_ref": "e3",
+  "answer_action": "click",
+  "answer_text": null
+ },
+ {
+  "id": 4,
+  "subgoal": "进入复选框任务，恰好勾选 alpha 和 delta，然后提交",
+  "answer_ref": "e1",
+  "answer_action": "click",
+  "answer_text": null
+ },
+ {
+  "id": 9,
+  "subgoal": "进入表单任务，选 High，填 incident-42，提交",
+  "answer_ref": "e5",
+  "answer_action": "select",
+  "answer_text": null
+ },
+ {
+  "id": 10,
+  "subgoal": "进入表单任务，选 High，填 incident-42，提交",
+  "answer_ref": "e6",
+  "answer_action": "fill",
+  "answer_text": "incident-42"
+ },
+ {
+  "id": 11,
+  "subgoal": "进入表单任务，选 High，填 incident-42，提交",
+  "answer_ref": "e7",
+  "answer_action": "click",
+  "answer_text": null
+ },
+ {
+  "id": 13,
+  "subgoal": "进入报表任务，点击数值最大那行的选择按钮",
+  "answer_ref": "e6",
+  "answer_action": "click",
+  "answer_text": null
+ }
+]

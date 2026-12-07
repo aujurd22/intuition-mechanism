@@ -1,0 +1,43 @@
+{
+ "model": "workbuddy dialogue model (sub-agent, isolated context)",
+ "date": "2026-12-07",
+ "parsed": [
+  {
+   "id": 3,
+   "ref": "e1",
+   "action": "fill",
+   "reason": "先填用户名admin"
+  },
+  {
+   "id": 4,
+   "ref": "e1",
+   "action": "click",
+   "reason": "进入复选框任务"
+  },
+  {
+   "id": 9,
+   "ref": "e3",
+   "action": "click",
+   "reason": "先进入表单任务"
+  },
+  {
+   "id": 10,
+   "ref": "e5",
+   "action": "select",
+   "reason": "下拉选择High"
+  },
+  {
+   "id": 11,
+   "ref": "e6",
+   "action": "fill",
+   "reason": "填入incident-42"
+  },
+  {
+   "id": 13,
+   "ref": "e6",
+   "action": "click",
+   "reason": "Vega 93数值最大"
+  }
+ ],
+ "note": "sub-agent self-reported that ids 9/10/11 share an identical state snapshot and were read as consecutive steps of one flow"
+}
