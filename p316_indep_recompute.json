@@ -1,0 +1,30 @@
+{
+ "checks": {
+  "dialogue answered all 12": true,
+  "qwen answered all 12": true,
+  "dialogue C1/C2/C3/C4 == 1.000/0.667/1.000/1.000": true,
+  "dialogue H1 total == 11": true,
+  "only P316-10 is not recovered": true,
+  "dialogue contradiction rate 0": true,
+  "P316-1 PASS (|C1-C3| <= 0.25)": true,
+  "P316-2 FAILS as registered (|C1-C2| > 0.25)": true,
+  "P316-3 PASS (C3 >= 0.50)": true,
+  "qwen H1 total == 0": true,
+  "P316-4 PASS (qwen 0 recoveries)": true,
+  "every item shows exactly 2 positives": true,
+  "C1 and C3 share a window (same width, same lo)": true,
+  "C2 and C4 windows same width": true
+ },
+ "dialogue_rates": {
+  "C1": 1.0,
+  "C2": 0.667,
+  "C3": 1.0,
+  "C4": 1.0
+ },
+ "qwen_rates": {
+  "C1": 0.0,
+  "C2": 0.0,
+  "C3": 0.0,
+  "C4": 0.0
+ }
+}

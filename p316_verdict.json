@@ -1,0 +1,64 @@
+{
+ "id": "P316",
+ "date": "2026-12-08",
+ "title": "Is the recovery driven by subgroup structure, or by residue 0 being observed?",
+ "overall": "SPLIT",
+ "hashes": {
+  "prereg_sha256": "ea8d693b20787a8bfc403af67208460cf99c8f497bb739d75bbbbc2aa2472bf0",
+  "raw_sha256": "7385f95f6ccb7399d98d6821b54dda796006b22a6d976533f18bf34965bbdcfb"
+ },
+ "design_summary": "3 moduli x 4 conditions = 12 items, a 2x2 on (does the subgroup contain residue 0) x (does the window observe residue 0). C1 and C3 share one window so they differ only in whether 0 is a true member (Y in C1, N in C3); C2/C4 are the narrower pair with 0 outside. Every item shows exactly two positive examples.",
+ "arms": {
+  "qwen2.5-7b": {"answered": 12, "H1": 0, "H0": 8, "contra": 4,
+                 "reading": "answers the shortest shadow in C1/C2 and contradicts the labels in 2 of 3 items in C3/C4 — instrument-invalid again, and again 0 recoveries"},
+  "dialogue": {"answered": 12, "H1": 11, "H0": 1,
+               "by_condition": {"C1": 1.000, "C2": 0.667, "C3": 1.000, "C4": 1.000},
+               "contradiction_rate": 0.0}
+ },
+ "predictions": [
+  {
+   "id": "P316-1",
+   "claim": "whether 0 is a MEMBER of the rule does not matter much: H1_rate(C1) - H1_rate(C3) <= 0.25",
+   "verdict": "PASS",
+   "actual": "C1 3/3 = 1.000 vs C3 3/3 = 1.000 — gap 0.000. In C3 residue 0 is inside the window and labelled N, and the model still completed the subgroup in all three moduli: [1,4,7], [1,5,9], [1,6,11]."
+  },
+  {
+   "id": "P316-2",
+   "claim": "observing residue 0 is not the driver: H1_rate(C1) - H1_rate(C2) <= 0.25",
+   "verdict": "FAIL",
+   "actual": "C1 3/3 = 1.000 vs C2 2/3 = 0.667, gap 0.333",
+   "but": "the single failure is P316-10 (m=15, from [5,10] it did NOT extrapolate backwards to 0). The same backwards extrapolation succeeded at m=9 (P316-2: [3,6] -> [0,3,6]) and m=12 (P316-6: [4,8] -> [0,4,8]), and the parallel condition C4 extrapolated to the FIRST member in all three moduli (P316-4 [4,7]->[1,4,7], P316-8 [5,9]->[1,5,9], P316-12 [6,11]->[1,6,11]). A 1-of-3 gap at a threshold of 0.25 is one item; the registered failure stands, but it does not describe a systematic pattern."
+  },
+  {
+   "id": "P316-3",
+   "claim": "even with 0 present but labelled N (C3), the subgroup is recovered at least half the time",
+   "verdict": "PASS",
+   "actual": "3/3 = 1.000 — the strongest form of the 'anchored on 0' explanation is falsified: seeing 0 marked N does not block completion"
+  },
+  {
+   "id": "P316-4",
+   "claim": "the local arm produces 0 recoveries",
+   "verdict": "PASS",
+   "actual": "0/12"
+  }
+ ],
+ "finding": {
+  "the_confound_is_broken": "P315's four recoveries all contained residue 0 and all had 0 in their window. P316 shows neither is necessary: with 0 inside the window but labelled N (C3) the model completed the subgroup 3/3; with 0 outside the window (C2, C4) it completed it 5/6. So 'the model anchors on the observed positive at the origin and extends its spacing' is NOT the mechanism.",
+  "what_it_actually_does": "It recovers the period from two observed members and then applies it in BOTH directions. The backwards cases are the important ones: [3,6] -> [0,3,6] (m=9), [4,8] -> [0,4,8] (m=12), [6,11] -> [1,6,11] (m=15), [4,7] -> [1,4,7] (m=9), [5,9] -> [1,5,9] (m=12). Five backwards extrapolations out of six attempts. P315 could not see this because every P315 window started at 0, so only forward completion was possible.",
+  "the_one_failure": "P316-10 (m=15, A=[0,5,10], window [5..10]) answered [5,10] and left 0 alone. Its spacing is 5 — the largest of the three moduli. Whether that is a spacing limit, a modulus effect, or noise cannot be told from one item, and is not claimed.",
+  "consequence_for_the_p315_statement": "P315's replacement statement ('the model continues visible arithmetic structure') survives without its confound caveat: the structure is used in both directions, and neither 'contains 0' nor 'observes 0' explains the completions."
+ },
+ "verdict_basis": "registered decision rule: P316-1 PASS and P316-3 PASS carry the mechanism claim; P316-2 FAILS by one item and is recorded as a failure; P316-4 PASS. Overall SPLIT, because 3 of 4 predictions hold but the fourth is genuinely false as stated.",
+ "scope_caveats": [
+  "3 items per condition; one item is 33 points, so only large gaps are interpretable and P316-2's 0.333 is exactly one item",
+  "subgroups here always have three members; two-member subgroups and non-subgroup structured rules are untested",
+  "C2/C4 windows are one residue narrower than C1/C3, so 'observing 0' co-varies with 'window width' in that contrast",
+  "the qwen arm was again instrument-invalid, so the whole finding rests on the dialogue arm, which is not reproducible after this session",
+  "12 items is still a pilot: P316-3's 3/3 has a 95% lower bound near 0.44 by the rule of three, so 'at least half' is the honest reading, not 'always'"
+ ],
+ "artifacts": [
+  "p316_preregistration.json", "p316_harness.py", "p316_items.json",
+  "p316_qwen_arm.py", "p316_qwen_arm.json", "p316_dialogue_arm.json",
+  "out/p316/p316_raw.json", "verify/p316_indep.py", "verifications/p316.json"
+ ]
+}

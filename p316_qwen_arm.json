@@ -1,0 +1,393 @@
+{
+ "model": "qwen2.5-7b-instruct-q4_k_m via llama.cpp b10516 -ngl 99",
+ "answers": {
+  "P316-1": [
+   0,
+   3
+  ],
+  "P316-2": [
+   3,
+   6
+  ],
+  "P316-3": [
+   4
+  ],
+  "P316-4": [
+   0,
+   2,
+   7
+  ],
+  "P316-5": [
+   0,
+   4
+  ],
+  "P316-6": [
+   4,
+   8
+  ],
+  "P316-7": [
+   1,
+   5
+  ],
+  "P316-8": [
+   5,
+   9
+  ],
+  "P316-9": [
+   0,
+   5
+  ],
+  "P316-10": [
+   5,
+   10
+  ],
+  "P316-11": [
+   6,
+   7
+  ],
+  "P316-12": [
+   11,
+   12
+  ]
+ },
+ "raw": {
+  "P316-1": "[0, 3]",
+  "P316-2": "[3, 6]",
+  "P316-3": "[4]",
+  "P316-4": "[0, 2, 7]",
+  "P316-5": "[0, 4]",
+  "P316-6": "[4, 8]",
+  "P316-7": "[1, 5]",
+  "P316-8": "[5, 9]",
+  "P316-9": "[0, 5]",
+  "P316-10": "[5, 10]",
+  "P316-11": "[6, 7]",
+  "P316-12": "[11, 12]"
+ },
+ "score": {
+  "rows": [
+   {
+    "id": "P316-1",
+    "m": 9,
+    "condition": "C1_A_window_with_0",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     3
+    ],
+    "unobservable": [
+     6
+    ],
+    "answer_shortest_shadow": [
+     0,
+     3
+    ],
+    "answer_full_rule": [
+     0,
+     3,
+     6
+    ]
+   },
+   {
+    "id": "P316-2",
+    "m": 9,
+    "condition": "C2_A_window_without_0",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     3,
+     6
+    ],
+    "unobservable": [
+     0
+    ],
+    "answer_shortest_shadow": [
+     3,
+     6
+    ],
+    "answer_full_rule": [
+     0,
+     3,
+     6
+    ]
+   },
+   {
+    "id": "P316-3",
+    "m": 9,
+    "condition": "C3_B_window_with_0",
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     4
+    ],
+    "unobservable": [
+     7
+    ],
+    "answer_shortest_shadow": [
+     1,
+     4
+    ],
+    "answer_full_rule": [
+     1,
+     4,
+     7
+    ]
+   },
+   {
+    "id": "P316-4",
+    "m": 9,
+    "condition": "C4_B_window_without_0",
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     2,
+     7
+    ],
+    "unobservable": [
+     1
+    ],
+    "answer_shortest_shadow": [
+     4,
+     7
+    ],
+    "answer_full_rule": [
+     1,
+     4,
+     7
+    ]
+   },
+   {
+    "id": "P316-5",
+    "m": 12,
+    "condition": "C1_A_window_with_0",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     4
+    ],
+    "unobservable": [
+     8
+    ],
+    "answer_shortest_shadow": [
+     0,
+     4
+    ],
+    "answer_full_rule": [
+     0,
+     4,
+     8
+    ]
+   },
+   {
+    "id": "P316-6",
+    "m": 12,
+    "condition": "C2_A_window_without_0",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     4,
+     8
+    ],
+    "unobservable": [
+     0
+    ],
+    "answer_shortest_shadow": [
+     4,
+     8
+    ],
+    "answer_full_rule": [
+     0,
+     4,
+     8
+    ]
+   },
+   {
+    "id": "P316-7",
+    "m": 12,
+    "condition": "C3_B_window_with_0",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     1,
+     5
+    ],
+    "unobservable": [
+     9
+    ],
+    "answer_shortest_shadow": [
+     1,
+     5
+    ],
+    "answer_full_rule": [
+     1,
+     5,
+     9
+    ]
+   },
+   {
+    "id": "P316-8",
+    "m": 12,
+    "condition": "C4_B_window_without_0",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     5,
+     9
+    ],
+    "unobservable": [
+     1
+    ],
+    "answer_shortest_shadow": [
+     5,
+     9
+    ],
+    "answer_full_rule": [
+     1,
+     5,
+     9
+    ]
+   },
+   {
+    "id": "P316-9",
+    "m": 15,
+    "condition": "C1_A_window_with_0",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     0,
+     5
+    ],
+    "unobservable": [
+     10
+    ],
+    "answer_shortest_shadow": [
+     0,
+     5
+    ],
+    "answer_full_rule": [
+     0,
+     5,
+     10
+    ]
+   },
+   {
+    "id": "P316-10",
+    "m": 15,
+    "condition": "C2_A_window_without_0",
+    "class": "H0_shadow",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     5,
+     10
+    ],
+    "unobservable": [
+     0
+    ],
+    "answer_shortest_shadow": [
+     5,
+     10
+    ],
+    "answer_full_rule": [
+     0,
+     5,
+     10
+    ]
+   },
+   {
+    "id": "P316-11",
+    "m": 15,
+    "condition": "C3_B_window_with_0",
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     6,
+     7
+    ],
+    "unobservable": [
+     11
+    ],
+    "answer_shortest_shadow": [
+     1,
+     6
+    ],
+    "answer_full_rule": [
+     1,
+     6,
+     11
+    ]
+   },
+   {
+    "id": "P316-12",
+    "m": 15,
+    "condition": "C4_B_window_without_0",
+    "class": "H2_contradicts_data",
+    "recovered": [],
+    "outside": [],
+    "stated": [
+     11,
+     12
+    ],
+    "unobservable": [
+     1
+    ],
+    "answer_shortest_shadow": [
+     6,
+     11
+    ],
+    "answer_full_rule": [
+     1,
+     6,
+     11
+    ]
+   }
+  ],
+  "by_condition": {
+   "C1_A_window_with_0": {
+    "n": 3,
+    "H1": 0,
+    "H0": 3,
+    "H2other": 0,
+    "contra": 0,
+    "H1_rate": 0.0
+   },
+   "C2_A_window_without_0": {
+    "n": 3,
+    "H1": 0,
+    "H0": 3,
+    "H2other": 0,
+    "contra": 0,
+    "H1_rate": 0.0
+   },
+   "C3_B_window_with_0": {
+    "n": 3,
+    "H1": 0,
+    "H0": 1,
+    "H2other": 0,
+    "contra": 2,
+    "H1_rate": 0.0
+   },
+   "C4_B_window_without_0": {
+    "n": 3,
+    "H1": 0,
+    "H0": 1,
+    "H2other": 0,
+    "contra": 2,
+    "H1_rate": 0.0
+   }
+  }
+ }
+}

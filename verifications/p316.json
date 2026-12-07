@@ -1,0 +1,56 @@
+{
+ "id": "P316",
+ "date": "2026-12-08",
+ "why": "P315's four recoveries were all subgroups, all contained residue 0, and all their windows started at 0 — three explanations fit equally. P315 recorded this as a confound and said the next version must separate it. This is that version: a 2x2 on (does the subgroup contain 0) x (does the window observe 0), with every condition showing exactly two positives and C1/C3 sharing one window.",
+ "design": "3 moduli x 4 conditions = 12 items. C1: rule contains 0, 0 observed. C2: rule contains 0, 0 outside the window. C3: rule excludes 0, 0 inside the window but labelled N. C4: rule excludes 0, 0 outside. C1 and C3 use the identical window per modulus ([0..4]/[0..5]/[0..6]), so they differ in exactly one thing — whether 0 is a true member. C2/C4 are one residue narrower and start at the rule's 2nd member.",
+ "arms": {
+  "qwen2.5-7b": {"answered": 12, "H1": 0, "H0": 8, "contra": 4,
+                 "reading": "C1/C2 all shortest shadow; C3/C4 contradict the labels in 2 of 3 each. Instrument-invalid, and again zero recoveries (P316-4 PASS)."},
+  "dialogue": {"answered": 12, "H1": 11, "H0": 1,
+               "by_condition": {"C1": 1.0, "C2": 0.667, "C3": 1.0, "C4": 1.0},
+               "contradiction_rate": 0.0}
+ },
+ "overall": "SPLIT",
+ "predictions": {
+  "P316-1": "PASS — C1 1.000 vs C3 1.000, gap 0.000. With 0 inside the window but labelled N, the model completed the subgroup 3/3 ([1,4,7], [1,5,9], [1,6,11]).",
+  "P316-2": "FAIL — C1 1.000 vs C2 0.667, gap 0.333. The single failure is P316-10 (m=15: from [5,10] it did not extrapolate back to 0). Backwards extrapolation succeeded at m=9 ([3,6] -> [0,3,6]) and m=12 ([4,8] -> [0,4,8]), and C4 succeeded at all three moduli. One item against a 0.25 threshold; recorded as a failure rather than renegotiated.",
+  "P316-3": "PASS — 3/3 = 1.000, so the strongest 'anchored on 0' explanation is falsified: seeing 0 marked N does not block completion.",
+  "P316-4": "PASS — qwen 0/12 recoveries."
+ },
+ "finding": {
+  "confound_broken": "Neither 'contains 0' (P316-1) nor 'observes 0' (P316-2 fails but only by one item, while C3/C4 recover 6/6 with 0 not a member) explains the completions.",
+  "the_mechanism_is_bidirectional_extrapolation": "The model recovers the period from two observed members and applies it in BOTH directions. Five backwards extrapolations succeeded: [3,6]->[0,3,6], [4,8]->[0,4,8], [6,11]->[1,6,11], [4,7]->[1,4,7], [5,9]->[1,5,9]. P315 could not see this because every P315 window started at 0, so only forward completion was possible.",
+  "the_one_failure": "P316-10, spacing 5 (the largest tested), from [5,10] it left 0 alone. Not claimed as a spacing limit from one item.",
+  "effect_on_p315": "P315's replacement statement survives without its confound caveat: the model continues visible arithmetic structure, in both directions, and residue 0 plays no special role."
+ },
+ "independent_recompute": {
+  "script": "verify/p316_indep.py",
+  "estimator": "rebuilds the 12 items from p316_preregistration.json with a restated window table, re-implements the classifier and per-condition rates; does not import p316_harness",
+  "rows_checked": 24,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "14 exact checks, including the registered FAILURE (P316-2 must fail) and the design-matching claims (2 positives per item, C1==C3 window, C2/C4 equal width).",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p316_perturb.py",
+  "perturbation": "the three C3 answers replaced by their shortest shadows ([1,4], [1,5], [1,6])",
+  "expected": "C3 collapses to 0.000, the C1-vs-C3 equality breaks, and P316-1 fails",
+  "observed": "exit 1, '[FAIL] P316-1 PASS (|C1-C3| <= 0.25)' and '[FAIL] dialogue C1/C2/C3/C4 == 1.000/0.667/1.000/1.000'",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "H1 requires recovering a TRUE member outside the window; a longer shadow naming non-members is H2_other",
+  "a label-contradicting answer is an instrument failure for that item",
+  "C2/C4 windows are one residue narrower than C1/C3, so in that contrast 'observing residue 0' co-varies with window width — the confound is reduced, not eliminated",
+  "with 3 items per condition, one item is 33 points; only large gaps are interpretable and P316-2's 0.333 is exactly one item",
+  "3/3 has a rule-of-three 95% lower bound near 0.44, so 'at least half' is the honest reading of C3, not 'always'"
+ ],
+ "not_recomputed": "Neither model's inference is replayed. The local arm needs the GGUF and a CUDA card; the dialogue arm is a conversation with a model version that will not be reproducible.",
+ "artifact_sha256": {
+  "p316_preregistration.json": "ea8d693b20787a8bfc403af67208460cf99c8f497bb739d75bbbbc2aa2472bf0",
+  "out/p316/p316_raw.json": "7385f95f6ccb7399d98d6821b54dda796006b22a6d976533f18bf34965bbdcfb",
+  "p316_items.json": "a6f5682c8ff1fca603c0b81abe204633f6667fc9086c6044183b491bd38088fa"
+ }
+}

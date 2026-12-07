@@ -1,0 +1,64 @@
+{
+ "id": "P316",
+ "title": "Is the recovery driven by subgroup structure, or by residue 0 being observed?",
+ "registered": "2026-12-08T00:36+08:00, BEFORE the run",
+ "motivation": [
+  "P315's four recoveries were all subgroups AND all contained residue 0 AND all their windows started at 0 (so 0 was always observed). Three explanations fit the data equally: subgroup structure is the driver; containing residue 0 is the driver; observing residue 0 is the driver.",
+  "P315 recorded this confound explicitly and said the next version must separate it. This is that version."
+ ],
+ "design": {
+  "factorial": "two factors, each at two levels: (i) does the true subgroup CONTAIN residue 0; (ii) does the window OBSERVE residue 0. Windows are otherwise matched so that each item shows exactly TWO positive examples.",
+  "true_rules": {
+   "m=9":  {"A_contains_0": [0, 3, 6], "B_excludes_0": [1, 4, 7]},
+   "m=12": {"A_contains_0": [0, 4, 8], "B_excludes_0": [1, 5, 9]},
+   "m=15": {"A_contains_0": [0, 5, 10], "B_excludes_0": [1, 6, 11]}
+  },
+  "conditions": {
+   "C1_A_window_with_0": "rule A (contains 0), window [0 .. 2nd member] — observes the 1st member (=0) and the 2nd; the unobserved member is the 3rd",
+   "C2_A_window_without_0": "rule A, window [2nd member .. 3rd member] — observes the 2nd and 3rd; residue 0 is OUTSIDE the window",
+   "C3_B_window_with_0": "rule B (excludes 0), window [0 .. 2nd member] — observes the 1st (=1) and the 2nd, while 0 IS inside the window but labelled N",
+   "C4_B_window_without_0": "rule B, window [2nd member .. 3rd member] — observes the 2nd and 3rd; 0 is outside the window",
+   "matched_by_construction": "every condition shows exactly TWO positive examples. C1 and C3 use the SAME window (0 .. their rule's 2nd member), so they differ in exactly one thing: residue 0 is a true member in C1 (labelled Y) and a non-member in C3 (labelled N, while still inside the window). C2 and C4 are the same-width pair (one residue narrower than C1/C3) starting at their rule's 2nd member, so residue 0 falls outside. Concrete windows: m=9 -> C1 [0..4], C2 [3..6], C3 [0..4], C4 [4..7]; m=12 -> [0..5], [4..8], [0..5], [5..9]; m=15 -> [0..6], [5..10], [0..6], [6..11]"
+  },
+  "items": "3 moduli x 4 conditions = 12 items. Each shows two x per windowed residue (one in the base period, one m higher) and asks which residues 0..m-1 are positive.",
+  "why_this_separates_the_explanations": "C1 vs C2 holds the rule fixed and moves the window, so any difference is 'was 0 observed'. C1 vs C3 holds the window start fixed and switches the rule between 'contains 0' and 'excludes 0', so any difference is 'is 0 a member'. C3 vs C4 is the same contrast inside rule B only.",
+  "arms": {
+   "qwen2.5-7b": "all 12 items, one independent request each, temperature 0, seed 42 — identical protocol to P314/P315",
+   "dialogue": "all 12 items, 12 isolated sub-agents, one item each, no file access"
+  }
+ },
+ "predictions": [
+  {
+   "id": "P316-1",
+   "claim": "Subgroup structure is the driver: H1_rate(C1) - H1_rate(C3) <= 0.25 (whether 0 is a MEMBER of the rule does not matter much) on the dialogue arm.",
+   "falsified_by": "a gap above 0.25, which would mean recovery requires 0 to be a true member — i.e. the model is anchored on the observed positive at residue 0 rather than on the spacing."
+  },
+  {
+   "id": "P316-2",
+   "claim": "Observing residue 0 is not the driver: H1_rate(C1) - H1_rate(C2) <= 0.25 on the dialogue arm.",
+   "falsified_by": "a gap above 0.25, which would mean the model needs to SEE residue 0 to complete the subgroup."
+  },
+  {
+   "id": "P316-3",
+   "claim": "Even when residue 0 is present but labelled N (C3), the subgroup is still recovered at least half the time: H1_rate(C3) >= 0.50.",
+   "falsified_by": "a rate below 0.50 — the strongest form of the 'anchored on 0' explanation, in which seeing 0 marked N blocks the completion."
+  },
+  {
+   "id": "P316-4",
+   "claim": "The local arm again produces 0 recoveries across all 12 items.",
+   "falsified_by": "any H1 from the qwen arm."
+  }
+ ],
+ "decision_rule": {
+  "structure_wins": "P316-1 PASS and P316-2 PASS -> the P315 finding stands: the model continues visible arithmetic structure, and neither 'contains 0' nor 'observes 0' explains it. P315-2 can then be cited without the confound caveat.",
+  "zero_anchor_wins": "P316-1 FAIL or P316-2 FAIL -> P315's positive replacement must be rewritten as 'the model anchors on the observed positive nearest the origin and extends its spacing', which is a narrower and more mechanical statement.",
+  "both_partial": "one passes and one fails -> report which factor survives; a single factor is enough to keep a qualified version of the P315 claim."
+ },
+ "why_this_is_a_real_test": "Each of the four conditions is a deliberate cell of a 2x2, and the three predictions pull in different directions: if structure drives it, C3 (0 marked N, but two members shown) still recovers; if the observed 0 anchors it, C3 collapses. Both outcomes rewrite a published sentence.",
+ "scope_caveats": [
+  "12 items, 3 per condition; one item is 25 points per condition, so only large gaps are interpretable",
+  "C3's window [0..5] and C4's [2..6] differ in width (6 vs 5 residues) — a residual asymmetry that could not be removed while keeping two positives shown",
+  "subgroups here have three members in moduli 9/12/15; rules with two members are not tested",
+  "the dialogue arm remains non-reproducible; only the qwen arm can be re-run from artifacts"
+ ]
+}

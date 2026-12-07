@@ -1,0 +1,103 @@
+{
+ "model": "workbuddy dialogue model (12 isolated sub-agents, one item each)",
+ "date": "2026-12-08",
+ "items_answered": 12,
+ "items_registered": 12,
+ "parsed": [
+  {
+   "id": "P316-1",
+   "answer": [
+    0,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "P316-2",
+   "answer": [
+    0,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "P316-3",
+   "answer": [
+    1,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "P316-4",
+   "answer": [
+    1,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "P316-5",
+   "answer": [
+    0,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "P316-6",
+   "answer": [
+    0,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "P316-7",
+   "answer": [
+    1,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "P316-8",
+   "answer": [
+    1,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "P316-9",
+   "answer": [
+    0,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "P316-10",
+   "answer": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "P316-11",
+   "answer": [
+    1,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "P316-12",
+   "answer": [
+    1,
+    6,
+    11
+   ]
+  }
+ ]
+}
