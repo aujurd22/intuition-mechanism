@@ -235,6 +235,12 @@ explanation rather than a restatement.
    2-elementary locus (all ten rows measured, mechanism understood),
    and a CONJECTURE globally (no counterexample known or expected
    anywhere; the chain says why the mechanism should persist).
+   RANGE UPDATE (2026-12-08): P157's residual census records the distance
+   to the nearest integer for EVERY d in [1,5000] and reports exactly 6
+   exact hits, so the exhaustive range is [1,5000], not [1,300]; the
+   claim above is unchanged, only its stated range. Artifact:
+   experiments/p157_heegner_scan.json (stores the 6 hits and 9 near-integer
+   rows, not all 5000 residuals — re-run the script to re-check negatives).
 
 3. OPEN CORE:  a uniform rule for the support coordinate
    s_d ∈ {6, 10, 21, 13, 34} (and for the single/multi split

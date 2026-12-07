@@ -713,6 +713,9 @@ To give any of these pre-registered status, add its row to the section-1 table
 with the prediction that was actually fixed before the run — not the one that
 the result made obvious afterwards.
 
+A searchable index — ID → commit → primary artifacts, plus what may and may not
+be cited — is in **`docs/UNREGISTERED_WORK.md`**.
+
 ### 8.2 P281–P288 verification records (resolved 2026-12-07)
 
 `verify_verdict.py` only inspected rows that ship a root-level

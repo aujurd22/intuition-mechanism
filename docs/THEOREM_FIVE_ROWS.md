@@ -2,6 +2,20 @@
 
 Status: 2026-09-29 17:45; SCOPE BANNER added 2026-09-30 (P135).
 
+> **SCOPE NOTE (added 2026-12-08, body unchanged):** this document is the P80
+> result and covers **five rows, d ∈ {3,5,7,13,17} — it does NOT include d = 1**.
+> The P121 integer census (2026-09-30) folded d = 1 in, so the current official
+> statement is **six rows {1,3,5,7,13,17}** with 1/x6 = 8,12,20,32,104,200; cite
+> the SCOPE section of `docs/DEEP_STRUCTURES.md` and the README for that. The
+> algebra below (R_d, the closed forms, the Weber values) **does not cover the
+> d = 1 row** — do not quote this page's "five rows" as a current result.
+> Note also that "five rows" elsewhere in `docs/` usually means something
+> different again: the *rational λ* rows of CWZ Table 1 (CONDITION_LAW,
+> MATH_NOTE, RATIONALITY_LEMMA), which is a correct term, not a stale one.
+> Finally, the [1,300] in the banner below is P121's range; P157's residual
+> census extended the exhaustive check to **[1,5000]** (still exactly 6 exact
+> hits, `experiments/p157_heegner_scan.json`).
+
 > SCOPE: "exactly" below is CENSUS-CONDITIONAL — exhaustively
 > verified for all d in [1, 300] (P121), theorem-shaped on the
 > 2-elementary locus (all ten rows measured), CONJECTURAL globally.
