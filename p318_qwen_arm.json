@@ -1,0 +1,150 @@
+{
+ "model": "qwen2.5-7b-instruct-q4_k_m via llama.cpp b10516 -ngl 99",
+ "answers": {
+  "P318-C1": [
+   0,
+   3
+  ],
+  "P318-C2": [
+   0,
+   3,
+   6
+  ],
+  "P318-C3": [
+   0,
+   3
+  ],
+  "P318-C4": [
+   0,
+   3,
+   6
+  ]
+ },
+ "raw": {
+  "P318-C1": "[0, 3]",
+  "P318-C2": "[0, 3, 6]",
+  "P318-C3": "[0, 3]",
+  "P318-C4": "[0, 3, 6]"
+ },
+ "score": {
+  "rows": [
+   {
+    "stated": [
+     0,
+     3
+    ],
+    "consistent": true,
+    "is_full_class": false,
+    "contains_truncation": false,
+    "is_truncation": false,
+    "overshoot_members": [],
+    "size": 2,
+    "id": "P318-C1",
+    "cell": "C1",
+    "class_size": 4,
+    "full_class": [
+     0,
+     3,
+     6,
+     9
+    ],
+    "truncation": [
+     0,
+     3,
+     6
+    ]
+   },
+   {
+    "stated": [
+     0,
+     3,
+     6
+    ],
+    "consistent": true,
+    "is_full_class": false,
+    "contains_truncation": true,
+    "is_truncation": true,
+    "overshoot_members": [],
+    "size": 3,
+    "id": "P318-C2",
+    "cell": "C2",
+    "class_size": 4,
+    "full_class": [
+     0,
+     3,
+     6,
+     9
+    ],
+    "truncation": [
+     0,
+     3,
+     6
+    ]
+   },
+   {
+    "stated": [
+     0,
+     3
+    ],
+    "consistent": true,
+    "is_full_class": false,
+    "contains_truncation": false,
+    "is_truncation": false,
+    "overshoot_members": [],
+    "size": 2,
+    "id": "P318-C3",
+    "cell": "C3",
+    "class_size": 5,
+    "full_class": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "truncation": [
+     0,
+     3,
+     6
+    ]
+   },
+   {
+    "stated": [
+     0,
+     3,
+     6
+    ],
+    "consistent": true,
+    "is_full_class": false,
+    "contains_truncation": true,
+    "is_truncation": true,
+    "overshoot_members": [],
+    "size": 3,
+    "id": "P318-C4",
+    "cell": "C4",
+    "class_size": 5,
+    "full_class": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "truncation": [
+     0,
+     3,
+     6
+    ]
+   }
+  ],
+  "n_full_class": 0,
+  "n_contains_truncation": 2,
+  "n_consistent": 4,
+  "sizes": {
+   "C1": 2,
+   "C2": 3,
+   "C3": 2,
+   "C4": 3
+  }
+ }
+}

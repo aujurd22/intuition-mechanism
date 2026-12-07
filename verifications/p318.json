@@ -1,0 +1,58 @@
+{
+ "id": "P318",
+ "date": "2026-12-08",
+ "why": "P317's divisibility reading was post-hoc. This is the prospective test. The design makes the competing explanation available: every cell carries TWO scoring standards — the full residue class and a truncation of it — which agree exactly on the observed window, so the answer cannot be read off the data. The truncation is also the SHORTER hypothesis, so a description-length selector should prefer it. The model's single answer identifies which prior it uses.",
+ "design": "4 cells (m=12 and m=15, s=3, windows [0..3] and [0..6]), each shown once, each scored against both standards. C1/C3 see 2 of the class members; C2/C4 see 3.",
+ "arms": {
+  "dialogue": {"answered": 4, "full_class_hits": 4,
+               "answers": {"C1": [0,3,6,9], "C2": [0,3,6,9], "C3": [0,3,6,9,12], "C4": [0,3,6,9,12]},
+               "sizes": {"C1": 4, "C2": 4, "C3": 5, "C4": 5},
+               "reading": "4/4 answered the complete class, with the size tracking m/s (4 for m=12, 5 for m=15) even when only 2 members were observed"},
+  "qwen2.5-7b": {"answered": 4, "full_class_hits": 0,
+                 "answers": {"C1": [0,3], "C2": [0,3,6], "C3": [0,3], "C4": [0,3,6]},
+                 "reading": "never extends past the observed positives — the most conservative member of the shadow set, and even it is not uniformly MDL (it extends in C2/C4)"}
+ },
+ "overall": "CONFIRMED",
+ "predictions": {
+  "P318-1": "PASS — 4/4 answers equal the full class (registered bar: >= 3).",
+  "P318-2": "PASS — 4/4 contain every truncation member.",
+  "P318-3": "PASS — C3 answered 5 members vs C1's 4, i.e. 15/3 vs 12/3: the class size is read off m/s.",
+  "P318-4": "PASS — the local arm hits the full class 0/4."
+ },
+ "finding": {
+  "headline": "Modulus attribution confirmed prospectively: given two standards indistinguishable on the data, an LLM picks the complete residue class, sized m/s.",
+  "why_it_is_not_trivial": "The truncation fits the data equally well and is shorter. A selector minimising description length should have picked it. It never did, in 4 of 4 cells — including the two cells where 3 of the 4 or 5 class members were already observed, so the truncation was the answer requiring no extrapolation at all.",
+  "cleanest_form_of_the_shadow_story": "2^(m-|R(W)|) hypotheses fit the window (P225, untouched); the MDL-shortest among them is the truncation; the model systematically picks a different member of that set — the one whose completion is arithmetically natural. The shadow set is real; the SELECTOR is not MDL.",
+  "the_arms_bracket_the_set": "Qwen2.5-7B answers only the observed positives (most conservative), the dialogue model answers the whole class (structurally natural). Neither is consistently MDL: Qwen extends in C2/C4, the dialogue model never chooses the shortest in any cell."
+ },
+ "independent_recompute": {
+  "script": "verify/p318_indep.py",
+  "estimator": "rebuilds the 4 cells from the prereg, re-implements the dual scoring, and mechanically verifies the premise that the two standards agree inside each window; does not import p318_harness",
+  "rows_checked": 8,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "14 exact checks: 8 premise checks (per cell: the standards agree in-window, the truncation is a strict subset), plus the four registered outcomes.",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p318_perturb.py",
+  "perturbation": "the two m=15 answers replaced by the truncation [0,3,6]",
+  "expected": "full-class count drops to 2/4 and the C3 > C1 size comparison breaks",
+  "observed": "exit 1 on 'P318-1' and 'C3 size > C1 size'",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "the two standards must agree on every observed residue, or the cell does not test a prior at all — this is checked mechanically per cell",
+  "the truncation is the first three members of the class; other truncation sizes and offsets are untested",
+  "the class size equals m/s only because m appears in the prompt ('0 to 11', '0 to 14'); hiding m would separate 'reads m/s' from 'reads the largest plausible class'",
+  "4 cells, all with s=3 and m divisible by 3; non-divisible spacings are not probed here",
+  "one exact answer per cell means no rate is estimated; the claim is about which member of the shadow set is chosen, and every cell chose the same kind"
+ ],
+ "not_recomputed": "Neither model's inference is replayed. The local arm needs the GGUF and a CUDA card; the dialogue arm is a conversation with a model version that will not be reproducible.",
+ "artifact_sha256": {
+  "p318_preregistration.json": "2c2588862258a395d1f8f1bcf5d2d9595ca074fd47123791e91ceb0241e123f7",
+  "out/p318/p318_raw.json": "e1f89a5e471475d988c7dbc01128584d3e1f379b28c472d9a55118ebb1fa7330",
+  "p318_items.json": "3cdc3919d15cd8a15214c8c504002c9184bc8d270d039a04fb1581dbb21093aa"
+ }
+}

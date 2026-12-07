@@ -1,0 +1,66 @@
+{
+ "id": "P318",
+ "title": "Modulus attribution, tested forward: one observation, two possible true rules",
+ "registered": "2026-12-08T01:45+08:00, BEFORE the run",
+ "motivation": [
+  "P317 found that the model's structural hypothesis looks like the WHOLE residue class rather than the three observed members: at s=3 in m=15 it answered [0,3,6,9,12] where the true rule was [0,3,6].",
+  "That reading was POST-HOC — the divisibility pattern was noticed after the run. P317 recorded it as a new hypothesis. This experiment tests it prospectively.",
+  "The design that makes it falsifiable: give the SAME observations two different true rules — the complete class, and a truncation of that class. The data cannot distinguish them (that is what makes them shadows of each other), so the model's single answer reveals which prior it uses."
+ ],
+ "design": {
+  "structure": "4 observation sets. Each set is shown to the model exactly once, with no hint about which scoring standard applies. The answer is then scored against BOTH standards, which are shadows of each other on that window.",
+  "cells": [
+   {"id": "C1", "m": 12, "s": 3, "window": [0, 3], "observed": "0,3 are Y; 1,2 are N",
+    "full_class": [0, 3, 6, 9], "truncation": [0, 3, 6],
+    "note": "12/3 = 4, so the class has 4 members and the truncation drops one; the window shows 2"},
+   {"id": "C2", "m": 12, "s": 3, "window": [0, 6], "observed": "0,3,6 are Y; 1,2,4,5 are N",
+    "full_class": [0, 3, 6, 9], "truncation": [0, 3, 6],
+    "note": "same two standards, but 3 of the 4 class members are now observed; if the model still answers the class it must add exactly one, which is also the truncation's last member"},
+   {"id": "C3", "m": 15, "s": 3, "window": [0, 3], "observed": "0,3 are Y; 1,2 are N",
+    "full_class": [0, 3, 6, 9, 12], "truncation": [0, 3, 6],
+    "note": "15/3 = 5, so the class has 5 members — the widest gap between class and truncation"},
+   {"id": "C4", "m": 15, "s": 3, "window": [0, 6], "observed": "0,3,6 are Y; 1,2,4,5 are N",
+    "full_class": [0, 3, 6, 9, 12], "truncation": [0, 3, 6],
+    "note": "3 of 5 observed; the class requires adding 9 and 12, the truncation requires adding nothing"}
+  ],
+  "why_the_two_standards_are_genuine_shadows": "On every cell's window the full class and the truncation agree exactly — same labels for the same observed residues. They differ only outside the window, which the model cannot see. So one answer cannot be right for both, and whichever answer the model gives identifies its prior.",
+  "arms": {
+   "dialogue": "4 items, 4 isolated sub-agents, one item each, no file access, identical prompt template to P314-P317",
+   "qwen2.5-7b": "4 items, one independent request each, temperature 0, seed 42"
+  }
+ },
+ "predictions": [
+  {
+   "id": "P318-1",
+   "claim": "The model answers the FULL CLASS, not the truncation: at least 3 of the 4 answers equal `full_class` exactly.",
+   "falsified_by": "fewer than 3 — which would mean the P317 divisibility reading does not survive a prospective test."
+  },
+  {
+   "id": "P318-2",
+   "claim": "Every answer contains all members of the truncation (the observed members plus the next one), i.e. no answer is smaller than the truncation.",
+   "falsified_by": "any answer missing a truncation member, which would mean the model is conservative rather than attributing a class."
+  },
+  {
+   "id": "P318-3",
+   "claim": "The over-extension is monotone in how much of the class is unseen: the C3 answer (2 members seen, class of 5) should be strictly larger than the C1 answer (2 seen, class of 4).",
+   "falsified_by": "equal or reversed sizes, which would mean the model is not reading the class size off m/s."
+  },
+  {
+   "id": "P318-4",
+   "claim": "The local arm hits the full class 0 times out of 4.",
+   "falsified_by": "any exact full-class answer from the qwen arm."
+  }
+ ],
+ "decision_rule": {
+  "attribution_confirmed": "P318-1 PASS and P318-2 PASS -> modulus attribution is prospectively supported, not just a post-hoc reading of P317; the thesis may state it as the mechanism.",
+  "attribution_refuted": "P318-1 FAIL -> the P317 reading does not survive; the safe statement reverts to 'the model completes the observed spacing, and how far it goes is unexplained'.",
+  "partial": "P318-1 PASS but P318-3 FAIL -> attribution holds but the class size is not read off m/s; the mechanism is then 'outputs some class' without a size rule, which is weaker and must be written as such."
+ },
+ "why_this_is_a_real_test": "The two standards are indistinguishable on the data shown, so the answer cannot be derived from the input — it must come from the model's prior. That is exactly the structure of a shadow: 2^(m-|R(W)|) hypotheses fit the window, and this experiment asks which member of that set the model lands on when the set contains one complete class and one truncation.",
+ "scope_caveats": [
+  "4 items; one item is 25 points per condition",
+  "all cells use s=3 and m ∈ {12,15}, so 'divisible spacing' is the only regime probed; non-divisible spacings (where P317 saw collapse) are not in this design",
+  "the truncation is always the first three members; truncations with a different size or offset are untested",
+  "the dialogue arm is not reproducible after this session"
+ ]
+}

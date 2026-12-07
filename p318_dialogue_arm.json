@@ -1,0 +1,46 @@
+{
+ "model": "workbuddy dialogue model (4 isolated sub-agents, one cell each)",
+ "date": "2026-12-08",
+ "items_answered": 4,
+ "note": "each cell shown once; scored against both standards",
+ "parsed": [
+  {
+   "id": "C1",
+   "answer": [
+    0,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "C2",
+   "answer": [
+    0,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "C3",
+   "answer": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ]
+  },
+  {
+   "id": "C4",
+   "answer": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ]
+  }
+ ]
+}

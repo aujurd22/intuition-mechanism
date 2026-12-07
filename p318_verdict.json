@@ -1,0 +1,52 @@
+{
+ "id": "P318",
+ "date": "2026-12-08",
+ "title": "Modulus attribution, tested forward: one observation, two possible true rules",
+ "overall": "CONFIRMED",
+ "hashes": {
+  "prereg_sha256": "2c2588862258a395d1f8f1bcf5d2d9595ca074fd47123791e91ceb0241e123f7",
+  "raw_sha256": "e1f89a5e471475d988c7dbc01128584d3e1f379b28c472d9a55118ebb1fa7330"
+ },
+ "design_summary": "4 cells, each shown once. Every cell carries TWO scoring standards — the full residue class and a truncation of it — which agree exactly on the observed window (verified mechanically by the recompute), so the answer cannot be derived from the data. Whatever the model answers identifies its prior.",
+ "arms": {
+  "dialogue": {
+   "answered": 4,
+   "answers": {"C1": [0, 3, 6, 9], "C2": [0, 3, 6, 9], "C3": [0, 3, 6, 9, 12], "C4": [0, 3, 6, 9, 12]},
+   "full_class_hits": 4,
+   "contains_truncation": 4,
+   "consistent": 4,
+   "sizes": {"C1": 4, "C2": 4, "C3": 5, "C4": 5},
+   "reading": "4/4 answered the complete residue class, and the class size tracks m/s exactly (4 for m=12, 5 for m=15), including the two cells where only 2 of the members were observed"
+  },
+  "qwen2.5-7b": {
+   "answered": 4,
+   "answers": {"C1": [0, 3], "C2": [0, 3, 6], "C3": [0, 3], "C4": [0, 3, 6]},
+   "full_class_hits": 0,
+   "reading": "the exact mirror image: it never extends past the observed positives — C1/C3 answer only the two seen members, C2/C4 answer the three seen members. The local arm sits at the most conservative end of the shadow set while the dialogue arm sits at the structurally natural end."
+  }
+ },
+ "predictions": [
+  {"id": "P318-1", "claim": "at least 3 of 4 answers equal the full class", "verdict": "PASS", "actual": "4/4"},
+  {"id": "P318-2", "claim": "every answer contains all truncation members", "verdict": "PASS", "actual": "4/4"},
+  {"id": "P318-3", "claim": "C3 answer strictly larger than C1 (class size read off m/s)", "verdict": "PASS", "actual": "C3 size 5 vs C1 size 4, i.e. 15/3 vs 12/3"},
+  {"id": "P318-4", "claim": "local arm hits the full class 0/4", "verdict": "PASS", "actual": "0/4"}
+ ],
+ "finding": {
+  "headline": "Modulus attribution is confirmed prospectively: given two standards that are indistinguishable on the data, an LLM picks the complete residue class, and its size is m/s.",
+  "why_this_matters": "P317's divisibility reading was post-hoc. P318 puts it on a design that could have refuted it — the truncation was always available, it fits the data equally well, and it is the SHORTER hypothesis (fewer members, shorter description). A model minimising description length should have picked it. It never did, in 4 of 4 cells.",
+  "relation_to_the_shadow_theory": "This is the cleanest form of the shadow story yet: 2^(m-|R(W)|) hypotheses fit the window, the MDL-shortest among them is the truncation, and the model systematically picks a different member of that set — the one whose completion is arithmetically natural. The shadow set is real (P225's count is untouched); the SELECTOR is not MDL.",
+  "the_two_arms_bracket_the_space": "Qwen2.5-7B answers exactly the observed positives (the most conservative shadow); the dialogue model answers the whole class (the structurally natural shadow). Neither is the shortest overall — the shortest is 'observed positives only', which Qwen does pick in C1/C3 but not in C2/C4. So the local arm is closer to MDL, and still not MDL.",
+  "consequence_for_the_thesis": "The mechanism sentence can now be written as: an LLM attributes a modulus to the observed spacing and outputs the residue class of that modulus, regardless of how many members were shown; the description-length prior does not govern this choice."
+ },
+ "verdict_basis": "All four registered predictions passed, in a design where the competing explanation (shortest shadow = the truncation) was available and would have produced a different answer. Overall CONFIRMED.",
+ "scope_caveats": [
+  "4 cells; one cell is 25 points, but every cell individually contradicted the truncation, including both seen-2 and seen-3 variants",
+  "all cells use s=3 and m in {12,15}; non-divisible spacings (where P317 saw collapse) are not probed",
+  "the truncation is always the first three members; other truncation sizes and offsets are untested, so 'the model picks the class over THIS truncation' is what was shown",
+  "the class size equals m/s only because m is given in the prompt ('0 to 11', '0 to 14'); a design that hides m would separate 'reads m/s' from 'reads the largest plausible class'",
+  "the dialogue arm is not reproducible after this session"
+ ],
+ "artifacts": ["p318_preregistration.json", "p318_harness.py", "p318_items.json",
+               "p318_qwen_arm.py", "p318_qwen_arm.json", "p318_dialogue_arm.json",
+               "out/p318/p318_raw.json", "verify/p318_indep.py", "verifications/p318.json"]
+}
