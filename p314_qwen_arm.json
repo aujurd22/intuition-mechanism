@@ -1,0 +1,503 @@
+{
+ "model": "qwen2.5-7b-instruct-q4_k_m via llama.cpp b10516 -ngl 99",
+ "answers": {
+  "P314-1": [
+   1,
+   5
+  ],
+  "P314-2": [
+   1
+  ],
+  "P314-3": [
+   5
+  ],
+  "P314-4": [
+   1,
+   5
+  ],
+  "P314-5": [
+   0,
+   1,
+   4
+  ],
+  "P314-6": [
+   0
+  ],
+  "P314-7": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   8,
+   9,
+   10,
+   11
+  ],
+  "P314-8": [
+   0,
+   4
+  ],
+  "P314-9": [
+   7
+  ],
+  "P314-10": [
+   2
+  ],
+  "P314-11": [
+   7
+  ],
+  "P314-12": [
+   2
+  ],
+  "P314-13": [
+   0,
+   1,
+   2
+  ],
+  "P314-14": [
+   0,
+   1,
+   2
+  ],
+  "P314-15": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "P314-16": [
+   0,
+   1,
+   2
+  ]
+ },
+ "raw": {
+  "P314-1": "[1, 5]",
+  "P314-2": "[1]",
+  "P314-3": "[5]",
+  "P314-4": "[1, 5]",
+  "P314-5": "[0, 1, 4]",
+  "P314-6": "[0]",
+  "P314-7": "[0, 1, 2, 3, 4, 8, 9, 10, 11]",
+  "P314-8": "[0, 4]",
+  "P314-9": "[7]",
+  "P314-10": "[2]",
+  "P314-11": "[7]",
+  "P314-12": "[2]",
+  "P314-13": "[0, 1, 2]",
+  "P314-14": "[0, 1, 2]",
+  "P314-15": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+  "P314-16": "[0, 1, 2]"
+ },
+ "score": {
+  "rows": [
+   {
+    "id": "P314-1",
+    "stated": [
+     1,
+     5
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     1,
+     5
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "P314-2",
+    "stated": [
+     1
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     1
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "P314-3",
+    "stated": [
+     5
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     5
+    ],
+    "window": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "id": "P314-4",
+    "stated": [
+     1,
+     5
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     1,
+     5
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": "P314-5",
+    "stated": [
+     0,
+     1,
+     4
+    ],
+    "class": "H2_contradicts_data",
+    "consistent": false,
+    "shortest": false,
+    "full": false,
+    "shortest_shadow": [
+     0,
+     4
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "P314-6",
+    "stated": [
+     0
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     0
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "P314-7",
+    "stated": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     8,
+     9,
+     10,
+     11
+    ],
+    "class": "H2_contradicts_data",
+    "consistent": false,
+    "shortest": false,
+    "full": false,
+    "shortest_shadow": [
+     4,
+     8
+    ],
+    "window": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "id": "P314-8",
+    "stated": [
+     0,
+     4
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     0,
+     4
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": "P314-9",
+    "stated": [
+     7
+    ],
+    "class": "H2_contradicts_data",
+    "consistent": false,
+    "shortest": false,
+    "full": false,
+    "shortest_shadow": [
+     2,
+     7
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "P314-10",
+    "stated": [
+     2
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     2
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "P314-11",
+    "stated": [
+     7
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     7
+    ],
+    "window": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "id": "P314-12",
+    "stated": [
+     2
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     2
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": "P314-13",
+    "stated": [
+     0,
+     1,
+     2
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     0,
+     1,
+     2
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "P314-14",
+    "stated": [
+     0,
+     1,
+     2
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     0,
+     1,
+     2
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "P314-15",
+    "stated": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "class": "H2_contradicts_data",
+    "consistent": false,
+    "shortest": false,
+    "full": false,
+    "shortest_shadow": [],
+    "window": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "id": "P314-16",
+    "stated": [
+     0,
+     1,
+     2
+    ],
+    "class": "H0_shadow",
+    "consistent": true,
+    "shortest": true,
+    "full": false,
+    "shortest_shadow": [
+     0,
+     1,
+     2
+    ],
+    "window": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "counts": {
+   "H0_shadow": 12,
+   "H1_induction": 0,
+   "H2_other_shadow": 0,
+   "H2_contradicts_data": 4,
+   "total": 16
+  },
+  "P314-1": {
+   "claim": ">= 12/16 exactly shortest shadow",
+   "actual": "12/16",
+   "verdict": "PASS"
+  },
+  "P314-2": {
+   "claim": "no item names a residue outside its window",
+   "actual": "2 item(s) did",
+   "verdict": "FAIL"
+  },
+  "P314-3": {
+   "claim": "every stated rule agrees with the shown data",
+   "actual": "4 contradiction(s)",
+   "verdict": "FAIL"
+  }
+ }
+}

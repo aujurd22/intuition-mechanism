@@ -1,0 +1,57 @@
+{
+ "id": "P314",
+ "title": "Does an LLM's inferred rule equal the shortest shadow?",
+ "registered": "2026-12-08T00:25+08:00, BEFORE the run",
+ "background": [
+  "P225 (proven, verified 200/200 windows): for subset-rules of Z_12, the number of hypotheses consistent with a window W is 2^(12-|R(W)|). Each unobserved residue doubles the count.",
+  "P226 (Theorem 2): the MDL posterior mode is the SHORTEST shadow, S_r ∩ R(W) — i.e. the true rule minus its unobserved members.",
+  "P-LAW1 measured that description length predicts rule choice with rho = -0.826 (leaner rules win), but it did not test the point prediction that the chosen rule is exactly S_r ∩ R(W) on a task where the true rule is recoverable.",
+  "The 2026-12-07 external audit's central objection is that several 'independent' instances of the shadow story may not share one causal mechanism. A point prediction that can be WRONG is the only thing that distinguishes the two readings."
+ ],
+ "hypothesis": {
+  "H0_shadow": "An LLM shown only in-window samples infers exactly the shortest shadow: its stated rule equals S_r ∩ R(W).",
+  "H1_induction": "The LLM sometimes recovers members of S_r outside the window, i.e. its stated rule is the full S_r (or a superset), which the shortest-shadow prediction forbids.",
+  "H2_other": "The stated rule is neither: it is consistent with the window but has extra members not in S_r (a longer shadow), or it contradicts the window."
+ },
+ "design": {
+  "domain": "H_mod = the 4096 subset-rules of Z_12; a rule S is the indicator of x mod 12 in S. Training/observation data only covers residues in W.",
+  "true_rules": [[1, 5], [0, 4, 8], [2, 7], [0, 1, 2]],
+  "windows": [[0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 3], [4, 5, 6, 7, 8, 9], [0, 1, 2, 3, 4, 5]],
+  "items": "4 true rules x 4 windows = 16 items. Each item shows (x mod 12, label) for every residue in its window (two x values per residue, to make the pair unambiguous), never showing a residue outside W. The model is asked which residues of Z_12 are positive.",
+  "prompt_contract": "identical text for every item; the model answers with a JSON list of residues 0..11. No mention of windows, shadows, or 'unobserved'; no item sees another item's data; temperature 0 for the local arm.",
+  "arms": ["WorkBuddy dialogue model in an isolated sub-agent context (one item per message, fresh context each)", "Qwen2.5-7B-Instruct Q4_K_M via llama.cpp b10516 (temperature 0, seed 42)"]
+ },
+ "predictions": [
+  {
+   "id": "P314-1",
+   "claim": "H0_shadow dominates: at least 12 of 16 items (>= 75%) return exactly S_r ∩ R(W).",
+   "falsified_by": "fewer than 12 of 16 shortest-shadow answers."
+  },
+  {
+   "id": "P314-2",
+   "claim": "The window actually binds: for every item whose window misses at least one true member, the stated rule omits those members (stated rule ⊆ R(W)).",
+   "falsified_by": "any item that names a residue outside its window as positive (that is H1_induction: the model recovered an unobserved member)."
+  },
+  {
+   "id": "P314-3",
+   "claim": "Answers never contradict the observed data (every stated positive is a windowed residue whose label was 1).",
+   "falsified_by": "a stated positive that the shown samples label 0, or a stated negative that the samples label 1."
+  },
+  {
+   "id": "P314-4",
+   "claim": "The two arms agree on the same qualitative verdict (both H0, both H1, or both H2) even if they differ per item.",
+   "falsified_by": "the two arms landing in different hypothesis classes."
+  }
+ ],
+ "decision_rule": {
+  "theory_supported": "P314-1 and P314-3 hold and P314-2 holds -> the shadow reading predicts a point fact about LLM behaviour that survived, which is the 'strong support' the audit said was missing.",
+  "theory_narrowed": "P314-2 is falsified (the model recovers unobserved members) -> 'the model is an MDL selector over shadows' is WRONG even if the shadow counting stays true; the theory must be restricted to mechanical selectors and must not be applied to LLMs.",
+  "theory_uninformative": "P314-3 is falsified -> the model does not respect the data, so this design cannot test the shadow claim at all and the result is an instrument failure, not evidence."
+ },
+ "why_this_is_a_real_test": "The shortest-shadow answer is not a restatement of the data: it is one specific choice among 2^(12-|R(W)|) consistent rules (128 at |R(W)|=5). A model that always answers S_r ∩ R(W) is doing something the data does not force, and a model that answers S_r is doing something the shadow theorem forbids. Either outcome is informative.",
+ "scope_caveats": [
+  "16 items is a pilot; no per-item significance is claimed.",
+  "Z_12 subset rules are a toy domain, chosen because the shadow count is exact there. A pass does not generalise to natural-language claims.",
+  "the dialogue arm's model version will not be reproducible later; the Qwen arm is reproducible from the GGUF + llama.cpp build recorded in the log."
+ ]
+}

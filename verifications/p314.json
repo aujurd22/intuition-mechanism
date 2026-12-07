@@ -1,0 +1,57 @@
+{
+ "id": "P314",
+ "date": "2026-12-08",
+ "why": "The 2026-12-07 external audit's sharpest objection was that several 'independent' instances of the shadow story may not share one mechanism. A point prediction that can be WRONG is the only thing that separates the two readings. P226 already fixes such a prediction (MDL posterior mode = the shortest shadow S_r ∩ R(W)), so the test is whether an LLM behaves like that selector.",
+ "design": "Z_12 subset rules; 4 true rules x 4 windows = 16 items. Each item shows (x, label) for every residue in its window only, two x per residue, and asks which residues 0..11 are positive. Answers are classified as H0 (exactly the shortest shadow), H1 (recovered a TRUE member that was outside the window), H2_other (a longer/wrong shadow), or H2_contradicts_data.",
+ "arms": {
+  "qwen2.5-7b": {
+   "items": 16,
+   "config": "llama.cpp b10516, -ngl 99, temperature 0, seed 42, one independent request per item",
+   "counts": {"H0_shadow": 12, "H1_induction": 0, "H2_other_shadow": 0, "H2_contradicts_data": 4},
+   "verdict": "instrument failure for this task (P314-3 falsified): 4 answers contradict the data they were shown"
+  },
+  "dialogue": {
+   "items": 4,
+   "config": "four isolated sub-agents, one item each, no file access, identical prompt text",
+   "counts": {"H0_shadow": 1, "H1_induction": 2, "H2_other_shadow": 1, "H2_contradicts_data": 0},
+   "verdict": "theory narrowing: 2 of 4 recovered unobserved TRUE members (P314-2: named 5; P314-15: named 0,1,2 for a window with no positive example)"
+  }
+ },
+ "overall": "NARROWED",
+ "what_narrows": "P226 + P-LAW1 predict that a selector picks S_r ∩ R(W). The dialogue arm did that once in four items and recovered unobserved true members twice. 'The LLM is an MDL selector over shadows' is therefore false as a mechanism claim. What survives is the counting: P225's 2^(12-|R(W)|) describes the hypothesis space, and the model's answers always stayed inside it (0 contradictions on the dialogue arm) — inside the shadows, but not at the shortest one.",
+ "what_does_not_narrow": [
+  "P225's shadow count is a theorem about the hypothesis space and is untouched by this result",
+  "P-LAW1's description-length correlation (rho = -0.826) is untouched; it measured a preference among rules, not the identity 'chosen rule = shortest shadow'",
+  "the engine-side instance (P231, optimizer symmetry) is untouched; it is a different selector"
+ ],
+ "independent_recompute": {
+  "script": "verify/p314_indep.py",
+  "estimator": "rebuilds the 16 items from p314_preregistration.json and re-implements the four-way classifier; deliberately does not import p314_harness.classify or .score, because the item generator is the instrument under audit",
+  "rows_checked": 20,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "five exact checks: qwen P314-1 (>=12/16), qwen P314-3 (0 contradictions), qwen P314-2 (nothing out of window), dialogue H1 > 0, dialogue nothing out of window. Unanswered items are reported as not_answered, never scored as wrong.",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p314_perturb.py",
+  "perturbation": "both H1 items in the dialogue arm overwritten with their shortest shadows (P314-2 -> [1], P314-15 -> []), erasing the recovery",
+  "expected": "the recompute must report H1 = 0 and flip the registered verdict from theory_narrowed to 'no narrowing observed'",
+  "observed": "exit 1, '[FAIL] dialogue: at least one item recovers an unobserved true member (H1)', 'REGISTERED VERDICT: no narrowing observed'",
+  "note": "an earlier version of this test erased only P314-2 and the recompute correctly still reported H1 (via P314-15) — that behaviour is what forced the two-item perturbation",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "an item whose window misses a true member has a shortest shadow strictly smaller than the true rule; without that gap the item cannot distinguish H0 from H1 (P314-1 and P314-4 are such items and are not counted as discriminating)",
+  "H1 requires recovering a TRUE member outside the window; naming some other out-of-window residue is a wrong longer shadow, not induction",
+  "a rule that contradicts the shown labels is an instrument failure for that item, not evidence about shadows",
+  "the dialogue arm answered 4 of 16 items; no rate is estimated from it, only whether recovery occurs at all"
+ ],
+ "not_recomputed": "Neither model's inference is replayed. The Qwen arm needs the local GGUF plus a CUDA card; the dialogue arm is a conversation with a model version that will not be reproducible later. The stored answers are the record.",
+ "artifact_sha256": {
+  "p314_preregistration.json": "44888366f340a0f436ee09b702fe6207ff568e7728ee0b8914d1882da6307ea2",
+  "out/p314/p314_raw.json": "a8a46762d89bf8491cda4064c50e5ad405f528e800d6cce808c83ca776bb808a",
+  "p314_items.json": "b8d83ee37b9fc02046f88d6ce027764196ad12d53f01d916825ac4472f45ba0e"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "P314",
+ "date": "2026-12-08",
+ "title": "Does an LLM's inferred rule equal the shortest shadow?",
+ "overall": "NARROWED",
+ "prereg_sha256": "44888366f340a0f436ee09b702fe6207ff568e7728ee0b8914d1882da6307ea2",
+ "hashes": {
+  "prereg_sha256": "44888366f340a0f436ee09b702fe6207ff568e7728ee0b8914d1882da6307ea2",
+  "raw_sha256": "a8a46762d89bf8491cda4064c50e5ad405f528e800d6cce808c83ca776bb808a"
+ },
+ "arms": {
+  "qwen2.5-7b": "16/16 items, one independent request each, llama.cpp b10516 -ngl 99, temperature 0, seed 42",
+  "dialogue": "4/16 items (pilot subset covering all four true rules), four isolated sub-agents, one item each, no file access"
+ },
+ "predictions": [
+  {
+   "id": "P314-1",
+   "claim": "at least 12 of 16 items return exactly the shortest shadow S_r ∩ R(W)",
+   "arm": "qwen2.5-7b",
+   "verdict": "PASS",
+   "actual": "12/16 shortest shadow, 0 induction, 4 contradictions, 0 longer shadows",
+   "caveat": "exactly on the boundary; and the arm is not instrument-valid (see P314-3), so this PASS cannot be read as support for the shadow claim"
+  },
+  {
+   "id": "P314-2",
+   "claim": "no item names a residue outside its window",
+   "arm": "both",
+   "verdict": "FAIL",
+   "actual": "qwen named out-of-window residues on 2 items (P314-7, P314-15); dialogue on 3 of 4 (P314-2, P314-11, P314-15)"
+  },
+  {
+   "id": "P314-3",
+   "claim": "every stated rule agrees with the shown data",
+   "arm": "qwen2.5-7b",
+   "verdict": "FAIL",
+   "actual": "4 contradictions: P314-5 names 1 as positive while its labels say N; P314-7 names 9 positives for a window that has 2; P314-9 omits the positive 2; P314-15 answers all 12 positives for a window with none",
+   "consequence": "the local arm is an instrument failure for this task, not evidence about shadows"
+  },
+  {
+   "id": "P314-4",
+   "claim": "the two arms agree on the qualitative verdict",
+   "arm": "both",
+   "verdict": "FAIL",
+   "actual": "qwen = instrument failure (P314-3 false); dialogue = theory narrowing (2 items recovered unobserved true members, 0 contradictions)"
+  }
+ ],
+ "finding": {
+  "dialogue_h1_items": [
+   {"id": "P314-2", "stated": [1, 5, 9], "shortest_shadow": [1], "unobservable_true": [5],
+    "reading": "named the unobserved true member 5, plus a wrong 9 — a partial recovery, not a clean reconstruction"},
+   {"id": "P314-15", "stated": [0, 1, 2, 3, 10, 11], "shortest_shadow": [], "unobservable_true": [0, 1, 2],
+    "reading": "the window contains no positive example at all; the shortest shadow is the empty set, yet the model asserted six positives and got three of them right"}
+  ],
+  "why_this_narrows_the_theory": "P226 (MDL posterior mode = shortest shadow) plus P-LAW1 predicts that a selector picks S_r ∩ R(W). The dialogue arm did that only once in four items (P314-6) and recovered unobserved TRUE members twice. So 'the LLM is an MDL selector over shadows' is false as a mechanism claim, even though the shadow COUNTING (P225: 2^(12-|R(W)|)) remains a theorem about the hypothesis space.",
+  "what_stays_true": "The window still binds the hypothesis space: the model never produced a rule contradicting its data (0 contradictions on the dialogue arm), so its answers always lay inside the consistent set — inside the shadows, but not at the shortest one.",
+  "what_this_does_not_show": "It does not show the model reconstructs the true rule: P314-2 got 1 of its 2 unobserved members right while also adding a wrong one, and P314-15 got 3 of 3 but added three wrong ones. Recovery is partial and noisy."
+ },
+ "verdict_basis": "registered decision rule, theory_narrowed branch: P314-2 is falsified on the dialogue arm (out-of-window residues named, including true members), which forbids applying the MDL-shadow mechanism to LLM rule inference. The qwen arm's 12/16 cannot be used either way because P314-3 failed there.",
+ "scope_caveats": [
+  "16 items, 4 rules, 4 windows, Z_12 only; no significance test is claimed and none would be meaningful at this n",
+  "the dialogue arm answered 4 of 16 items — the pilot subset that covers all four rules, chosen to test whether recovery happens at all, not to estimate its rate",
+  "the qwen contradiction rate (4/16) may be a token-budget or prompt-format artifact; the prompt asked for a JSON array only and the model complied, so the failures are reasoning failures on data it was shown",
+  "nothing here speaks to natural-language claims or to the larger shadow corpus (P170-P184); it speaks to one point prediction"
+ ],
+ "artifacts": [
+  "p314_preregistration.json", "p314_harness.py", "p314_items.json",
+  "p314_qwen_arm.py", "p314_qwen_arm.json", "p314_dialogue_arm.json",
+  "out/p314/p314_raw.json", "verify/p314_indep.py", "verifications/p314.json"
+ ]
+}

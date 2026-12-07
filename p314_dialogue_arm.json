@@ -1,0 +1,41 @@
+{
+ "model": "workbuddy dialogue model (4 isolated sub-agents, one item each, no file access)",
+ "date": "2026-12-08",
+ "items_answered": 4,
+ "items_registered": 16,
+ "note": "pilot subset: 4 of 16 items, chosen to cover all four true rules; one item (P314-15) is a window with no positive example at all",
+ "parsed": [
+  {
+   "id": "P314-2",
+   "answer": [
+    1,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "P314-6",
+   "answer": [
+    0
+   ]
+  },
+  {
+   "id": "P314-11",
+   "answer": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "P314-15",
+   "answer": [
+    0,
+    1,
+    2,
+    3,
+    10,
+    11
+   ]
+  }
+ ]
+}
