@@ -19,3 +19,21 @@ jobs:
         run: python series_gen.py
       - name: 17-series gate (Ramanujan 1914 eq 28-44)
         run: python verify_17_v3.py
+
+  # The registry, provenance and verification gates were documented as "CI" and
+  # "enforced by registry_check.py, which fails on violation", but this workflow
+  # never ran them — the only enforcement was whoever remembered to run them by
+  # hand. They are standard-library only, so no extra install step is needed.
+  registry-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Registry CI (numeric recompute + ledger integrity)
+        run: python registry_check.py
+      - name: Provenance audit (cited artifacts exist and are non-empty)
+        run: python audit_provenance.py
+      - name: Verification gate (P278+ verdicts carry verification records)
+        run: python verify_verdict.py

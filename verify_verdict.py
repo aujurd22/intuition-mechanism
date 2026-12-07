@@ -18,6 +18,14 @@ Rows below CUTOFF_ID are grandfathered (listed, not enforced) — the discipline
 new and applying it retroactively would fail 200+ historical rows for reasons
 unrelated to their content.
 
+Reverse check (added 2026-12-07): the loop above only sees rows that SHIP a
+p<N>_verdict.json. Rows that state a verdict in prose without writing the
+machine-readable file were invisible to it — P281-P288 passed the gate while
+carrying neither a verdict file nor a verification record. Every row at/after
+CUTOFF_ID must now either ship both, or declare in-row
+`NO-VERIFICATION-APPLICABLE: <reason>` (design registrations and literature
+surveys have nothing to recompute).
+
 Run:  python verify_verdict.py          (CI mode; exit 1 on violation)
       python verify_verdict.py --list   (show which rows are enforced)
 """
@@ -91,11 +99,19 @@ def main():
         if not vc or not all(isinstance(v, str) and v.strip() for v in vc):
             failures.append(f"{pid}: validity_clauses empty")
         if "independent_recompute" in rec:
+            # P278-P280 measure pixels and use tolerance_px / observed_max_abs_px.
+            # Experiments that measure something else (a precision, a count, a
+            # probability) declare tolerance / observed_max_abs plus a "unit"
+            # field instead; the numeric comparison is identical.
             tol, obs = ir.get("tolerance_px"), ir.get("observed_max_abs_px")
+            unit = "px"
+            if tol is None and obs is None:
+                tol, obs = ir.get("tolerance"), ir.get("observed_max_abs")
+                unit = ir.get("unit", "units")
             if not (isinstance(tol, (int, float)) and isinstance(obs, (int, float))):
                 failures.append(f"{pid}: recompute tolerance/observed not numeric")
             elif obs > tol:
-                failures.append(f"{pid}: recompute error {obs} px exceeds tolerance {tol} px")
+                failures.append(f"{pid}: recompute error {obs} {unit} exceeds tolerance {tol} {unit}")
 
         # frozen hashes must still match
         verdict = json.load(open(verdicts[pid_num], encoding="utf-8"))
@@ -117,9 +133,39 @@ def main():
         elif overall and overall not in row_text:
             failures.append(f"{pid}: registry row does not mention overall verdict {overall!r}")
 
+    # --- reverse check -------------------------------------------------------
+    # The loop above only sees rows that SHIP a p<N>_verdict.json. A row that
+    # states a verdict in prose but never writes the machine-readable file is
+    # invisible to it, so the gate stayed green while P281-P288 carried none of
+    # the discipline. Every row at/after the cutoff must now either ship a
+    # verdict + verification record, or declare in-row why verification does not
+    # apply (design registrations and literature surveys have nothing to
+    # recompute). Declared, never silently resolved — same rule as the
+    # provenance audit's ARTIFACT-NOTE.
+    unverified = []
+    for pid, body in rows.items():
+        m = re.match(r"P(\d+)", pid)
+        if not m or int(m.group(1)) < CUTOFF_ID:
+            continue
+        if int(m.group(1)) in verdicts:
+            continue  # already enforced above
+        if os.path.exists(os.path.join(ROOT, "verifications", f"p{m.group(1)}.json")):
+            continue
+        if "NO-VERIFICATION-APPLICABLE" in body:
+            continue
+        unverified.append((int(m.group(1)), pid))
+    unverified.sort()
+    for num, pid in unverified:
+        failures.append(
+            f"{pid}: registry row at/after P{CUTOFF_ID} ships no verdict file and no "
+            f"verification record — add verifications/p{num}.json or mark the row "
+            f"NO-VERIFICATION-APPLICABLE: <reason>")
+
     if list_mode:
         print(f"enforced (ID >= P{CUTOFF_ID}): {', '.join(enforced) or 'none'}")
         print(f"grandfathered (ID <  P{CUTOFF_ID}): {len(grandfathered)} rows")
+        print(f"rows >= P{CUTOFF_ID} with no verdict and no verification: "
+              f"{', '.join(p for _, p in unverified) or 'none'}")
 
     for f in failures:
         print(f"[FAIL] {f}")
@@ -128,7 +174,8 @@ def main():
               f"(enforced rows: {', '.join(enforced) or 'none'})")
         sys.exit(1)
     print(f"VERIFICATION GATE: PASS — {len(enforced)} enforced row(s), "
-          f"{len(grandfathered)} grandfathered (ID < P{CUTOFF_ID})")
+          f"{len(grandfathered)} grandfathered (ID < P{CUTOFF_ID}), "
+          f"0 unverified rows at/after P{CUTOFF_ID}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,31 @@
+{
+ "id": "P283",
+ "date": "2026-12-07",
+ "why": "P283's verdict rests on the conversation model driving a live browser through a daemon, which no CI can replay. What can be recomputed is every countable claim about the recorded operator decisions. The row carried a wrong figure here too: it said '21 operator decisions recorded' while p282_distill.jsonl holds 68 records (13 compact + 55 screenshot), and it said 'all claims gate=1.0' for 13 decisions when only 6 of them carried claims at all. Both were corrected in the row on 2026-12-07.",
+ "independent_recompute": {
+  "script": "verify/p283_indep.py",
+  "estimator": "recounts records by mode, ok flag and gate_precision from p282_distill.jsonl; deliberately does not import p282_operator.py or p282_daemon.py",
+  "rows_checked": 68,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "This recompute is a set of exact count equalities, so the tolerance is 0 and the observed mismatch is 0. The seven checks cover total records, the compact/screenshot split, 13/13 compact ok, 6 claim-bearing compact decisions all at gate 1.0, 52 ok / 16 failed, and all 16 failures being screenshot mode.",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p283_perturb.py",
+  "perturbation": "one claim-bearing compact decision's gate_precision 1.0 -> 0.0 in a copy of p282_distill.jsonl",
+  "expected": "the recompute must reject the log: 'all 6 claim-bearing compact decisions gate=1.0' can no longer hold",
+  "observed": "exit 1, 'P283 INDEP: FAIL - [all 6 claim-bearing compact decisions gate=1.0]'",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "a decision with an empty claims list has no gate to run, so gate_precision null is not a gate failure",
+  "the 55 screenshot-mode records include the run's deliberate first failure and its recovery; they are not 55 independent trials",
+  "the operator was the conversation model itself, so 'the operator model is sufficient as the click LLM' is a statement about that model at that moment, not about a class of models"
+ ],
+ "not_recomputed": "The end-to-end completion of the four sub-goals is not replayable: it needs the conversation model online, a browser and the daemon file protocol. This record verifies the recorded decisions, not the run.",
+ "artifact_sha256": {
+  "p282_distill.jsonl": "ca2f8c31221f7e2e2a8580a3e07cd8d8c89b53b350ecefcf11d6fe3086bd2141"
+ }
+}

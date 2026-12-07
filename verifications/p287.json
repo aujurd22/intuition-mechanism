@@ -1,0 +1,31 @@
+{
+ "id": "P287",
+ "date": "2026-12-07",
+ "why": "P287's verdict is negative and architectural: screenshot+coordinate mode does not survive a real multi-page workflow, while compact state cleared the same workflow 13/13. The countable half of that claim is the per-mode failure rate, which is recomputable. The other half — that the screenshot failures fall into three named classes — is a human diagnosis of a live desktop run and has no mechanical criterion, so it is declared as not recomputed rather than presented as a measurement.",
+ "independent_recompute": {
+  "script": "verify/p287_indep.py",
+  "estimator": "recounts per-mode ok/failure from p282_distill.jsonl and compares the two failure rates; deliberately does not import p287_headtohead.py or p287_desktop_daemon.py",
+  "rows_checked": 68,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "compact 13/13 ok (0.0% failure) against screenshot 39/55 ok (29.1% failure); the verdict direction check requires compact's rate to be strictly lower, so relabelling records flips the verdict rather than just shifting a number.",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p287_perturb.py",
+  "perturbation": "three failing screenshot records relabelled as compact in a copy of p282_distill.jsonl",
+  "expected": "the verdict direction must flip and the recompute must reject the log",
+  "observed": "exit 1, 'P287 INDEP: FAIL - [compact cleared the workflow 13/13, screenshot mode has 55 records with 16 failures, screenshot failure rate 29.1%]'",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "the three failure classes (layout-shift mis-click, coordinate drift, cross-session tab steal) are a manual diagnosis of one live run; they are named findings, not measured categories",
+  "the compact arm's 13/13 comes from P283's run on the local test site, not from the same live-desktop session, so 'the same workflow' means the same four sub-goals, not the same session",
+  "one run on one desktop is a single observation of fragility, not a rate; the 29.1% figure is the failure share inside that run's 55 screenshot records"
+ ],
+ "not_recomputed": "The live desktop run itself (Edge focus steal, coordinate drift, keyboard-native select without focus) cannot be replayed: it needs a real desktop session and the conversation model as the click layer.",
+ "artifact_sha256": {
+  "p282_distill.jsonl": "ca2f8c31221f7e2e2a8580a3e07cd8d8c89b53b350ecefcf11d6fe3086bd2141"
+ }
+}

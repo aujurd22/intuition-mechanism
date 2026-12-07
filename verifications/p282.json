@@ -1,0 +1,32 @@
+{
+ "id": "P282",
+ "date": "2026-12-07",
+ "why": "P282 is the only FastUse row whose pipeline is fully mechanical (zero LLM, deterministic test site), so it is the one row in P281-P288 whose numbers can be recomputed from artifacts alone. It was also the row that carried a wrong prose figure: the registry said 'compact state 10-46 tokens/step' while the log's maximum is 61, and '20-50x token reduction' which does not follow from either bound. Both were corrected in the row on 2026-12-07.",
+ "independent_recompute": {
+  "script": "verify/p282_indep.py",
+  "estimator": "recomputes steps, gate mean precision, gate-precision vector, state-token sum/mean/range, latency vector and the all-ok flag from p282_mech.jsonl; deliberately does not import p282_fastuse.py or p282_mech.py",
+  "rows_checked": 13,
+  "tolerance": 0.0005,
+  "observed_max_abs": 0.0001538,
+  "unit": "gate precision",
+  "note": "p282_mech_final.json stores gate_mean_prec rounded to 3 decimals (0.846) while 11/13 = 0.846154, so the 1.5e-4 gap is the rounding granularity, not a disagreement. Everything else matches exactly, including the 13-element vectors.",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p282_perturb.py",
+  "perturbation": "step 5's gate_prec 1.0 -> 0.0 in a copy of p282_mech.jsonl",
+  "expected": "the recompute must reject the log: gate mean precision no longer 0.846 and the gate_precision vector no longer matches p282_mech_final.json",
+  "observed": "exit 1, 'P282 INDEP: FAIL - [gate mean precision 0.846, gate_mean_prec, gate_precisions]', max |diff| 7.677e-02 against a 5e-04 tolerance",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "a step with no claims has gate_prec 0.0 by construction (the claim was checked mid-sub-goal), so the 0.0 entries in the first two steps are not gate failures",
+  "the token-reduction multiple is computed against an estimated ~1100-token screenshot baseline, so it is an estimate, not a measurement; the measured quantity is the compact-state token count",
+  "the 13 steps are a scripted sequence on a deterministic local test site; they say nothing about unseen sites"
+ ],
+ "not_recomputed": "The claim-verification gate itself lives in p282_fastuse.py and needs a browser plus the local test site, so it is not re-run here; this record verifies the artifacts, not the live pipeline.",
+ "artifact_sha256": {
+  "p282_mech.jsonl": "5995a8f572ab93dc9bbad83183292881f806de5988040eb66222f7aab93f8cf4",
+  "p282_mech_final.json": "8f1124532bc6fe616aaa875d53c5c2da7da5ced6064ff844191f9ffc32eeb9aa"
+ }
+}

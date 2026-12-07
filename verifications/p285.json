@@ -1,0 +1,35 @@
+{
+ "id": "P285",
+ "date": "2026-12-07",
+ "why": "P285 shipped a product whose headline claim is that claims are checked mechanically. The row said '15-47 real browser actions per run; claims verified mechanically', which reads as a pass rate. The archived reports say otherwise: four runs of 6/7/15/60 steps, and in the 60-step run 37 of 60 claims were REFUTED and 1 of 8 sub-goals closed. The row now states those numbers. This record cross-checks the reports against the raw audit log so that neither side can be edited alone.",
+ "independent_recompute": {
+  "script": "verify/p285_indep.py",
+  "estimator": "cross-checks fastuse/p285_*.json against fastuse/fastuse_audit.jsonl (two independent sources); deliberately does not import fastuse/fastuse.py",
+  "rows_checked": 97,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "Eleven exact equalities: the four step counts, the main run's 60 steps / 1-of-8 sub-goals / 37 refuted / 60 verified, the audit log's 60 acted + 37 action-less records, and the three cross-source identities (report refuted == audit action-less, report verified == audit acted, refuted == number of 0.0 claim precisions).",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p285_perturb.py",
+  "perturbation": "three action-less (refuted) records removed from a copy of fastuse_audit.jsonl",
+  "expected": "the cross-source identity must break: the report still says 37 refuted while the log now has 34",
+  "observed": "exit 1, 'P285 INDEP: FAIL - [audit log has 37 action-less (refuted) records, report refuted count == audit action-less count]'",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "a claim refuted by the gate is the mechanism working; it is not an action failure, and 'actions_verified 60 / unverified 0' counts actions, not claims",
+  "sub-goal completion is decided by the executor model's own done judgment, which is the row's declared known gap; 1 of 8 is that gap measured, not a pipeline failure",
+  "the three diagnostic runs (6/7/15 steps) have 0 verified actions and exist to debug the planner, so they are not benchmark runs"
+ ],
+ "not_recomputed": "The planner and executor are a local 7B model plus a live browser, so no run is replayed here. This record verifies that the archived reports and the audit log still agree with each other.",
+ "artifact_sha256": {
+  "fastuse/fastuse_audit.jsonl": "d93d86565b475f8cc18a052e7d22f2398176d1e65d2d50dbf4afea6da7c2dd96",
+  "fastuse/p285_local_report.json": "9739da5ad41f366a7dbf4433bdb20652b35d8fba59371ac186db20e72cc9f3ff",
+  "fastuse/p285_diag.json": "6339e25aa22b8c226ed8c723304ec610c73f1214e6ac7adfa7eaed50a687f746",
+  "fastuse/p285_diag2.json": "4d3d27eca59a4bdf4444292df8b27406f0ae1eaa899e05bcf22b5e28a6f1d250",
+  "fastuse/p285_diag3.json": "f005b5c551ca6d2ed33bc151f56ddb529e1a4424ea5e3d5b9adb3dd6da092405"
+ }
+}

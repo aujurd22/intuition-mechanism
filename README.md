@@ -8,8 +8,14 @@
 
 **Insight Mechanism Reproduction Program** — a Mushroom-Body Program track.
 **Canonical research state: [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md)**
-(pre-registered experiment registry, rows P1–P288; every row carries a prediction, verdict and artifacts, and the **Registry integrity** section inside it declares the row count, the append-only ID rule and the historical ID collisions).  This README is the
-detailed entry point.
+(pre-registered experiment registry, rows P1–P288; the **Registry integrity**
+section inside it declares the row count, the append-only ID rule and the
+historical ID collisions).  Two gaps are declared in section 8 of that file
+rather than papered over: **P289–P312 are not registered at all** (25 commits
+whose predictions were never written down before the runs, so they carry no
+pre-registered status), and **P281–P288 carry no verification record** (the
+gate that was supposed to enforce this could not see them until 2026-12-07).
+This README is the detailed entry point.
 
 > Central question: can Ramanujan-style formula discovery be reduced to a
 > mechanical pipeline?  Which steps are the "inspiration", and can they be
@@ -167,23 +173,30 @@ and a scale.
 
 ## 1. The mathematics line: the six-row rationality theorem
 
-**Statement (exhaustively verified for d ∈ [1,300]).**
+**Statement (exhaustively verified for d ∈ [1,5000]).**
 Let tau0 = i*sqrt(d/6) and x6 = W6/z6 (an explicit level-6 function
 built from Dedekind eta products).  Then
 
     1/x6(tau0) ∈ Z  exactly for d ∈ {1, 3, 5, 7, 13, 17}
-                    — verified exhaustively for all d ∈ [1, 300] —
+                    — verified exhaustively for all d ∈ [1, 5000] —
 
-with values **8, 12, 20, 32, 104, 200** (P121: 6 true positives, 294
-true negatives, 0 false anything, 50 dps, two independent code paths
-agreeing to 3.5e-17; an earlier independent census at [80,200]
-agrees).  SCOPE, stated precisely: "exactly" is CENSUS-CONDITIONAL —
-exhaustively proved on [1,300], theorem-shaped on the 2-elementary
-locus (all ten rows measured, mechanism below), and a conjecture
-globally: no counterexample is known or expected anywhere, but a
-general proof beyond d = 300 is not given (it would need, e.g., a
-proof that the class group is never 2-elementary beyond d = 77 —
-verified by enumeration only up to d = 500).
+with values **8, 12, 20, 32, 104, 200** (P121 integer census over
+[1,300] at 50 dps: 6 true positives, 294 true negatives, 0 false
+anything, two independent code paths agreeing to 3.5e-17, plus an
+earlier independent census at [80,200] that agrees; P157 residual
+census over [1,5000] at 60 dps records the distance to the nearest
+integer for EVERY d and reports exactly 6 exact hits, `resid < 1e-30`).
+Artifact caveat: `experiments/p157_heegner_scan.json` stores the 6
+hits and the 9 near-integer rows, not all 5000 residuals, so the
+negatives are only re-checkable by re-running
+`experiments/p157_heegner_scan.py`.  SCOPE, stated precisely:
+"exactly" is CENSUS-CONDITIONAL — exhaustively verified on [1,5000],
+theorem-shaped on the 2-elementary locus (all ten rows measured,
+mechanism below), and a conjecture as a general theorem: no
+counterexample is known or expected anywhere, but a proof for all d is
+not given (it would need, e.g., a proof that the class group is never
+2-elementary beyond d = 77 — verified by enumeration only up to
+d = 500).
 
 > **CORRECTION (P195, 2026-10-03):** the 2-elementary census for D=-24d is **22 rows in [1,1000]** = {1,2,3,5,7,10,13,17,35,55,77} ∪ 4×{1,2,3,5,7,10,13,17,35,55,77}. The earlier 11-row account missed ALL d ≡ 0 (mod 4) rows: the P172 enumerator double-counted |b|=a boundary forms (inflating h) and mis-decomposed the v2≥4 2-part into non-prime discriminants (miscounting t). Six-row integrality theorem, its proof, and the P185/P188 results are unaffected (different census; the missed rows are composite-d non-integrality rows). External review credit; local defense of P172 withdrawn. See RESEARCH_PLAN P195 / p195_2elem_corrected.py.
 
@@ -530,14 +543,38 @@ convergence, not for deliberate cheating.
   η(kq)), and the reduced-forms-only provenance gap (P132's Lemma A
   came from auditing it).
 - **Provenance audit is mechanical**: audit_provenance.py scans all
-  artifact citations in the registry (181/183 present; the 2 missing
-  are annotated live-service probes).
+  artifact citations in the registry. Current run: 584 cited, 580
+  present, 3 acknowledged-absent (P70, P70-b, P242), 1 fragment-of-present
+  (P172), 0 missing — and it now also reports a 0-byte cited artifact as
+  EMPTY unless the citing row declares EMPTY-ARTIFACT. The old
+  "181/183 present" figure in this bullet was the v1 audit's number and
+  had not been updated since.
 - **Subjects are declared**: native design-aware arms vs blind API
   judges reported separately, never mixed.
 - **Quantity claims need 5 seeds / 5 subjects**: two preliminary readings
   died on 5-seed extension (P221-b grading, P186 platform); the "stable
   0.69 local optimum" is the third (P237); human-subject conclusions stay
   PROVISIONAL below n=5 real subjects (P235 lesson, enforced in P239).
+
+### Terminology and evidence grades
+
+This repo uses "theorem", "law" and "candidate" for claims whose evidence
+strength differs by orders of magnitude. Read this table before quoting a
+result:
+
+| Grade | Meaning | Examples in this repo |
+|---|---|---|
+| Theorem (cited) | published proof, directly citable | six-row field layer (2-elementary ⟹ H = H_gen, P132-O1); rationality layer's cancellation identity (P83-A) |
+| Theorem (proved here) | a proof produced by this program | **none yet** — the six-row "if and only if" is exhaustively verified, not proved |
+| Measurement | numerical/enumerative, recomputable, not a proof | orbit-layer support characters (P132-O2), landing compressed to 2 bits (P185/P188), the 22-row 2-elementary locus (P195/P196), the shadow-count formula 2^(12−\|R(W)\|) checked on 200 windows |
+| Conjecture | evidence without proof, though the name says theorem/law | the global six-row assertion ([1,5000] zero counterexamples, no general proof); the shadow unified theorem; P-LAW1 (MDL prefers the shortest shadow); the three standing laws |
+| Candidate | single or small-scale experiment, scale caveat attached | the cross-layer law (quantity ≈ 0, direction ≈ everything, toy scale) |
+| Snapshot | behaviour of specific models at specific endpoints at a specific moment, not replayable as a law | every LLM result on the judgment line (Insight Arena's 909 verdicts, the verbalization gap, ambiguity awareness) |
+
+"The shadow unified theorem", "the three standing laws" and "meta-law" are
+names this program coined, not theorems in the mathematical sense: their
+evidence is several unrelated experimental lines pointing at one shape. The
+names stay for searchability; the grades above are what the evidence supports.
 
 ## 6. Repository map
 

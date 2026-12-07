@@ -13,4 +13,7 @@ fastuse_report*.json
 
 bench/miniwob-plusplus/
 
+# one-off diagnostic scripts, moved out of the repo root on 2026-12-07
+scratch/
+
 .env_plan

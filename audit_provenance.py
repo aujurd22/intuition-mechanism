@@ -24,12 +24,18 @@ SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "node_modules"}
 
 # --- file index ----------------------------------------------------------
 basenames, relpaths = set(), set()
+relsize = {}  # relative path -> byte size, so a 0-byte artifact is not "present"
 for dirpath, dirnames, filenames in os.walk(ROOT):
     dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
     for fn in filenames:
+        full = os.path.join(dirpath, fn)
         basenames.add(fn)
-        rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace("\\", "/")
+        rel = os.path.relpath(full, ROOT).replace("\\", "/")
         relpaths.add(rel)
+        try:
+            relsize[rel] = os.path.getsize(full)
+        except OSError:
+            relsize[rel] = -1
 
 # --- registry rows (duplicates kept) ------------------------------------
 ID_RE = re.compile(r"^P\d+[a-z]?(?:[- ][A-Za-z0-9]+)*$")
@@ -85,11 +91,25 @@ for f in [k for k in cited if _BATCH.match(k)]:
 def exists(f):
     return f in relpaths or os.path.basename(f) in basenames
 
-present, missing, acknowledged, fragments = [], [], [], []
+def size_of(f):
+    """Byte size of the cited file; smallest match when only a basename is known."""
+    if f in relsize:
+        return relsize[f]
+    cands = [s for rel, s in relsize.items() if os.path.basename(rel) == f]
+    return min(cands) if cands else None
+
+present, missing, acknowledged, fragments, empty = [], [], [], [], []
 present_names = [f for f in cited if exists(f)]
 for f, rids in sorted(cited.items()):
     if exists(f):
-        present.append(f)
+        # A 0-byte artifact is on disk but carries no evidence. v2 counted it as
+        # present, so "every row has artifacts" held while cited .jsonl logs and
+        # .txt files were empty. Reported as its own category; a row may
+        # acknowledge it in-row with EMPTY-ARTIFACT, exactly like ARTIFACT-NOTE.
+        if size_of(f) == 0 and not all("EMPTY-ARTIFACT" in b for r, b in rows if r in rids):
+            empty.append((f, sorted(rids)))
+        else:
+            present.append(f)
         continue
     if any(p.endswith(f) and len(p) > len(f) for p in present_names):
         fragments.append((f, sorted(rids)))
@@ -101,11 +121,13 @@ for f, rids in sorted(cited.items()):
 
 print(f"cited files: {len(cited)}, present: {len(present)}, "
       f"acknowledged-absent: {len(acknowledged)}, fragment-of-present: {len(fragments)}, "
-      f"MISSING: {len(missing)}")
+      f"empty: {len(empty)}, MISSING: {len(missing)}")
 for f, rids in fragments:
     print(f"  FRAGMENT-OF-PRESENT {f}   cited by {','.join(rids)}")
 for f, rids in acknowledged:
     print(f"  ABSENT-ACKNOWLEDGED {f}   cited by {','.join(rids)}")
+for f, rids in empty:
+    print(f"  EMPTY {f}   cited by {','.join(rids)}")
 for f, rids in missing:
     print(f"  MISSING {f}   cited by {','.join(rids)}")
-sys.exit(1 if missing else 0)
+sys.exit(1 if (missing or empty) else 0)
