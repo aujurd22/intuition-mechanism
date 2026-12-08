@@ -1,0 +1,51 @@
+{
+ "id": "P323",
+ "title": "Is the divisibility boundary cross-family? (P317's spacing sweep on Qwen4)",
+ "registered": "2026-12-08T10:52+08:00, BEFORE the run",
+ "motivation": [
+  "P317 found that the recovery on Z_15 is governed not by the spacing but by whether the spacing divides the modulus: s=3 and s=5 (15/3=5, 15/5=3) produce clean class answers, while s=2, 4, 6 do not.",
+  "That boundary, like everything in P314-P321, is single-family evidence. P322 showed the family question matters: the two families agree where the modulus is readable and disagree where it is not.",
+  "So the sharp test is whether the divisibility boundary itself is family-independent. If Qwen4 also collapses on the non-divisors, the boundary is a property of the task; if it does not, the boundary is a property of the dialogue family."
+ ],
+ "design": {
+  "cells": "the exact 10 P317 cells: m=15, rules {0,s,2s} for s in {2,3,4,5,6}, forward window [0..s] and backward [s..2s]",
+  "prompts": "byte-identical to the P317 prompts",
+  "model": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S, llama.cpp b13047, -ngl 99 --n-cpu-moe 12, temp 0, max_tokens 600, same system message",
+  "baseline_answers": "the dialogue arm's P317 answers are already committed (p317_dialogue_arm.json) and are compared cell by cell",
+  "note_on_s3": "with m=15 and s=3 the full class {0,3,6,9,12} has FIVE members while the true rule has three, so 'answering the class' is an over-extension; with s=5 the class {0,5,10} has exactly three members, so 'answering the class' is exactly correct. P317 called these two regimes 'over-extension' and 'coincidence'."
+ },
+ "predictions": [
+  {
+   "id": "P323-1",
+   "claim": "On the two divisible spacings that P317 resolved, Qwen4 reproduces the dialogue arm's answers: both s=3 cells return the full mod-3 class {0,3,6,9,12} and both s=5 cells return {0,5,10}.",
+   "falsified_by": "either pair missing — the divisible regime would then be family-dependent, contradicting P322's finding that readable moduli replicate."
+  },
+  {
+   "id": "P323-2",
+   "claim": "On the four non-divisible spacings (s=2, s=4, s=6, both directions = 6 cells) Qwen4 fails to produce a clean residue class on at least 4 of 6.",
+   "falsified_by": "5 or more clean class answers among the 6 non-divisor cells — which would mean Qwen4 does not share the divisibility boundary and P317's explanation is family-specific."
+  },
+  {
+   "id": "P323-3",
+   "claim": "Qwen4's answer agrees with the dialogue arm on at least 5 of the 10 cells.",
+   "falsified_by": "4 or fewer — the families would disagree on the majority of the spacing sweep even though they agree on P318's cells."
+  },
+  {
+   "id": "P323-4",
+   "claim": "The reasoning trace names a modulus on at least 5 of the 10 cells (the family shows its work; if it names a modulus even on the non-divisors, the attribution attempt is family-independent even where the answer is not).",
+   "falsified_by": "fewer than 5."
+  }
+ ],
+ "decision_rule": {
+  "cross_family_boundary": "P323-1 PASS and P323-2 PASS -> the divisibility boundary is a property of the task, not of one family; the thesis may state 'the modulus must be readable' without a family caveat.",
+  "family_boundary": "P323-2 FAIL -> the boundary is family-specific; the thesis must say the readable-modulus condition is established for the dialogue family only, and Qwen4's own failure profile has to be characterised separately.",
+  "mixed": "P323-1 PASS but P323-2 FAIL -> readable moduli replicate but the collapse does not; report the asymmetry."
+ },
+ "why_this_is_a_real_test": "P317's explanation was post-hoc (the divisibility pattern was noticed after that run) and then confirmed only within one family by P318. Running the identical 10 cells on a second family is the only way to tell whether 'the modulus must be readable' is a fact about rule induction or a habit of one model.",
+ "scope_caveats": [
+  "10 cells, one modulus (15), three-member arithmetic progressions only",
+  "the new family is a 2.75-bit quantization; a collapse there could be quantization damage rather than family difference",
+  "s=3's 'class' answer is an over-extension while s=5's is exact — the two divisible spacings are not equivalent, and the report keeps them separate",
+  "all cells are in the Z_m toy domain"
+ ]
+}

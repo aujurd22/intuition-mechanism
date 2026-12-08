@@ -1,0 +1,65 @@
+{
+ "id": "P323",
+ "date": "2026-12-08",
+ "title": "Is the divisibility boundary cross-family? (P317's spacing sweep on Qwen4)",
+ "overall": "MIXED",
+ "hashes": {
+  "prereg_sha256": "e909f287c618fa21cfc0002e344f9fb0ab4a14aa869b1dd0762373358dc32fc3",
+  "raw_sha256": "0740d85635f4295032bf6ba23010960bd8607da02129daa613e2dd9de4f76e01"
+ },
+ "arms": {
+  "qwen4-35b-a3b": {
+   "model": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S, llama.cpp b13047, -ngl 99 --n-cpu-moe 12, temp 0",
+   "answered": 10,
+   "clean_class_divisible": "3/4",
+   "clean_class_nondivisible": "0/6",
+   "agree_with_dialogue": "4/10",
+   "trace_names_modulus": "10/10",
+   "empty_answers": 6
+  }
+ },
+ "predictions": [
+  {
+   "id": "P323-1",
+   "claim": "both s=3 cells return {0,3,6,9,12} and both s=5 cells return {0,5,10}",
+   "verdict": "FAIL",
+   "actual": "s=5 is 2/2 exact, but s=3 is only 1/2: the forward cell returned {0,3,6,9,12} and the backward cell returned []."
+  },
+  {
+   "id": "P323-2",
+   "claim": "on the 6 non-divisible cells Qwen4 fails to produce a clean residue class on at least 4",
+   "verdict": "PASS",
+   "actual": "0/6 produced a clean class — all six failed."
+  },
+  {
+   "id": "P323-3",
+   "claim": "agreement with the dialogue arm on at least 5 of 10 cells",
+   "verdict": "FAIL",
+   "actual": "4/10."
+  },
+  {
+   "id": "P323-4",
+   "claim": "the trace names a modulus on at least 5 of 10 cells",
+   "verdict": "PASS",
+   "actual": "10/10 — it always names a modulus, even where it then gives up."
+  }
+ ],
+ "finding": {
+  "headline": "The divisibility boundary is cross-family; what the model does when it cannot read a modulus is not.",
+  "the_boundary_replicates": "On all six non-divisible cells (s=2,4,6, both directions) neither family produced a clean residue class. In the dialogue arm that looked like a family habit; with a second family failing the same six cells it becomes a property of the task. This is the strongest form of the P317 conclusion available: 'the modulus must be readable' now has evidence from two independent families.",
+  "but_the_answers_only_partly_replicate": "On the divisible spacings agreement is 3/4: s=5 is exact in both directions ({0,5,10} twice), s=3 is exact forward ({0,3,6,9,12}) but the backward cell came back empty. So 'readable modulus -> the class is found' replicates strongly, not perfectly.",
+  "the_fallback_is_family_specific": "Where no modulus is readable the dialogue arm answers anyway — P317-2 got ten residues, P317-5 got six — while Qwen4 answered [] in six of the six non-divisible cells. The traces show why: it finds a candidate (P317-2's trace says 'the pattern repeats with period 15 … Y at residues 2, 4 mod 15'), then keeps worrying at it and finally emits nothing. The dialogue arm stops worrying and guesses.",
+  "one_error_replicates_exactly": "P317-1 (s=2, forward) got [0,2,3,5,6,8,9,11,12,14] from BOTH families — byte-identical, and that set is precisely the residues that are NOT 1 mod 3. Two independent models landing on the same odd answer means something in the task invites it; it is not a quirk of one model.",
+  "consistent_with_p322": "P322 found the families agree where the modulus is fixed and disagree where it is not. P323 shows the same split on a different axis: the boundary (readable or not) is shared, the behaviour inside the unreadable region is not."
+ },
+ "verdict_basis": "Four registered predictions, two pass and two fail, and the prereg's three branches (cross_family_boundary / family_boundary / mixed) match none of the observed combinations — the second prereg in this line whose decision tree had a hole (P317 was the first). Recorded as MIXED with the split stated, rather than forced into the nearest branch.",
+ "scope_caveats": [
+  "10 cells, one modulus (15), three-member arithmetic progressions only",
+  "the new family is a 2.75-bit quantization, so part of any difference could be quantization damage — not separable here",
+  "the six empty answers are scored as 'not a clean class', which is correct for P323-2 but hides that they represent a different failure mode (giving up) from the dialogue arm's (guessing)",
+  "s=3's class answer is an over-extension (class of 5 vs rule of 3) while s=5's is exact, so 'agreement' on those two spacings does not mean the same thing",
+  "all cells are in the Z_m toy domain"
+ ],
+ "artifacts": ["p323_preregistration.json", "p323_qwen4_arm.py", "p323_qwen4_arm.json",
+               "verify/p323_indep.py", "verifications/p323.json"]
+}

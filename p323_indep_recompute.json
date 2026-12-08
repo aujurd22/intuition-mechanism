@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "10 cells present": true,
+  "divisible cells 4": true,
+  "nondivisible cells 6": true,
+  "P323-2 PASSES: 0 of 6 non-divisible cells give a clean class": true,
+  "divisible cells give a clean class 3 of 4": true,
+  "P323-1 FAILS as registered: s=3 is only 1 of 2": true,
+  "s=5 is 2 of 2 exact": true,
+  "P323-3 FAILS as registered: agreement 4 of 10": true,
+  "P323-4 PASSES: trace names a modulus 10 of 10": true,
+  "six empty answers": true,
+  "P317-1 answer is identical to the dialogue arm": true,
+  "and that shared answer is exactly the residues that are not 1 mod 3": true
+ },
+ "divisible_clean": 3,
+ "nondivisible_clean": 0,
+ "agree": 4,
+ "trace": 10,
+ "empty": 6
+}

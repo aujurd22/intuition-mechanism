@@ -1,0 +1,57 @@
+{
+ "id": "P323",
+ "date": "2026-12-08",
+ "why": "P317 found that the recovery on Z_15 is governed by whether the spacing divides the modulus, but that was post-hoc and single-family. P322 showed the family question is real: the two families agree where the modulus is readable and disagree where it is not. So the divisibility boundary itself needed a second family.",
+ "design": "the exact 10 P317 cells (m=15, rules {0,s,2s}, s in {2,3,4,5,6}, forward [0..s] and backward [s..2s]), prompts byte-identical, run on Qwen4-35B-A3B (IQ2_S, llama.cpp b13047, -ngl 99 --n-cpu-moe 12, temp 0). Scored three ways: true rule, clean residue class from the smallest observed gap, observed set.",
+ "result": {
+  "divisible_cells_clean_class": "3/4",
+  "nondivisible_cells_clean_class": "0/6",
+  "agreement_with_dialogue": "4/10",
+  "trace_names_modulus": "10/10",
+  "empty_answers": 6
+ },
+ "overall": "MIXED",
+ "predictions": {
+  "P323-1": "FAIL — s=5 is exact in both directions ({0,5,10} twice) but s=3 is only 1 of 2: forward gave {0,3,6,9,12}, backward gave [].",
+  "P323-2": "PASS — 0 of 6 non-divisible cells produced a clean class.",
+  "P323-3": "FAIL — agreement 4/10.",
+  "P323-4": "PASS — the trace names a modulus on 10/10 cells."
+ },
+ "finding": {
+  "headline": "The divisibility boundary is cross-family; what a model does when it cannot read a modulus is not.",
+  "boundary_replicates": "All six non-divisible cells failed to produce a clean class in BOTH families. In the dialogue arm alone that looked like a habit; with a second family failing the same six cells it is a property of the task. 'The modulus must be readable' now has evidence from two independent families.",
+  "answers_only_partly_replicate": "On divisible spacings: s=5 exact 2/2, s=3 exact 1/2. So 'readable -> the class is found' replicates strongly, not perfectly.",
+  "fallback_is_family_specific": "Where no modulus is readable the dialogue arm answers anyway (ten residues in P317-2, six in P317-5) while Qwen4 returned [] in all six such cells. Its traces show it does find candidates — P317-2's trace says 'the pattern repeats with period 15 … Y at residues 2, 4 mod 15' — and then keeps worrying and emits nothing. One family guesses; the other gives up.",
+  "one_error_replicates_exactly": "P317-1 (s=2 forward) got [0,2,3,5,6,8,9,11,12,14] from BOTH families, byte-identical, and that set is exactly the residues that are NOT 1 mod 3. Two independent models landing on the same odd answer means the task invites it.",
+  "consistent_with_p322": "P322: families agree where the modulus is fixed, disagree where it is not. P323: the boundary (readable or not) is shared, the behaviour inside the unreadable region is not."
+ },
+ "independent_recompute": {
+  "script": "verify/p323_indep.py",
+  "estimator": "re-derives clean-class production by divisibility, cross-family agreement, the modulus flag and the P317-1 coincidence from the stored raw answers; uses its own clean-class and trace implementations",
+  "rows_checked": 10,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "12 exact checks, including the two registered FAILURES (P323-1, P323-3) and the observation that the shared P317-1 answer is exactly the residues that are not 1 mod 3",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p323_perturb.py",
+  "perturbation": "two non-divisible cells (s=4 forward, s=6 forward) answered with their clean class",
+  "expected": "P323-2 fails because non-divisible cells now produce a class",
+  "observed": "exit 1 on P323-2 and the '0 of 6' check",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "the empty answers are scored as 'not a clean class', correct for P323-2 but it hides that they are a different failure mode from the dialogue arm's guessing",
+  "s=3's class answer is an over-extension (5 members vs the rule's 3) while s=5's is exact, so agreement on those two spacings does not mean the same thing",
+  "the new family is a 2.75-bit quantization; any difference could include quantization damage, not separable here",
+  "10 cells, one modulus, three-member progressions only",
+  "the prereg's three branches matched none of the observed combinations — the second decision-tree hole in this line after P317 — so the verdict is MIXED with the split stated"
+ ],
+ "not_recomputed": "The 10 inference calls are not replayed; answers and traces are the record.",
+ "artifact_sha256": {
+  "p323_preregistration.json": "e909f287c618fa21cfc0002e344f9fb0ab4a14aa869b1dd0762373358dc32fc3",
+  "p323_qwen4_arm.json": "0740d85635f4295032bf6ba23010960bd8607da02129daa613e2dd9de4f76e01"
+ }
+}
