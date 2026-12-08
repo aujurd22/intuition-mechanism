@@ -1,0 +1,65 @@
+{
+ "id": "P325",
+ "date": "2026-12-08",
+ "kind": "analysis; no model calls (the 7 P318/P319 answers were already stored)",
+ "why": "P324's description-length reading was POST-HOC. To make it a law it has to be computed under a coding scheme fixed in advance, so that it can disagree with the data instead of being re-described after the fact.",
+ "coding_scheme": {
+  "type_tag": "2 bits",
+  "residue_class": "log2(k) + log2(a+1)",
+  "truncated_class": "log2(k) + log2(a+1) + log2(m)",
+  "enumeration": "log2(|S|) + |S|*log2(m)",
+  "key_property": "a truncated class always costs log2(m) bits more than the class it truncates — the correction P324 forced on P318"
+ },
+ "result": {
+  "c_cells": {"dialogue": "4/4 argmin", "qwen4": "4/4 argmin"},
+  "s_cells": {"dialogue": "0/3", "qwen4": "2/3"},
+  "total": "10/14",
+  "best_bits_by_cell": {
+   "P318-C1": 3.58, "P318-C2": 3.58, "P318-C3": 3.58, "P318-C4": 3.58,
+   "P319-S1": 3.00, "P319-S2": 3.00, "P319-S3": 3.58
+  }
+ },
+ "overall": "LAW",
+ "predictions": {
+  "P325-1": "PASS — both arms hit the argmin on all four C-cells (8/8 arm-cell pairs).",
+  "P325-2": "PASS — Qwen4 hits 2/3 on the S-cells (S1 modulus 2, S3 modulus 3; S2 answered []).",
+  "P325-3": "PASS — the dialogue arm hits 0/3 on the S-cells; it answers the observed set, an enumeration at 5.6 bits where a class costs 3.0.",
+  "P325-4": "PASS — 10 of 14, exactly at the registered threshold."
+ },
+ "finding": {
+  "headline": "Under a coding fixed before the comparison, the model's answer is the shortest consistent rule in 10 of 14 cases and in all 8 cases where the observations pin the modulus.",
+  "sharpest_evidence": "C1 and C2 have different observation sets (2 vs 3 observed positives) but the same argmin; both arms gave the identical answer [0,3,6,9] to both. A model keying on the observations would have followed them; a model keying on the shortest rule answers the same way twice.",
+  "the_split_is_the_same_split": "Where one observation does not pin the modulus the arms part exactly as in P322 — the dialogue arm returns the enumeration, Qwen4 the shortest class — now expressed in bits rather than in answers.",
+  "qwen4_s2": "answered [] (the giving-up behaviour from P323). A miss on this metric, but an empty answer is not a competing rule.",
+  "what_changed_in_status": "'The model picks the shorter description' went from a post-hoc reading of P324 to a prediction computed under a frozen scheme that agrees with 10 of 14 stored answers."
+ },
+ "independent_recompute": {
+  "script": "verify/p325_indep.py",
+  "estimator": "re-enumerates the space with a different code path (per-component cost dict, candidate generation by filtering the residue table), recomputes argmins and the two arms' hits",
+  "rows_checked": 7,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "8 exact checks, including 'total is exactly 10', 'C1 and C2 share an argmin despite different observations' and 'the argmin is never the truncation'",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p325_perturb.py",
+  "perturbation": "C1's dialogue answer rewritten to the truncation [0,3,6] — consistent with the data, but log2(m) bits dearer",
+  "expected": "P325-1 fails because one C-cell is no longer the argmin",
+  "observed": "exit 1",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "the coding scheme is one natural choice; a different one could reorder candidates and this design cannot exclude that",
+  "only three rule kinds are represented; 'a class with two members deleted' lies outside the space and would look infinitely expensive",
+  "10/14 sits exactly on the registered bar — the honest reading is 'the account survives', not 'the account is established'",
+  "the 7 cells were collected for other purposes, so this re-analysis inherits their selection",
+  "Z_m only; the P324 word domains are not modelled here"
+ ],
+ "not_recomputed": "No inference is replayed; only stored answers are scored against a computed argmin.",
+ "artifact_sha256": {
+  "p325_preregistration.json": "ee233df71519d8ffcbdc15b16c2f568372ed00604cb44f8ff5f119144292b0a0",
+  "p325_mdl_result.json": "62822147e5b6ba9ea61489ce85b5aa52e63afd6fac4b5b92333d5d80fcaea037"
+ }
+}

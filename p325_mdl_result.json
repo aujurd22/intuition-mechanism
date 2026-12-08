@@ -1,0 +1,346 @@
+{
+ "date": "2026-12-08",
+ "rows": [
+  {
+   "id": "P318-C1",
+   "m": 12,
+   "pos": [
+    0,
+    3
+   ],
+   "neg": [
+    1,
+    2
+   ],
+   "kind": "C",
+   "n_candidates": 10,
+   "best_bits": 3.58,
+   "argmin_kinds": [
+    "class"
+   ],
+   "argmin_ext": [
+    [
+     0,
+     3,
+     6,
+     9
+    ]
+   ],
+   "argmin_params": [
+    "class(k=3,a=0,b=None)"
+   ],
+   "dialogue": {
+    "answer": [
+     0,
+     3,
+     6,
+     9
+    ],
+    "is_argmin": true
+   },
+   "qwen4": {
+    "answer": [
+     0,
+     3,
+     6,
+     9
+    ],
+    "is_argmin": true
+   }
+  },
+  {
+   "id": "P318-C2",
+   "m": 12,
+   "pos": [
+    0,
+    3,
+    6
+   ],
+   "neg": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "kind": "C",
+   "n_candidates": 7,
+   "best_bits": 3.58,
+   "argmin_kinds": [
+    "class"
+   ],
+   "argmin_ext": [
+    [
+     0,
+     3,
+     6,
+     9
+    ]
+   ],
+   "argmin_params": [
+    "class(k=3,a=0,b=None)"
+   ],
+   "dialogue": {
+    "answer": [
+     0,
+     3,
+     6,
+     9
+    ],
+    "is_argmin": true
+   },
+   "qwen4": {
+    "answer": [
+     0,
+     3,
+     6,
+     9
+    ],
+    "is_argmin": true
+   }
+  },
+  {
+   "id": "P318-C3",
+   "m": 15,
+   "pos": [
+    0,
+    3
+   ],
+   "neg": [
+    1,
+    2
+   ],
+   "kind": "C",
+   "n_candidates": 13,
+   "best_bits": 3.58,
+   "argmin_kinds": [
+    "class"
+   ],
+   "argmin_ext": [
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ]
+   ],
+   "argmin_params": [
+    "class(k=3,a=0,b=None)"
+   ],
+   "dialogue": {
+    "answer": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "is_argmin": true
+   },
+   "qwen4": {
+    "answer": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "is_argmin": true
+   }
+  },
+  {
+   "id": "P318-C4",
+   "m": 15,
+   "pos": [
+    0,
+    3,
+    6
+   ],
+   "neg": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "kind": "C",
+   "n_candidates": 10,
+   "best_bits": 3.58,
+   "argmin_kinds": [
+    "class"
+   ],
+   "argmin_ext": [
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ]
+   ],
+   "argmin_params": [
+    "class(k=3,a=0,b=None)"
+   ],
+   "dialogue": {
+    "answer": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "is_argmin": true
+   },
+   "qwen4": {
+    "answer": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "is_argmin": true
+   }
+  },
+  {
+   "id": "P319-S1",
+   "m": 12,
+   "pos": [
+    0
+   ],
+   "neg": [
+    1
+   ],
+   "kind": "S",
+   "n_candidates": 133,
+   "best_bits": 3.0,
+   "argmin_kinds": [
+    "class"
+   ],
+   "argmin_ext": [
+    [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10
+    ]
+   ],
+   "argmin_params": [
+    "class(k=2,a=0,b=None)"
+   ],
+   "dialogue": {
+    "answer": [
+     0
+    ],
+    "is_argmin": false
+   },
+   "qwen4": {
+    "answer": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "is_argmin": true
+   }
+  },
+  {
+   "id": "P319-S2",
+   "m": 15,
+   "pos": [
+    0
+   ],
+   "neg": [
+    1
+   ],
+   "kind": "S",
+   "n_candidates": 211,
+   "best_bits": 3.0,
+   "argmin_kinds": [
+    "class"
+   ],
+   "argmin_ext": [
+    [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ]
+   ],
+   "argmin_params": [
+    "class(k=2,a=0,b=None)"
+   ],
+   "dialogue": {
+    "answer": [
+     0
+    ],
+    "is_argmin": false
+   },
+   "qwen4": {
+    "answer": [],
+    "is_argmin": false
+   }
+  },
+  {
+   "id": "P319-S3",
+   "m": 15,
+   "pos": [
+    3
+   ],
+   "neg": [
+    4
+   ],
+   "kind": "S",
+   "n_candidates": 169,
+   "best_bits": 3.58,
+   "argmin_kinds": [
+    "class"
+   ],
+   "argmin_ext": [
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ]
+   ],
+   "argmin_params": [
+    "class(k=3,a=0,b=None)"
+   ],
+   "dialogue": {
+    "answer": [
+     3
+    ],
+    "is_argmin": false
+   },
+   "qwen4": {
+    "answer": [
+     0,
+     3,
+     6,
+     9,
+     12
+    ],
+    "is_argmin": true
+   }
+  }
+ ],
+ "summary": {
+  "C_dialogue_argmin": 4,
+  "C_qwen4_argmin": 4,
+  "C_n": 4,
+  "S_dialogue_argmin": 0,
+  "S_qwen4_argmin": 2,
+  "S_n": 3,
+  "total_argmin": 10,
+  "total": 14
+ }
+}

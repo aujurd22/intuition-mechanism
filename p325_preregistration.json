@@ -1,0 +1,58 @@
+{
+ "id": "P325",
+ "title": "Is the model's answer the minimum-description-length rule? (explicit hypothesis space, written coding scheme)",
+ "registered": "2026-12-08T14:28+08:00, BEFORE the recompute",
+ "kind": "ANALYSIS — no model calls; uses the 7 stored P318/P319 answers from both arms",
+ "motivation": [
+  "P324 showed the three natural-language domains are only coherent if the operative quantity is description length, and that P318's 'not MDL' rested on coding member count as description length. That reading is POST-HOC, exactly like P317's divisibility reading was.",
+  "To turn it into a law it has to be computed, not narrated: fix a hypothesis space, fix a coding scheme in bits, compute which consistent rule is shortest, and check whether the model's answer is that rule.",
+  "A coding scheme is only meaningful if it is fixed before the answers are compared. Everything below is fixed now and is not adjusted afterwards — if the numbers come out wrong, they are reported as wrong."
+ ],
+ "design": {
+  "cells": "the 7 P318/P319 cells (C1-C4: 2-3 observed members with a full-class vs truncation pair; S1-S3: exactly one observed member)",
+  "hypothesis_space": "all rules of three kinds that agree with every observed word: (a) a residue class {r : r ≡ a mod k} for k in 2..m, a in 0..k-1; (b) a truncated class {r : r ≡ a mod k AND r < b} for the same k,a and b in 1..m; (c) an explicit enumeration of a set S.",
+  "coding_scheme_bits": {
+   "type_tag": "2 bits for which of the three kinds",
+   "residue_class": "log2(k) + log2(a+1)  — the modulus, then the offset (a=0 costs 0)",
+   "truncated_class": "log2(k) + log2(a+1) + log2(m)  — the class plus an upper bound",
+   "enumeration": "log2(|S|) + |S| * log2(m)  — how many members, then which ones",
+   "note": "this is the coding I should have used in P318. It makes the truncated class strictly longer than the class it truncates, because it carries an extra bound."
+  },
+  "prediction_target": "for each cell, the argmin rule over the consistent set; the model's answer is compared to that rule's extension on 0..m-1",
+  "why_a_coding_scheme_is_needed_at_all": "Without fixed costs, 'the shorter description' is a re-description of any answer after the fact. With fixed costs it is a number that can disagree with the data."
+ },
+ "predictions": [
+  {
+   "id": "P325-1",
+   "claim": "On the four C-cells, both arms answer the argmin rule (the residue class) in all four. This is the cell set where P318 already showed the class answer.",
+   "falsified_by": "any C-cell where either arm's answer is not the argmin — which would mean the description-length account does not even survive where it was invented."
+  },
+  {
+   "id": "P325-2",
+   "claim": "On the three S-cells, Qwen4 answers the argmin rule on at least 2 of 3. Its P322 answers were the smallest fitting modulus, which is exactly what argmin should pick.",
+   "falsified_by": "fewer than 2 — Qwen4's small-modulus fallback would not be a description-length effect."
+  },
+  {
+   "id": "P325-3",
+   "claim": "On the three S-cells, the dialogue arm answers the argmin rule on at most 1 of 3. It returned the observed set, which is an enumeration and strictly longer than a small modulus.",
+   "falsified_by": "2 or more — the two arms would not differ on this axis, contradicting P322's split."
+  },
+  {
+   "id": "P325-4",
+   "claim": "Across all 14 arm-cell pairs, at least 10 answers equal the argmin rule.",
+   "falsified_by": "fewer than 10 — description length would be at best a partial account and the thesis must say so."
+  }
+ ],
+ "decision_rule": {
+  "law": "P325-1 and P325-4 pass -> description length, computed under a fixed coding, predicts the answers; the thesis can state it as a rule rather than a tendency.",
+  "partial": "P325-1 passes but P325-4 fails -> the account works where the modulus is readable and breaks elsewhere, which restates P322/P323's boundary in coding terms.",
+  "refuted": "P325-1 fails -> the description-length reading does not survive its own test and the P324 conclusion must be withdrawn."
+ },
+ "why_this_is_a_real_test": "The coding is fixed before the numbers are seen, the argmin is computed mechanically, and the comparison is exact-equality on the whole answer set. Any of the three predictions can fail, and each failure changes a specific sentence in the thesis.",
+ "scope_caveats": [
+  "the coding scheme is one of many possible ones; a different scheme could rank the candidates differently, and this design cannot rule that out. What it can establish is whether THIS natural scheme predicts the answers",
+  "only three rule kinds are in the space (residue class, truncated class, enumeration); rules outside it, e.g. 'a class with two members deleted', are not represented and would look infinitely expensive",
+  "the 7 cells were collected for other purposes; this is a re-analysis, so it inherits their selection",
+  "all cells are in the Z_m toy domain; P324's word domains do not have an explicit hypothesis space here"
+ ]
+}

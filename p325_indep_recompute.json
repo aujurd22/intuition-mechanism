@@ -1,0 +1,122 @@
+{
+ "rows": [
+  {
+   "id": "P318-C1",
+   "best": 3.584962500721156,
+   "dialogue": true,
+   "qwen4": true,
+   "argmin_exts": [
+    [
+     0,
+     3,
+     6,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "P318-C2",
+   "best": 3.584962500721156,
+   "dialogue": true,
+   "qwen4": true,
+   "argmin_exts": [
+    [
+     0,
+     3,
+     6,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "P318-C3",
+   "best": 3.584962500721156,
+   "dialogue": true,
+   "qwen4": true,
+   "argmin_exts": [
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P318-C4",
+   "best": 3.584962500721156,
+   "dialogue": true,
+   "qwen4": true,
+   "argmin_exts": [
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P319-S1",
+   "best": 3.0,
+   "dialogue": false,
+   "qwen4": true,
+   "argmin_exts": [
+    [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "P319-S2",
+   "best": 3.0,
+   "dialogue": false,
+   "qwen4": false,
+   "argmin_exts": [
+    [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "P319-S3",
+   "best": 3.584962500721156,
+   "dialogue": false,
+   "qwen4": true,
+   "argmin_exts": [
+    [
+     0,
+     3,
+     6,
+     9,
+     12
+    ]
+   ]
+  }
+ ],
+ "total": 10,
+ "checks": {
+  "7 cells": true,
+  "P325-1: both arms hit all 4 C-cells (8/8)": true,
+  "P325-2: qwen4 hits >= 2 of 3 S-cells": true,
+  "P325-3: dialogue hits <= 1 of 3 S-cells": true,
+  "P325-4: total >= 10 of 14": true,
+  "total is exactly 10": true,
+  "C1 and C2 share an argmin despite different observation sets": true,
+  "the argmin is always a residue class, never the truncation": true
+ }
+}

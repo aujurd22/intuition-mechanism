@@ -1,0 +1,58 @@
+{
+ "id": "P325",
+ "date": "2026-12-08",
+ "title": "Is the model's answer the minimum-description-length rule? (explicit hypothesis space, written coding scheme)",
+ "kind": "ANALYSIS — no model calls; the 7 stored P318/P319 answers from both arms",
+ "overall": "LAW",
+ "hashes": {
+  "prereg_sha256": "ee233df71519d8ffcbdc15b16c2f568372ed00604cb44f8ff5f119144292b0a0",
+  "raw_sha256": "62822147e5b6ba9ea61489ce85b5aa52e63afd6fac4b5b92333d5d80fcaea037"
+ },
+ "coding_scheme": {
+  "type_tag": "2 bits",
+  "residue_class": "log2(k) + log2(a+1)",
+  "truncated_class": "log2(k) + log2(a+1) + log2(m)",
+  "enumeration": "log2(|S|) + |S|*log2(m)",
+  "consequence": "a truncated class always costs log2(m) more than the class it truncates, which is the correction P324 forced"
+ },
+ "result": {
+  "c_cells": {"dialogue_argmin": "4/4", "qwen4_argmin": "4/4"},
+  "s_cells": {"dialogue_argmin": "0/3", "qwen4_argmin": "2/3"},
+  "total": "10/14",
+  "per_cell": {
+   "P318-C1": {"best_bits": 3.58, "argmin_kind": "class", "dialogue": "hit", "qwen4": "hit"},
+   "P318-C2": {"best_bits": 3.58, "argmin_kind": "class", "dialogue": "hit", "qwen4": "hit"},
+   "P318-C3": {"best_bits": 3.58, "argmin_kind": "class", "dialogue": "hit", "qwen4": "hit"},
+   "P318-C4": {"best_bits": 3.58, "argmin_kind": "class", "dialogue": "hit", "qwen4": "hit"},
+   "P319-S1": {"best_bits": 3.00, "argmin_kind": "class", "dialogue": "miss (answered the observed set)",
+               "qwen4": "hit (answered the even residues, i.e. modulus 2)"},
+   "P319-S2": {"best_bits": 3.00, "argmin_kind": "class", "dialogue": "miss", "qwen4": "miss (answered [])"},
+   "P319-S3": {"best_bits": 3.58, "argmin_kind": "class", "dialogue": "miss",
+               "qwen4": "hit (answered the mod-3 class)"}
+  }
+ },
+ "predictions": [
+  {"id": "P325-1", "claim": "both arms answer the argmin on all four C-cells", "verdict": "PASS", "actual": "8 of 8 arm-cell pairs hit"},
+  {"id": "P325-2", "claim": "Qwen4 answers the argmin on at least 2 of 3 S-cells", "verdict": "PASS", "actual": "2/3 (S1 and S3; S2 was empty)"},
+  {"id": "P325-3", "claim": "the dialogue arm answers the argmin on at most 1 of 3 S-cells", "verdict": "PASS", "actual": "0/3"},
+  {"id": "P325-4", "claim": "at least 10 of 14 arm-cell pairs equal the argmin", "verdict": "PASS", "actual": "exactly 10/14 — at the boundary, not comfortably above it"}
+ ],
+ "finding": {
+  "headline": "With the coding fixed in advance, the model's answer is the shortest consistent rule in 10 of 14 cases — and in all 8 cases where the observations actually pin the modulus.",
+  "the_sharpest_evidence": "C1 and C2 have different observation sets (2 vs 3 observed positives) but the same argmin, and both arms gave the identical answer [0,3,6,9] to both. A model keying on the observations would have followed them; a model keying on the shortest rule gives the same answer twice. That is what happened.",
+  "the_split_reproduces_p322": "Where a single observation does not pin the modulus, the arms part: the dialogue arm returns the observed set (an enumeration, 5.6 bits where a class costs 3.0) in 3 of 3, Qwen4 returns the shortest class in 2 of 3. This is P322's split, now expressed in bits instead of in answers.",
+  "qwen4_s2_miss": "S2 answered [] — the same giving-up behaviour P323 saw in six cells. It is a miss on this metric but not a counter-example to the coding: an empty answer is not a rule at all.",
+  "what_this_converts": "'The model picks the shorter description' was a POST-HOC reading from P324. It is now a computed prediction that agrees with 10 of 14 stored answers, including all 8 where the modulus is fixed. The description-length account is no longer a re-description of the data.",
+  "what_still_limits_it": "10/14 is exactly the registered bar, so the account is not comfortably confirmed. The three dialogue-arm S-cell misses are systematic (a conservative fallback), not noise, and the coding scheme is one of many possible ones — a different scheme could reorder the candidates, which this design cannot rule out."
+ },
+ "verdict_basis": "All four registered predictions passed. The total (10/14) sits exactly on the registered threshold, which is reported as such rather than described as comfortable confirmation.",
+ "scope_caveats": [
+  "the coding scheme is one natural choice among many; a different scheme could rank candidates differently and this design cannot exclude that",
+  "only three rule kinds are represented; 'a class with two members deleted' lies outside the space and would look infinitely expensive",
+  "the 7 cells were collected for other purposes, so this re-analysis inherits their selection",
+  "Z_m only; the P324 word domains have no explicit hypothesis space here",
+  "10/14 is at the boundary — the honest reading is 'the account survives', not 'the account is established'"
+ ],
+ "artifacts": ["p325_preregistration.json", "p325_mdl.py", "p325_mdl_result.json",
+               "verify/p325_indep.py", "verifications/p325.json"]
+}
