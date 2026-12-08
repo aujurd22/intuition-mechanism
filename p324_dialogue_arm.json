@@ -1,0 +1,39 @@
+{
+ "model": "workbuddy dialogue model (3 isolated sub-agents)",
+ "date": "2026-12-08",
+ "items_answered": 3,
+ "parsed": [
+  {
+   "id": "P324-LETTER",
+   "answer": [
+    "boat",
+    "bat",
+    "coat",
+    "lamp",
+    "road",
+    "grass",
+    "soap",
+    "goal"
+   ]
+  },
+  {
+   "id": "P324-LENGTH",
+   "answer": [
+    "orange",
+    "water",
+    "garden",
+    "light",
+    "elephant",
+    "computer",
+    "mountain"
+   ]
+  },
+  {
+   "id": "P324-SUFFIX",
+   "answer": [
+    "eating",
+    "reading"
+   ]
+  }
+ ]
+}

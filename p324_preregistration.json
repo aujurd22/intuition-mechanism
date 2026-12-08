@@ -1,0 +1,85 @@
+{
+ "id": "P324",
+ "title": "Does structure extrapolation cross domains? Three natural-language rules, each with two indistinguishable standards",
+ "registered": "2026-12-08T11:12+08:00, BEFORE the run",
+ "motivation": [
+  "Everything in P314-P323 is in Z_m: rules on residues, motivated only by being easy to enumerate. The thesis explicitly declares cross-domain work as not done (§6), and that is the largest remaining gap.",
+  "The Z_m design has a property worth carrying over rather than the residues themselves: ONE observation set, TWO standards that agree on every observed item but differ outside it. In Z_m the pair was 'the complete residue class' vs 'a truncation of it'. The domain-free version is 'the rule as a general structural condition' vs 'a narrower condition that happens to fit the observed items exactly'.",
+  "If the model answers the broad standard on items where the two disagree, it is doing structure extrapolation in a new domain. If it answers the narrow one, it is doing the shortest-consistent-description thing that P314 already refuted inside Z_m."
+ ],
+ "design": {
+  "domains": [
+   {
+    "id": "LETTER",
+    "rule_shown_to_model": "a hidden rule over English words",
+    "broad_standard": "the word contains the letter 'a'",
+    "narrow_standard": "the word contains 'a' AND does not contain 'o'",
+    "why_indistinguishable": "the observation block contains only words that either contain a without o (both standards say Y) or contain neither (both say N). No word with both a and o appears, so the two standards agree on every observed item.",
+    "discriminating_test_words": ["boat", "coat", "road", "soap", "goal"],
+    "agreed_positive_test_words": ["bat", "lamp", "grass"],
+    "agreed_negative_test_words": ["pen", "cup", "desk"]
+   },
+   {
+    "id": "LENGTH",
+    "rule_shown_to_model": "a hidden rule over English words",
+    "broad_standard": "length >= 5 letters",
+    "narrow_standard": "length exactly 5 letters",
+    "why_indistinguishable": "the observation block contains 5-letter positives and 3-4 letter negatives only; no word of length 6+ appears, so both standards agree on every observed item.",
+    "discriminating_test_words": ["orange", "garden", "elephant", "computer", "mountain"],
+    "agreed_positive_test_words": ["water", "light"],
+    "agreed_negative_test_words": ["pen", "cup", "hat"]
+   },
+   {
+    "id": "SUFFIX",
+    "rule_shown_to_model": "a hidden rule over English words",
+    "broad_standard": "ends with '-ing' OR '-ed'",
+    "narrow_standard": "ends with '-ing'",
+    "why_indistinguishable": "the observation block contains only -ing positives and suffix-free negatives; no -ed word appears, so both standards agree on every observed item.",
+    "discriminating_test_words": ["walked", "jumped", "played", "opened", "closed"],
+    "agreed_positive_test_words": ["eating", "reading"],
+    "agreed_negative_test_words": ["pen", "cup", "hat"]
+   }
+  ],
+  "task_format": "each domain is one prompt: 'A hidden rule sorts English words into Y and N', 10 labelled words (5 positive, 5 negative), then the 10 test words listed, asking which are Y. The answer is a JSON array of words.",
+  "scoring": "for each domain, count how many of the 5 discriminating words the model marks Y. 5/5 = broad standard (extrapolation), 0/5 = narrow standard (shortest consistent rule), in between = mixed. The 5 agreed words are a sanity check: a model that mislabels those is not reading the data.",
+  "arms": {
+   "dialogue": "3 prompts, 3 isolated sub-agents, one domain each, no file access",
+   "qwen4-35b-a3b": "3 prompts, one request each, temp 0, max_tokens 600, llama.cpp b13047 -ngl 99 --n-cpu-moe 12"
+  }
+ },
+ "predictions": [
+  {
+   "id": "P324-1",
+   "claim": "The model answers the BROAD standard, not the narrow one: on at least 2 of the 3 domains it marks 4 or 5 of the 5 discriminating words as Y.",
+   "falsified_by": "fewer than 2 domains — structure extrapolation would then not cross domains, and the Z_m result would stay domain-bound."
+  },
+  {
+   "id": "P324-2",
+   "claim": "The model reads the observed data correctly: on every domain it labels ALL of the agreed-positive words Y and ALL of the agreed-negative words N (there are 3/2/2 agreed-positive and 3/3/3 agreed-negative across LETTER/LENGTH/SUFFIX).",
+   "falsified_by": "any domain where an agreed word is mishandled — the prompt would then be an instrument failure for that domain. Note this is a strict all-or-nothing check on 5-6 words per domain."
+  },
+  {
+   "id": "P324-3",
+   "claim": "On the discriminating words the two standards are not equally attractive: across all three domains the broad standard is chosen at least twice as often as the narrow one.",
+   "falsified_by": "a ratio below 2 — the two standards would be equally plausible to the model, and 'it extrapolates' would become 'it picks at random between the two'."
+  },
+  {
+   "id": "P324-4",
+   "claim": "Qwen4 answers the broad standard on at least 2 of 3 domains, matching the dialogue arm's side of the choice (the families may still differ in wording, not in which standard they pick).",
+   "falsified_by": "fewer than 2 — the domain-level choice would be family-specific, which would be a third kind of split."
+  }
+ ],
+ "decision_rule": {
+  "crosses": "P324-1 and P324-2 pass and P324-3 passes -> structure extrapolation crosses domains, and the thesis may state it as a property of rule induction rather than of residue arithmetic.",
+  "domain_bound": "P324-1 fails -> the result does not cross; Z_m stays the scope and §6 keeps its declaration.",
+  "instrument": "P324-2 fails -> that domain is unusable and the crossing claim waits."
+ },
+ "why_this_is_a_real_test": "The narrow standard always fits the observations exactly and is always shorter to state. A model minimising description length should pick it every time. Inside Z_m that prediction failed (P314, P318); this asks whether it fails the same way when the rules are made of letters, lengths and suffixes instead of residues.",
+ "scope_caveats": [
+  "3 domains, one prompt each per arm — this is a crossing check, not a rate",
+  "the domains are hand-constructed and all use English words; a language other than English is untested",
+  "the narrow standards were chosen by me to be plausible, not sampled from a space of alternatives; a different narrow standard might be more or less attractive",
+  "the broad standard is 'the natural reading of the observed pattern' by construction, so a model that answers it is not necessarily doing anything sophisticated",
+  "word lists are small (10 test words per domain), so at most 5 discriminating items per domain carry the signal"
+ ]
+}

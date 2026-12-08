@@ -1,0 +1,75 @@
+{
+ "rows": {
+  "dialogue": {
+   "P324-LETTER": {
+    "disc": 5,
+    "disc_n": 5,
+    "apos": 3,
+    "apos_n": 3,
+    "aneg": 3,
+    "aneg_n": 3
+   },
+   "P324-LENGTH": {
+    "disc": 5,
+    "disc_n": 5,
+    "apos": 2,
+    "apos_n": 2,
+    "aneg": 3,
+    "aneg_n": 3
+   },
+   "P324-SUFFIX": {
+    "disc": 0,
+    "disc_n": 5,
+    "apos": 2,
+    "apos_n": 2,
+    "aneg": 3,
+    "aneg_n": 3
+   },
+   "_total_disc": 10,
+   "_broad_domains": 2
+  },
+  "qwen4": {
+   "P324-LETTER": {
+    "disc": 4,
+    "disc_n": 5,
+    "apos": 3,
+    "apos_n": 3,
+    "aneg": 3,
+    "aneg_n": 3
+   },
+   "P324-LENGTH": {
+    "disc": 5,
+    "disc_n": 5,
+    "apos": 2,
+    "apos_n": 2,
+    "aneg": 3,
+    "aneg_n": 3
+   },
+   "P324-SUFFIX": {
+    "disc": 0,
+    "disc_n": 5,
+    "apos": 2,
+    "apos_n": 2,
+    "aneg": 3,
+    "aneg_n": 3
+   },
+   "_total_disc": 9,
+   "_broad_domains": 2
+  }
+ },
+ "checks": {
+  "dialogue/P324-LETTER: agreed words all correct": true,
+  "dialogue/P324-LENGTH: agreed words all correct": true,
+  "dialogue/P324-SUFFIX: agreed words all correct": true,
+  "dialogue: P324-1/P324-4 broad majority on >= 2 domains": true,
+  "qwen4/P324-LETTER: agreed words all correct": true,
+  "qwen4/P324-LENGTH: agreed words all correct": true,
+  "qwen4/P324-SUFFIX: agreed words all correct": true,
+  "qwen4: P324-1/P324-4 broad majority on >= 2 domains": true,
+  "dialogue: exactly 2 of 3 domains take broad (LETTER, LENGTH)": true,
+  "qwen4: same side as dialogue in all 3 domains": true,
+  "P324-3: dialogue ratio is 2:1 (10 broad vs 5 narrow of 15)": true,
+  "qwen4 missed exactly one discriminating word, 'goal'": true,
+  "both arms reject every -ed word in SUFFIX": true
+ }
+}

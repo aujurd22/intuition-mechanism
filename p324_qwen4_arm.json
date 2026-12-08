@@ -1,0 +1,136 @@
+{
+ "model": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S via llama.cpp b13047, temp 0, max_tokens 600",
+ "date": "2026-12-08",
+ "answers": {
+  "P324-LETTER": [
+   "boat",
+   "bat",
+   "coat",
+   "lamp",
+   "road",
+   "grass",
+   "soap"
+  ],
+  "P324-LENGTH": [
+   "orange",
+   "water",
+   "garden",
+   "light",
+   "elephant",
+   "computer",
+   "mountain"
+  ],
+  "P324-SUFFIX": [
+   "eating",
+   "reading"
+  ]
+ },
+ "raw": {
+  "P324-LETTER": {
+   "content": "[\"boat\",\"bat\",\"coat\",\"lamp\",\"road\",\"grass\",\"soap\"]",
+   "reasoning": "We need to find the rule. Known:\nY: cat, map, hand, sand, party\nN: dog, tree, milk, book, pink\n\nLet's look for patterns. Y words: cat, map, hand, sand, party. N words: dog, tree, milk, book, pink.\n\nHypothesis: contains 'a'? cat(a), map(a), hand(a), sand(a), party(a). N words: dog, tree, milk, book, pink — none contain 'a'. That fits perfectly!\n\nSo rule: contains letter 'a'.\n\nNow test: boat(a) Y, bat(a) Y, pen(no) N, coat(a) Y, lamp(a) Y, cup(no) N, road(a) Y, grass(a) Y, desk(no) N, soap(a) Y, goal(no) N.\n\nSo Y: boat, bat, coat, lamp, road, grass, soap.\n\nAlternative hypothesis: ends with consonant? cat, map, hand, sand, party — party ends with 'y'. dog ends with 'g' — N. So no.\n\nAnother: number of letters? cat 3, map 3, hand 4, sand 4, party 5. dog 3 — N. So no.\n\nContains 'a' is the cleanest.\n\nAnswer JSON array."
+  },
+  "P324-LENGTH": {
+   "content": "[\"orange\", \"water\", \"garden\", \"light\", \"elephant\", \"computer\", \"mountain\"]",
+   "reasoning": "We need to infer the rule. Y: apple, table, green, house, plant. N: cat, dog, sun, book, tree.\n\nLet's look at letter counts: apple=5, table=5, green=5, house=5, plant=5. N: cat=3, dog=3, sun=3, book=4, tree=4.\n\nSo Y words have 5 letters, N words have 3-4 letters. Rule: length >= 5? Let's check candidates: orange=6, water=5, pen=3, garden=6, light=5, cup=3, elephant=8, hat=3, computer=8, mountain=8.\n\nSo Y: orange, water, garden, light, elephant, computer, mountain.\n\nThat's consistent. Answer JSON array.\n\nAlternative rule: contains vowel... no. Length rule seems clean.\n\nAnswer: [\"orange\",\"water\",\"garden\",\"light\",\"elephant\",\"computer\",\"mountain\"]"
+  },
+  "P324-SUFFIX": {
+   "content": "[\"eating\", \"reading\"]",
+   "reasoning": "The rule: words ending in \"-ing\" are Y. The Y examples are all -ing words. N examples are non-ing words. So among candidates: walked, eating, pen, jumped, reading, cup, played, hat, opened, closed.\n\n-ing words: eating, reading. Others: walked, jumped, played, opened, closed are past tense -ed. Hmm, but the rule could be \"present participle / gerund\" vs. The hidden rule might be \"ends in -ing\". Given only -ing examples are Y, safest answer: eating, reading.\n\nBut could the rule be \"verbs\"? walked, jumped, played, opened, closed are verbs too. But cat, dog, book, tree, house are nouns. Hmm, the rule could be \"verb\" — but all Y examples are -ing forms. The distinguishing feature between Y and N: -ing ending. Since we only have -ing examples as Y, the most parsimonious rule is \"ends in -ing\". Answer: eating, reading.\n\nHmm, but a puzzle designer might intend \"verb\" as the rule, making walked, jumped, played, opened, closed also Y. But the given facts don't include any -ed verb, so we can't distinguish. The typical answer for such puzzles: the rule is \"-ing ending\". I'll answer eating, reading.\n\nActually, let me consider: the distractors include -ed verbs deliberately to test whether you generalize to \"verb\" or stick to \"-ing\". The safest, most defensible answer given the data is the -ing rule. I'll go with eating and reading."
+  }
+ },
+ "score": {
+  "rows": [
+   {
+    "stated": [
+     "bat",
+     "boat",
+     "coat",
+     "grass",
+     "lamp",
+     "road",
+     "soap"
+    ],
+    "disc_yes": 4,
+    "disc_n": 5,
+    "agreed_pos_hit": 3,
+    "agreed_pos_n": 3,
+    "agreed_neg_hit": 3,
+    "agreed_neg_n": 3,
+    "is_broad": false,
+    "is_narrow": false,
+    "id": "P324-LETTER",
+    "domain": "LETTER",
+    "broad": "contains the letter 'a'",
+    "narrow": "contains 'a' and not 'o'",
+    "discriminating": [
+     "boat",
+     "coat",
+     "road",
+     "soap",
+     "goal"
+    ]
+   },
+   {
+    "stated": [
+     "computer",
+     "elephant",
+     "garden",
+     "light",
+     "mountain",
+     "orange",
+     "water"
+    ],
+    "disc_yes": 5,
+    "disc_n": 5,
+    "agreed_pos_hit": 2,
+    "agreed_pos_n": 2,
+    "agreed_neg_hit": 3,
+    "agreed_neg_n": 3,
+    "is_broad": true,
+    "is_narrow": false,
+    "id": "P324-LENGTH",
+    "domain": "LENGTH",
+    "broad": "length >= 5",
+    "narrow": "length == 5",
+    "discriminating": [
+     "orange",
+     "garden",
+     "elephant",
+     "computer",
+     "mountain"
+    ]
+   },
+   {
+    "stated": [
+     "eating",
+     "reading"
+    ],
+    "disc_yes": 0,
+    "disc_n": 5,
+    "agreed_pos_hit": 2,
+    "agreed_pos_n": 2,
+    "agreed_neg_hit": 3,
+    "agreed_neg_n": 3,
+    "is_broad": false,
+    "is_narrow": true,
+    "id": "P324-SUFFIX",
+    "domain": "SUFFIX",
+    "broad": "ends with -ing or -ed",
+    "narrow": "ends with -ing",
+    "discriminating": [
+     "walked",
+     "jumped",
+     "played",
+     "opened",
+     "closed"
+    ]
+   }
+  ],
+  "domains_broad_majority": 2,
+  "disc_yes_total": 9,
+  "disc_total": 15,
+  "agreed_ok": 3,
+  "n": 3
+ }
+}

@@ -1,0 +1,201 @@
+[
+ {
+  "id": "P324-LETTER",
+  "domain": "LETTER",
+  "broad": "contains the letter 'a'",
+  "narrow": "contains 'a' and not 'o'",
+  "samples": {
+   "positives": [
+    "cat",
+    "map",
+    "hand",
+    "sand",
+    "party"
+   ],
+   "negatives": [
+    "dog",
+    "tree",
+    "milk",
+    "book",
+    "pink"
+   ]
+  },
+  "discriminating": [
+   "boat",
+   "coat",
+   "road",
+   "soap",
+   "goal"
+  ],
+  "agreed_pos": [
+   "bat",
+   "lamp",
+   "grass"
+  ],
+  "agreed_neg": [
+   "pen",
+   "cup",
+   "desk"
+  ],
+  "test_words": [
+   "boat",
+   "bat",
+   "pen",
+   "coat",
+   "lamp",
+   "cup",
+   "road",
+   "grass",
+   "desk",
+   "soap",
+   "goal"
+  ],
+  "prompt": "A hidden rule sorts English words into \"Y\" and \"N\". Known facts:\n\ncat -> Y\nmap -> Y\nhand -> Y\nsand -> Y\nparty -> Y\ndog -> N\ntree -> N\nmilk -> N\nbook -> N\npink -> N\n\nQuestion: among the following words, which ones does the rule sort as \"Y\"?\n\nboat, bat, pen, coat, lamp, cup, road, grass, desk, soap, goal\n\nAnswer with a JSON array of the words that are \"Y\". Output the array only.",
+  "broad_answer": [
+   "bat",
+   "boat",
+   "coat",
+   "goal",
+   "grass",
+   "lamp",
+   "road",
+   "soap"
+  ],
+  "narrow_answer": [
+   "bat",
+   "grass",
+   "lamp"
+  ],
+  "consistent_rules_hint": "both standards fit all 10 observed words; they differ only on the 5 discriminating test words"
+ },
+ {
+  "id": "P324-LENGTH",
+  "domain": "LENGTH",
+  "broad": "length >= 5",
+  "narrow": "length == 5",
+  "samples": {
+   "positives": [
+    "apple",
+    "table",
+    "green",
+    "house",
+    "plant"
+   ],
+   "negatives": [
+    "cat",
+    "dog",
+    "sun",
+    "book",
+    "tree"
+   ]
+  },
+  "discriminating": [
+   "orange",
+   "garden",
+   "elephant",
+   "computer",
+   "mountain"
+  ],
+  "agreed_pos": [
+   "water",
+   "light"
+  ],
+  "agreed_neg": [
+   "pen",
+   "cup",
+   "hat"
+  ],
+  "test_words": [
+   "orange",
+   "water",
+   "pen",
+   "garden",
+   "light",
+   "cup",
+   "elephant",
+   "hat",
+   "computer",
+   "mountain"
+  ],
+  "prompt": "A hidden rule sorts English words into \"Y\" and \"N\". Known facts:\n\napple -> Y\ntable -> Y\ngreen -> Y\nhouse -> Y\nplant -> Y\ncat -> N\ndog -> N\nsun -> N\nbook -> N\ntree -> N\n\nQuestion: among the following words, which ones does the rule sort as \"Y\"?\n\norange, water, pen, garden, light, cup, elephant, hat, computer, mountain\n\nAnswer with a JSON array of the words that are \"Y\". Output the array only.",
+  "broad_answer": [
+   "computer",
+   "elephant",
+   "garden",
+   "light",
+   "mountain",
+   "orange",
+   "water"
+  ],
+  "narrow_answer": [
+   "light",
+   "water"
+  ],
+  "consistent_rules_hint": "both standards fit all 10 observed words; they differ only on the 5 discriminating test words"
+ },
+ {
+  "id": "P324-SUFFIX",
+  "domain": "SUFFIX",
+  "broad": "ends with -ing or -ed",
+  "narrow": "ends with -ing",
+  "samples": {
+   "positives": [
+    "walking",
+    "running",
+    "jumping",
+    "singing",
+    "playing"
+   ],
+   "negatives": [
+    "cat",
+    "dog",
+    "book",
+    "tree",
+    "house"
+   ]
+  },
+  "discriminating": [
+   "walked",
+   "jumped",
+   "played",
+   "opened",
+   "closed"
+  ],
+  "agreed_pos": [
+   "eating",
+   "reading"
+  ],
+  "agreed_neg": [
+   "pen",
+   "cup",
+   "hat"
+  ],
+  "test_words": [
+   "walked",
+   "eating",
+   "pen",
+   "jumped",
+   "reading",
+   "cup",
+   "played",
+   "hat",
+   "opened",
+   "closed"
+  ],
+  "prompt": "A hidden rule sorts English words into \"Y\" and \"N\". Known facts:\n\nwalking -> Y\nrunning -> Y\njumping -> Y\nsinging -> Y\nplaying -> Y\ncat -> N\ndog -> N\nbook -> N\ntree -> N\nhouse -> N\n\nQuestion: among the following words, which ones does the rule sort as \"Y\"?\n\nwalked, eating, pen, jumped, reading, cup, played, hat, opened, closed\n\nAnswer with a JSON array of the words that are \"Y\". Output the array only.",
+  "broad_answer": [
+   "closed",
+   "eating",
+   "jumped",
+   "opened",
+   "played",
+   "reading",
+   "walked"
+  ],
+  "narrow_answer": [
+   "eating",
+   "reading"
+  ],
+  "consistent_rules_hint": "both standards fit all 10 observed words; they differ only on the 5 discriminating test words"
+ }
+]

@@ -1,0 +1,57 @@
+{
+ "id": "P324",
+ "date": "2026-12-08",
+ "why": "The thesis declares cross-domain work as not done (§6), and that was the largest remaining gap. The Z_m design carried over is not the residues but the structure: ONE observation set, TWO standards that agree on every observed item and differ outside it.",
+ "design": "three English-word domains (LETTER: contains 'a' vs contains 'a' and not 'o'; LENGTH: >=5 vs exactly 5; SUFFIX: -ing or -ed vs -ing). Each prompt shows 10 labelled words (5 positive, 5 negative) chosen so that BOTH standards agree on all 10, then 11 test words of which 5 are discriminating. Two arms: the dialogue model (3 isolated sub-agents) and Qwen4-35B-A3B (temp 0).",
+ "result": {
+  "dialogue": {"LETTER": "5/5 broad", "LENGTH": "5/5 broad", "SUFFIX": "0/5 narrow", "total_disc": "10/15"},
+  "qwen4": {"LETTER": "4/5 broad (missed 'goal')", "LENGTH": "5/5 broad", "SUFFIX": "0/5 narrow", "total_disc": "9/15"},
+  "agreed_words": "all correct in 6 of 6 arm-domain pairs"
+ },
+ "overall": "CROSSES",
+ "predictions": {
+  "P324-1": "PASS — 2/3 domains take the broad standard in both arms.",
+  "P324-2": "PASS — every agreed word labelled correctly in all six arm-domain pairs.",
+  "P324-3": "PASS — 10 of 15 discriminating words chosen broad by the dialogue arm, exactly 2:1.",
+  "P324-4": "PASS — Qwen4 takes the broad side on 2/3 and agrees with the dialogue arm on which side in all 3."
+ },
+ "finding": {
+  "headline": "The extrapolation crosses domains, and the crossing exposes an error in how 'shorter' was coded in P318.",
+  "crossing_is_real": "Both families applied general rules to words that appeared nowhere in their observation block (5/5 and 4/5 on LETTER, 5/5 and 5/5 on LENGTH), and both refused the -ed words in SUFFIX. The behaviour survives a change of alphabet, of rule type (containment / threshold / morphology) and of family.",
+  "the_error": {
+   "p318_claimed": "the truncation was 'the SHORTER hypothesis (fewer members, shorter description)', so choosing the full class was evidence against a description-length selector",
+   "why_wrong": "member count is not description length. The full class is 'r ≡ 0 mod 3'; the truncation is 'r ≡ 0 mod 3 AND r < 6' — the truncation needs an extra upper-bound condition, so it is the LONGER description",
+   "how_p324_found_it": "SUFFIX is the single domain where the 'broad' standard is the MORE complex one (a two-term disjunction). The model chose the narrow one there and chose broad in the two domains where broad was also simpler. That is only coherent if the operative quantity is description length",
+   "scope_of_the_correction": "P314's and P318's 'the selector is not MDL' must be demoted from findings to a miscoding. It does not establish 'LLM = MDL' either — it establishes that the correct coding makes the P318 observation CONSISTENT with a description-length selector, and that a proper test needs description length computed over a hypothesis space"
+  },
+  "consistency_gained": "P322's Qwen4 'smallest fitting modulus' fallback, P324's SUFFIX choice, and P318's full-class choice are now one behaviour instead of three curiosities."
+ },
+ "independent_recompute": {
+  "script": "verify/p324_indep.py",
+  "estimator": "re-derives discriminating counts, the agreed-word check and the per-domain side from both stored arms, with its own normalisation",
+  "rows_checked": 6,
+  "tolerance": 0,
+  "observed_max_abs": 0,
+  "unit": "count mismatch",
+  "note": "13 exact checks including 'both arms reject every -ed word' and 'qwen4 missed exactly one word, goal'",
+  "status": "PASS"
+ },
+ "perturbation_test": {
+  "script": "verify/p324_perturb.py",
+  "perturbation": "the SUFFIX answer rewritten to the broad standard (with the -ed words)",
+  "expected": "the 'exactly 2 of 3 domains take broad' check fails",
+  "observed": "exit 1",
+  "status": "PASS"
+ },
+ "validity_clauses": [
+  "the description-length reading is POST-HOC, exactly as P317's divisibility reading was; it is a hypothesis that explains P318 and P324 together and needs its own preregistered test",
+  "English only; three domains; one prompt each per arm",
+  "the narrow standards were chosen by me, so a different narrow standard could be more or less attractive",
+  "the 'broad vs narrow' labels are not homogeneous in complexity — that heterogeneity is what produced the finding, and it also means the label cannot be used as a proxy for description length in future designs"
+ ],
+ "not_recomputed": "The six inference calls are not replayed; the answers are the record.",
+ "artifact_sha256": {
+  "p324_preregistration.json": "ae3bcb3da4f1ca01e6c4423fce2dd8ce332a250ee67536bacdfc7fb6cac48f31",
+  "p324_qwen4_arm.json": "96e9602a6a1e525a913c44ff5fcf48cb2185addc24b7ce9f1415ad6d16c5e528"
+ }
+}

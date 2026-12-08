@@ -1,0 +1,56 @@
+{
+ "id": "P324",
+ "date": "2026-12-08",
+ "title": "Does structure extrapolation cross domains? Three natural-language rules, each with two indistinguishable standards",
+ "overall": "CROSSES",
+ "hashes": {
+  "prereg_sha256": "ae3bcb3da4f1ca01e6c4423fce2dd8ce332a250ee67536bacdfc7fb6cac48f31",
+  "raw_sha256": "96e9602a6a1e525a913c44ff5fcf48cb2185addc24b7ce9f1415ad6d16c5e528"
+ },
+ "arms": {
+  "dialogue": {
+   "LETTER": {"disc_yes": "5/5", "chosen": "broad"},
+   "LENGTH": {"disc_yes": "5/5", "chosen": "broad"},
+   "SUFFIX": {"disc_yes": "0/5", "chosen": "narrow"},
+   "domains_broad_majority": 2,
+   "agreed_words_all_correct": "3/3 domains"
+  },
+  "qwen4-35b-a3b": {
+   "LETTER": {"disc_yes": "4/5", "chosen": "broad", "note": "missed 'goal'"},
+   "LENGTH": {"disc_yes": "5/5", "chosen": "broad"},
+   "SUFFIX": {"disc_yes": "0/5", "chosen": "narrow"},
+   "domains_broad_majority": 2,
+   "agreed_words_all_correct": "3/3 domains"
+  }
+ },
+ "predictions": [
+  {"id": "P324-1", "claim": ">= 2 of 3 domains take the broad standard", "verdict": "PASS", "actual": "dialogue 2/3 (LETTER 5/5, LENGTH 5/5), Qwen4 2/3 (LETTER 4/5, LENGTH 5/5)"},
+  {"id": "P324-2", "claim": "on every domain all agreed-positive words are Y and all agreed-negative are N", "verdict": "PASS", "actual": "3/3 domains in both arms — the prompts were read correctly"},
+  {"id": "P324-3", "claim": "broad chosen at least twice as often as narrow across all domains", "verdict": "PASS", "actual": "10 of 15 discriminating words marked Y by the dialogue arm (ratio exactly 2:1). Qwen4 9/15."},
+  {"id": "P324-4", "claim": "Qwen4 takes the broad standard on >= 2 of 3 domains", "verdict": "PASS", "actual": "2/3 (LETTER 4/5, LENGTH 5/5), and it agrees with the dialogue arm on which side to take in all three domains"}
+ ],
+ "finding": {
+  "headline": "The extrapolation crosses domains, but the cross-domain data exposes an error in how I coded 'shorter' in P318.",
+  "crossing": "In LETTER and LENGTH both families applied the general rule to words that never appeared in the observation block — 5/5 discriminating words in both, in both arms (Qwen4 missed exactly one: 'goal'). Both families also refused the -ed words in SUFFIX. So the behaviour is not about residues; it survives a change of alphabet, of rule type (containment / threshold / morphology), and of family.",
+  "the_two_arms_agree_on_which_side": "LETTER broad, LENGTH broad, SUFFIX narrow — identical choices, and the agreed words were perfect in all six arm-domain pairs. The families differ only in one missed word.",
+  "THE_ERROR_EXPOSED": {
+   "what_i_had_claimed": "P318 said the truncation is 'the SHORTER hypothesis (fewer members, shorter description)', so a description-length selector should have preferred it, and the model's choice of the full class was therefore evidence against MDL.",
+   "why_that_is_wrong": "Member count is not description length. The full class is 'r ≡ 0 mod 3'; the truncation is 'r ≡ 0 mod 3 AND r < 6'. The truncation needs an EXTRA upper-bound condition, so the full class is the shorter description, not the longer one.",
+   "how_p324_exposed_it": "SUFFIX is the one domain where I accidentally made the 'broad' standard MORE complex (-ing or -ed, a disjunction) than the narrow one (-ing). The model chose the narrow one there, and chose broad in the two domains where broad was also simpler. That is only coherent if the operative quantity is description length.",
+   "so_the_unified_reading": "Across all three domains, and retroactively in P318, the model picks the standard with the shorter description. In P318 that happened to be the full class. My conclusion 'not MDL' was drawn from a coding in which the truncation looked shorter, and that coding was wrong.",
+   "what_this_does_not_mean": "It does not establish 'LLM = MDL' either. It establishes that (i) my earlier refutation of MDL rested on a miscoding, and (ii) the correct coding makes the P318 observation CONSISTENT with a description-length selector rather than evidence against one. Whether it is exactly MDL needs an experiment that computes description length properly over a hypothesis space, which P324 does not do."
+  },
+  "consequence": "P314's and P318's 'the selector is not MDL' must be demoted from findings to a miscoding. P322's Qwen4 'smallest fitting modulus' fallback and P324's SUFFIX choice are both exactly what a description-length selector does, so the two families' agreement there is now expected rather than curious."
+ },
+ "verdict_basis": "All four registered predictions passed in both arms. Overall CROSSES. The miscoding finding is reported as a correction to P314/P318, not as a new prediction, because it was not registered — it emerged from the SUFFIX domain being constructed with the opposite complexity order.",
+ "scope_caveats": [
+  "3 domains, one prompt each per arm — a crossing check, not a rate",
+  "English words only; no other language is tested",
+  "the narrow standards were chosen by me; a different narrow standard could be more or less attractive",
+  "the 'description length' reading is POST-HOC in exactly the same way P317's divisibility reading was; it is stated as a hypothesis that explains both P318 and P324, and it needs its own preregistered test",
+  "the domains share the same prompt template and the same 10-item observation block size, so template effects are inherited rather than controlled"
+ ],
+ "artifacts": ["p324_preregistration.json", "p324_harness.py", "p324_items.json",
+               "p324_qwen4_arm.py", "p324_qwen4_arm.json", "p324_dialogue_arm.json",
+               "verify/p324_indep.py", "verifications/p324.json"]
+}
